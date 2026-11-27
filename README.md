@@ -344,3 +344,13 @@ HSV 空间切分三类叶片像素：
 | AgML | Project-AgML/AgML | Apache-2.0 |
 | PlantDoc 验证样本 | pratikkayal/PlantDoc-Dataset | CC-BY-4.0 |
 | 知识库与诊断算法 | 本项目自建 | — |
+
+---
+
+## 相关仓库
+
+| 仓库 | 用途 |
+|---|---|
+| [lemonbaby2/agri-entry](https://github.com/lemonbaby2/agri-entry) | 手机/微信分享用的无参数永久跳转入口 |
+| [lemonbaby2/challenge-cup-report](https://github.com/lemonbaby2/challenge-cup-report) | 挑战杯科技发明制作类作品报告与原创图表构建源码 |
+| [lemonbaby2/zhinongbao-agri-data-book](https://github.com/lemonbaby2/zhinongbao-agri-data-book) | 智农宝数据手册与阅读器 |
