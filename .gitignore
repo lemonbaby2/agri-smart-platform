@@ -1,0 +1,87 @@
+# ============================================================
+# 帮帮农智慧农业平台 - GitHub 公开仓库忽略规则
+# 原则：只提交源码、文档、构建脚本；交付物走 GitHub Releases
+# ============================================================
+
+# ---------- 依赖与构建产物 ----------
+node_modules/
+**/node_modules/
+dist/
+dist-app/
+**/dist/
+**/dist-app/
+**/dist-*/
+target/
+**/target/
+build/
+**/build/
+.gradle/
+**/.gradle/
+__pycache__/
+**/__pycache__/
+*.pyc
+*.pyo
+*.class
+.venv*/
+**/.venv*/
+
+# 前端构建后嵌入的静态资源（可由 npm run build 重建）
+backend/src/main/resources/static/
+cloud/webapp/static/
+frontend/android/app/src/main/assets/public/
+
+# ---------- 历史废弃副本 / 临时备份 ----------
+*old*/
+*stale*/
+*_old*/
+*_stale*/
+**/*old*/
+**/*stale*/
+*.bak
+*.orig
+
+# ---------- 大体积交付物：改为 GitHub Releases ----------
+installer/
+dist_build/
+data/
+*.exe
+*.msi
+*.zip
+*.apk
+*.jar
+
+# ---------- 密钥、本地私密配置、数据库 ----------
+*.keystore
+*.jks
+*.p12
+*.pem
+application-local.yml
+**/application-local.yml
+local.properties
+*.db
+*.sqlite
+*.sqlite3
+.env.local
+**/.env.local
+
+# ---------- 模型权重与大数据（体积大，按需单独发布） ----------
+vision/model/
+vision/model_onnx/
+vision/model_onnx_raw/
+cloud/model_onnx/
+cloud/knowledge/
+frontend/public/
+
+# ---------- 日志与缓存 ----------
+logs/
+*.log
+iscc-build.log
+.DS_Store
+Thumbs.db
+tmp/
+temp/
+.cache/
+
+# ---------- 嵌套 Git 元数据 ----------
+public-entry/.git/
+**/.git/

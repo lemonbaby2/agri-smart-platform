@@ -1,0 +1,20 @@
+# 视觉诊断服务依赖（Python 3.12）
+# 注意：诊断服务本身不需要 torch / ultralytics，模型是 ONNX。
+# 只有当你要重新导出模型或重新训练时，才需要取消下面「训练/导出」段的注释，
+# 且务必装进独立虚拟环境 —— ultralytics 会把 numpy 升到 2.x，可能破坏其他环境。
+
+flask>=3.0
+waitress>=3.0
+numpy>=1.26,<2.3
+opencv-python-headless>=4.9
+onnxruntime>=1.17
+pillow>=10.0
+
+# 桌面控制台（Qt）
+PySide6-Essentials>=6.6
+
+# ---- 以下仅「训练 / 导出 ONNX」时需要 ----
+# torch>=2.2
+# ultralytics>=8.2
+# onnx>=1.15
+# onnxslim>=0.1

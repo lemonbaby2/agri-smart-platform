@@ -1,0 +1,708 @@
+[
+ {
+  "label": "工作台",
+  "path": "home",
+  "url": "https://brics-agent-prep.app.workbuddy.host/app/home",
+  "textlen": 440,
+  "empty": false,
+  "bad_kw": [
+   "暂无数据"
+  ],
+  "errs": [],
+  "fails": [],
+  "badapi": [],
+  "api": [
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/chat-message/unread"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/statistic/dashboard"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/user/username/admin"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/chat-message/unread"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/aether/device/status"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/aether/weather/now"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/sales"
+   ]
+  ]
+ },
+ {
+  "label": "无人农场指挥中心",
+  "path": "auto-patrol",
+  "url": "https://brics-agent-prep.app.workbuddy.host/app/auto-patrol",
+  "textlen": 669,
+  "empty": false,
+  "bad_kw": [],
+  "errs": [],
+  "fails": [],
+  "badapi": [],
+  "api": [
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/chat-message/unread"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/aether/device/status"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/user/username/admin"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/api/patrol/status"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/api/patrol/logs"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/chat-message/unread"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/api/patrol/status"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/user/username/admin"
+   ]
+  ]
+ },
+ {
+  "label": "预警研判中心",
+  "path": "alert-center",
+  "url": "https://brics-agent-prep.app.workbuddy.host/app/alert-center",
+  "textlen": 388,
+  "empty": false,
+  "bad_kw": [],
+  "errs": [],
+  "fails": [],
+  "badapi": [],
+  "api": [
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/app/alert-center"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/alert/pending"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/aether/device/status"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/chat-message/unread"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/user/username/admin"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/chat-message/unread"
+   ]
+  ]
+ },
+ {
+  "label": "3D数字孪生",
+  "path": "farmmap3d",
+  "url": "https://brics-agent-prep.app.workbuddy.host/app/farmmap3d",
+  "textlen": 227,
+  "empty": false,
+  "bad_kw": [],
+  "errs": [],
+  "fails": [],
+  "badapi": [],
+  "api": [
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/statistic/dashboard"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/models/drone.glb"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/user/username/admin"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/chat-message/unread"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/aether/device/status"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/chat-message/unread"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/aether/device/new/status"
+   ]
+  ]
+ },
+ {
+  "label": "环境监测",
+  "path": "aether-monitor",
+  "url": "https://brics-agent-prep.app.workbuddy.host/app/aether-monitor",
+  "textlen": 518,
+  "empty": false,
+  "bad_kw": [
+   "暂无数据"
+  ],
+  "errs": [],
+  "fails": [],
+  "badapi": [],
+  "api": [
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/app/aether-monitor"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/user/username/admin"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/aether/weather/now"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/chat-message/unread"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/aether/device/status"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/aether/readings/detail"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/aether/weather/24h"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/chat-message/unread"
+   ]
+  ]
+ },
+ {
+  "label": "视觉巡检",
+  "path": "fruit-detect",
+  "url": "https://brics-agent-prep.app.workbuddy.host/app/fruit-detect",
+  "textlen": 409,
+  "empty": false,
+  "bad_kw": [],
+  "errs": [],
+  "fails": [],
+  "badapi": [],
+  "api": [
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/chat-message/unread"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/crop-analysis/models"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/statistic/page"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/user/username/admin"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/chat-message/unread"
+   ]
+  ]
+ },
+ {
+  "label": "作物诊断",
+  "path": "crop-diagnosis",
+  "url": "https://brics-agent-prep.app.workbuddy.host/app/crop-diagnosis",
+  "textlen": 543,
+  "empty": false,
+  "bad_kw": [],
+  "errs": [],
+  "fails": [],
+  "badapi": [],
+  "api": [
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/app/crop-diagnosis"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/crop-diagnosis/history"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/chat-message/unread"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/crop-diagnosis/stats"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/user/username/admin"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/chat-message/unread"
+   ]
+  ]
+ },
+ {
+  "label": "消息中心",
+  "path": "chat",
+  "url": "https://brics-agent-prep.app.workbuddy.host/app/chat",
+  "textlen": 181,
+  "empty": false,
+  "bad_kw": [],
+  "errs": [
+   "加载群组失败 TypeError: e is not iterable\n    at Proxy.loadGroups (https://brics-agent-prep.app.workbuddy.host/static/Chat-VYXnZSob.js:1:2103)",
+   "WebSocket connection to 'wss://brics-agent-prep.app.workbuddy.host/imserver/admin' failed: Error during WebSocket handshake: Unexpected response code: 400",
+   "WebSocket error Event"
+  ],
+  "fails": [],
+  "badapi": [],
+  "api": [
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/app/chat"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/chat-message/unread"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/user/username/admin"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/chat-group"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/chat-message/contacts"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/chat-message/unread"
+   ]
+  ]
+ },
+ {
+  "label": "监测分析大屏",
+  "path": "dashbordnew",
+  "url": "https://brics-agent-prep.app.workbuddy.host/app/dashbordnew",
+  "textlen": 287,
+  "empty": false,
+  "bad_kw": [],
+  "errs": [],
+  "fails": [],
+  "badapi": [],
+  "api": [
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/user/username/admin"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/statistic/page"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/chat-message/unread"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/chat-message/unread"
+   ]
+  ]
+ },
+ {
+  "label": "地块数据总览",
+  "path": "statistic",
+  "url": "https://brics-agent-prep.app.workbuddy.host/app/statistic",
+  "textlen": 722,
+  "empty": false,
+  "bad_kw": [
+   "404"
+  ],
+  "errs": [],
+  "fails": [],
+  "badapi": [],
+  "api": [
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/app/statistic"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/user/username/admin"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/statistic/page"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/chat-message/unread"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/chat-message/unread"
+   ]
+  ]
+ },
+ {
+  "label": "地块资产图谱",
+  "path": "farmland",
+  "url": "https://brics-agent-prep.app.workbuddy.host/app/farmland",
+  "textlen": 300,
+  "empty": false,
+  "bad_kw": [],
+  "errs": [],
+  "fails": [],
+  "badapi": [],
+  "api": [
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/app/farmland"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/statistic/page"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/chat-message/unread"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/user/username/admin"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/chat-message/unread"
+   ]
+  ]
+ },
+ {
+  "label": "GIS农场地图",
+  "path": "farm-map-gaode",
+  "url": "https://brics-agent-prep.app.workbuddy.host/app/farm-map-gaode",
+  "textlen": 469,
+  "empty": false,
+  "bad_kw": [
+   "加载失败"
+  ],
+  "errs": [],
+  "fails": [],
+  "badapi": [],
+  "api": [
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/chat-message/unread"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/user/username/admin"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/statistic/page"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/chat-message/unread"
+   ]
+  ]
+ },
+ {
+  "label": "供需协同中心",
+  "path": "supply-center",
+  "url": "https://brics-agent-prep.app.workbuddy.host/app/supply-center",
+  "textlen": 367,
+  "empty": false,
+  "bad_kw": [],
+  "errs": [],
+  "fails": [],
+  "badapi": [],
+  "api": [
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/app/supply-center"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/chat-message/unread"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/inventory/page"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/user/username/admin"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/chat-message/unread"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/purchase/page"
+   ]
+  ]
+ },
+ {
+  "label": "产销协同中心",
+  "path": "market-center",
+  "url": "https://brics-agent-prep.app.workbuddy.host/app/market-center",
+  "textlen": 366,
+  "empty": false,
+  "bad_kw": [
+   "暂无数据"
+  ],
+  "errs": [],
+  "fails": [],
+  "badapi": [],
+  "api": [
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/app/market-center"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/inventory/page"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/chat-message/unread"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/user/username/admin"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/sales/page"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/chat-message/unread"
+   ]
+  ]
+ },
+ {
+  "label": "系统公告",
+  "path": "notice",
+  "url": "https://brics-agent-prep.app.workbuddy.host/app/notice",
+  "textlen": 293,
+  "empty": false,
+  "bad_kw": [
+   "暂无数据"
+  ],
+  "errs": [],
+  "fails": [],
+  "badapi": [],
+  "api": [
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/app/notice"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/notice/page"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/agri-report/farmland-advice/1"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/chat-message/unread"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/alert/tags"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/api/knowledge/documents"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/user/username/admin"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/chat-message/unread"
+   ]
+  ]
+ },
+ {
+  "label": "用户管理",
+  "path": "user",
+  "url": "https://brics-agent-prep.app.workbuddy.host/app/user",
+  "textlen": 223,
+  "empty": false,
+  "bad_kw": [],
+  "errs": [],
+  "fails": [],
+  "badapi": [],
+  "api": [
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/app/user"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/user/stats"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/user/page"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/chat-message/unread"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/role"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/user/username/admin"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/api/dashboard/achievements"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/chat-message/unread"
+   ]
+  ]
+ },
+ {
+  "label": "数据报表中心",
+  "path": "role",
+  "url": "https://brics-agent-prep.app.workbuddy.host/app/role",
+  "textlen": 477,
+  "empty": false,
+  "bad_kw": [],
+  "errs": [],
+  "fails": [],
+  "badapi": [],
+  "api": [
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/app/role"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/chat-message/unread"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/inventory"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/statistic/dashboard/summary"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/statistic/dashboard"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/user/username/admin"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/chat-message/unread"
+   ]
+  ]
+ },
+ {
+  "label": "无人农场总控仪表盘",
+  "path": "unmanned-dashboard",
+  "url": "https://brics-agent-prep.app.workbuddy.host/app/unmanned-dashboard",
+  "textlen": 292,
+  "empty": false,
+  "bad_kw": [],
+  "errs": [],
+  "fails": [],
+  "badapi": [],
+  "api": [
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/api/agent/sensor-events"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/api/agent/tasks"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/api/agent/decision-chains"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/api/agent/tasks"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/api/agent/tasks/pending-approval"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/user/username/admin"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/chat-message/unread"
+   ],
+   [
+    200,
+    "https://brics-agent-prep.app.workbuddy.host/api/agent/decision-chains"
+   ]
+  ]
+ }
+]

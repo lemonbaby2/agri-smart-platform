@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<title>Inno Setup Downloads</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noarchive" />
+<link rel="stylesheet" type="text/css" href="/brand.css" />
+<link rel="stylesheet" type="text/css" href="/styles.css" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+
+<header>
+<div class="banner"><span>jrsoftware<span class="dot">.</span>org</span><span class="banner-line"></span></div>
+<div class="masthead">
+<a href="/inno-setup"><picture><source srcset="/images/brand/lockup-dark.svg" media="(prefers-color-scheme: dark)" /><img src="/images/brand/lockup-light.svg" width="185" height="40" alt="Inno Setup" /></picture></a>
+<nav>
+<ul>
+<li><a href="/inno-setup">About</a></li>
+<li><a href="/inno-setup/downloads" aria-current="page">Downloads</a></li>
+<li><a href="/inno-setup/documentation/">Documentation</a></li>
+<li><a href="/inno-setup/faq">FAQ</a></li>
+<li><a href="/inno-setup/forums">Forum</a></li>
+<li><a href="/inno-setup/purchase">Purchase</a></li>
+<li><a href="/inno-setup/donate">Donate</a></li>
+<li><a href="/contact">Contact</a></li>
+</ul>
+<details>
+<summary><span>More</span></summary>
+<ul>
+<li><a href="/inno-setup">About</a></li>
+<li><a href="/inno-setup/downloads" aria-current="page">Downloads</a></li>
+<li><a href="/inno-setup/documentation/">Documentation</a></li>
+<li><a href="/inno-setup/faq">FAQ</a></li>
+<li><a href="/inno-setup/forums">Forum</a></li>
+<li><a href="/inno-setup/purchase">Purchase</a></li>
+<li><a href="/inno-setup/donate">Donate</a></li>
+<li><a href="/contact">Contact</a></li>
+</ul>
+</details>
+</nav>
+</div>
+<script>
+(() => {
+  const menu = document.querySelector('.masthead details');
+  document.addEventListener('click', event => {
+    if (!menu.contains(event.target) || event.target.closest('a'))
+      menu.open = false;
+  });
+  menu.addEventListener('focusout', event => {
+    if (event.relatedTarget && !menu.contains(event.relatedTarget))
+      menu.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.open) {
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+})();
+</script>
+</header>
+
+<main>
+
+<style>
+.file-cards {
+  margin-block: 32px;
+
+  & li {
+    position: relative;
+    width: 22rem;
+    padding: 28px 24px 24px;
+  }
+  & p {
+    margin: 0;
+  }
+  & .file-date {
+    margin-top: 14px;
+  }
+  & .small {
+    margin-top: 6px;
+    text-wrap: balance;
+  }
+}
+/* On the top edge of its card */
+.recommended-badge {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  padding: 0 7px 1px; /* The pixel at the bottom centers the text. */
+  border-radius: 2em;
+  background-color: var(--is-sphere);
+  color: var(--is-paper);
+  font-size: var(--is-size-0);
+  font-weight: 600;
+  line-height: 16px; /* Must be even. Else Firefox puts the text 1px lower than Chromium does. */
+  translate: -50% -50%;
+}
+
+/* Each version once, in front of its enhancements */
+.version-groups {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 20px;
+  align-items: baseline;
+
+  & dt {
+    grid-column: 1;
+    color: var(--is-ink);
+    font: bold var(--is-size-2)/1.2 var(--is-font-display);
+  }
+  & dd {
+    grid-column: 2;
+  }
+  & dd + dt, & dd + dt + dd {
+    margin-top: 10px;
+  }
+}
+</style>
+
+<section class="hero">
+<h1>Downloads</h1>
+
+<p class="introduction"><span>Inno Setup 7 is the recommended version. It is available in a 64-bit edition, as well as a 32-bit edition.</span></p>
+
+<p class="buttons"><a class="button primary" href="https://github.com/jrsoftware/issrc/releases/download/is-7_1_1/innosetup-7.1.1-x64.exe">Download Inno Setup</a> <a class="button" href="/inno-setup/purchase">Purchase</a></p>
+<p class="download-file"><span>innosetup-7.1.1-x64.exe &middot; October 28, 2026</span></p>
+<ul class="sections">
+  <li><span><a href="#v7a">Inno Setup 7</a></span></li>
+  <li><span><a href="#vnext">Next Release</a></span></li>
+  <li><span><a href="#v6">Inno Setup 6</a></span></li>
+  <li><span><a href="#issrc">Source Code</a></span></li>
+  <li><span><a href="/inno-setup/downloads/old">Old Downloads</a></span></li>
+</ul>
+</section>
+
+<p class="mailing-list"><b>Want to be notified by e-mail of updates?</b> <a href="/inno-setup/mailing-list">Subscribe to the mailing list</a>.</p>
+
+<h2 id="v7a">Inno Setup 7</h2>
+
+<p>Both editions of Inno Setup 7 can build either 32-bit or 64-bit installers, and they can coexist alongside Inno Setup 6.</p>
+
+<p>Additionally, support for extended-length paths was added, removing <tt>MAX_PATH</tt> limitations.</p>
+
+<p>Great care has been taken to ensure maximum backward compatibility with Inno Setup 6, including backward compatibility for the extended-length path support, and compatibility between 32-bit and 64-bit installers.</p>
+
+<p>For the complete list of changes, see <a href="/files/is7-whatsnew.htm">What's new in this Inno Setup 7 version?</a></p>
+
+<p>Updating is always recommended, even if you don't plan to use the new features right away. We continually add extra checks to make your installers safer and more reliable. At the same time, we ensure backward compatibility for your existing installers.</p>
+
+<div class="purchase-call">
+  <div>
+    <p>Inno Setup 7 would <b>not</b> have been possible without the support provided through the purchase of commercial licenses. <b>Please <a href="/inno-setup/purchase">purchase a commercial license</a> or <a href="/inno-setup/donate">donate</a> to support us</b>. Thank you.</p>
+    <p>Commercial licenses include at least two years of updates, both major and minor. If you purchased a commercial license recently, you are all set to use Inno Setup 7 as well.</p>
+  </div>
+  <a class="button compact" href="/inno-setup/purchase">Purchase</a>
+</div>
+
+<ul class="cards file-cards">
+  <li>
+    <a class="button primary" href="https://github.com/jrsoftware/issrc/releases/download/is-7_1_1/innosetup-7.1.1-x64.exe">innosetup-7.1.1-x64.exe</a><span class="recommended-badge">Recommended</span>
+    <p class="file-date">October 28, 2026</p>
+    <p>64-bit Inno Setup 7 installer</p>
+    <p class="small">The installer is digitally signed with Pyrsys B.V. as the publisher name<br /><a class="standalone" href="/inno-setup/downloads/verify">Verification instructions</a></p>
+  </li>
+  <li>
+    <a class="button" href="https://github.com/jrsoftware/issrc/releases/download/is-7_1_1/innosetup-7.1.1-x86.exe">innosetup-7.1.1-x86.exe</a>
+    <p class="file-date">October 28, 2026</p>
+    <p>32-bit Inno Setup 7 installer</p>
+    <p class="small">The installer is digitally signed with Pyrsys B.V. as the publisher name<br /><a class="standalone" href="/inno-setup/downloads/verify">Verification instructions</a></p>
+  </li>
+</ul>
+
+<p class="cards-caption">Using the 64-bit edition is recommended. As noted above, it can still build 32-bit installers, and does so by default.</p>
+
+<p>To install 64-bit Inno Setup 7 interactively using <tt>winget</tt> use the following command: <tt class="command">winget install --id JRSoftware.InnoSetup.7 -e -s winget -i</tt></p>
+
+<p>Remember to check the <a href="/inno-setup/faq">Inno Setup FAQ</a> for solutions to common problems. For more Inno Setup-related downloads, see <a href="/inno-setup/third-party">Third-Party Files</a>.</p>
+
+<h2 id="vnext">Next Release</h2>
+
+<p>For the next release, we are working hard on various enhancements, including:</p>
+<ul class="block-bullets">
+<li>Optional Zstandard (<tt>zstd</tt>) compression, which unpacks much faster than LZMA, so large installations finish sooner.</li>
+</ul>
+
+<p>The next release will also bring many Compiler IDE improvements, including:</p>
+<ul class="block-bullets">
+<li>A new Navigator bar to jump to any section or <tt>[Code]</tt> routine.</li>
+<li>A new Inspector panel to view and edit directives and parameters without having to remember their exact names, flags, and defaults. In the <tt>[Code]</tt> section, it shows an outline of your declarations.</li>
+<li>A new Minimap next to the editor, showing a miniature of your script so you can see where you are and scroll to any part of it.</li>
+<li>Smarter autocompletion, which now also suggests names from your own script, such as your tasks, components, and <tt>[Code]</tt> routines.</li>
+<li>Now also available in French, Spanish, Italian, Simplified Chinese, Traditional Chinese, and Korean.</li>
+</ul>
+
+<p>You can see all finished features which will be included in the next release by viewing the <a href="https://issrc.innosetup.nl/whatsnew.htm">Revision History file in Git</a>.</p>
+
+<p><b>A preview version with the above is available temporarily (November 23, 2026)</b>.</p>
+
+<p>You shouldn't use this version in production. However, please try it out, and <a href="/inno-setup/forums">report any feedback on the forum</a>. Thank you in advance.</p>
+
+<p><a class="standalone" href="/files/is7.2.0-preview-1-whatsnew.htm">What's new in this preview version?</a></p>
+
+<ul class="cards file-cards">
+  <li>
+    <a class="button" href="https://github.com/jrsoftware/issrc/releases/download/is-7_2_0_0/innosetup-7.2.0-preview-1-x64.exe">innosetup-7.2.0-preview-1-x64.exe</a>
+    <p class="file-date">November 23, 2026</p>
+    <p>64-bit Inno Setup 7 installer</p>
+    <p class="small">The installer is digitally signed with Pyrsys B.V. as the publisher name<br /><a class="standalone" href="/inno-setup/downloads/verify">Verification instructions</a></p>
+  </li>
+  <li>
+    <a class="button" href="https://github.com/jrsoftware/issrc/releases/download/is-7_2_0_0/innosetup-7.2.0-preview-1-x86.exe">innosetup-7.2.0-preview-1-x86.exe</a>
+    <p class="file-date">November 23, 2026</p>
+    <p>32-bit Inno Setup 7 installer</p>
+    <p class="small">The installer is digitally signed with Pyrsys B.V. as the publisher name<br /><a class="standalone" href="/inno-setup/downloads/verify">Verification instructions</a></p>
+  </li>
+</ul>
+
+<h2 id="v6">Inno Setup 6</h2>
+
+<p>Inno Setup 6.7 and its predecessors introduced a large number of significant enhancements including:</p>
+<dl class="version-groups block-bullets">
+<dt>6.7</dt>
+<dd>Added support for <a href="/images/is-welcome-dark-backimage-org-150.png">custom wizard background images</a> and colors.</dd>
+<dd>Added support for Windows' <a href="/inno-setup/documentation/?topic=setup_redirectionguard">RedirectionGuard mitigation</a>.</dd>
+<dd>Added autocomplete support in the <tt>[Setup]</tt> section for directive values with fixed options, such as all <tt>yes</tt>/<tt>no</tt> directives and others like <tt>WizardStyle</tt>.</dd>
+<dt>6.6</dt>
+<dd>Added support for <a href="/images/is-welcome-dark-org-150.png">dark mode</a> and <a href="/images/is-welcome-polarlight-org-150.png">custom styles</a> to Setup and Uninstall.</dd>
+<dd>Updated the default font to 9-point Segoe UI.</dd>
+</dl>
+
+<p><a class="standalone" href="/files/is6-whatsnew.htm">What's new in this Inno Setup 6 version?</a></p>
+
+<div class="purchase-call">
+  <div>
+    <p><b>Using Inno Setup commercially?</b> Please <a href="/inno-setup/purchase">purchase a license</a>. All commercial licenses are perpetual and require a single payment. They include two years of updates, major and minor, or longer for Enterprise licenses if an extended update period is purchased. After this period, your current version will remain licensed and functional as-is.</p>
+  </div>
+  <a class="button compact" href="/inno-setup/purchase">Purchase</a>
+</div>
+
+<ul class="cards file-cards">
+  <li>
+    <a class="button" href="https://github.com/jrsoftware/issrc/releases/download/is-6_7_4/innosetup-6.7.4.exe">innosetup-6.7.4.exe</a>
+    <p class="file-date">October 28, 2026</p>
+    <p>Inno Setup 6 installer</p>
+    <p class="small">The installer is digitally signed with Pyrsys B.V. as the publisher name<br /><a class="standalone" href="/inno-setup/downloads/verify">Verification instructions</a></p>
+  </li>
+</ul>
+
+<p>To install Inno Setup 6 interactively using <tt>winget</tt> use the following command: <tt class="command">winget install --id JRSoftware.InnoSetup -e -s winget -i</tt></p>
+
+<p>Remember to check the <a href="/inno-setup/faq">Inno Setup FAQ</a> for solutions to common problems. For more Inno Setup-related downloads, see <a href="/inno-setup/third-party">Third-Party Files</a>.</p>
+
+<h2 id="issrc">Source Code</h2>
+
+<p>You can get the Inno Setup source code via <a href="https://github.com/jrsoftware/issrc">GitHub</a>. Latest sources obtained via GitHub may contain fixes or new features not found in the latest released version of Inno Setup. However, those fixes and new features may not have yet been fully tested.</p>
+
+<p>To contribute to the Inno Setup source code, see <a href="https://github.com/jrsoftware/issrc/blob/main/CONTRIBUTING.md">CONTRIBUTING.md on GitHub</a> for more info.</p>
+
+</main>
+
+<footer>
+<div class="sitemap">
+<div>
+<p class="sitemap-heading">Inno Setup</p>
+<div class="sitemap-columns">
+<ul>
+<li><a href="/inno-setup">About</a></li>
+<li><a href="/inno-setup/downloads" aria-current="page">Downloads</a></li>
+</ul>
+<ul>
+<li><a href="/inno-setup/mailing-list">Mailing List</a></li>
+<li><a href="/inno-setup/purchase">Purchase</a></li>
+<li><a href="/inno-setup/donate">Donate</a></li>
+</ul>
+<ul>
+<li><a href="/inno-setup/links">Links</a></li>
+<li><a href="/inno-setup/third-party">Third-Party Files</a></li>
+<li><a href="/inno-setup/translations">Translations</a></li>
+</ul>
+</div>
+</div>
+<div>
+<p class="sitemap-heading">Support</p>
+<div class="sitemap-columns">
+<ul>
+<li><a href="/inno-setup/documentation/">Documentation</a></li>
+<li><a href="/inno-setup/faq">FAQ</a></li>
+<li><a href="/inno-setup/forums">Forum</a></li>
+</ul>
+<ul>
+<li><a href="/contact">Contact</a></li>
+</ul>
+</div>
+</div>
+</div>
+<p>Copyright &copy; 1997-2026 Jordan Russell. All rights reserved.<br />
+Portions Copyright &copy; 2000-2026 Martijn Laan. All rights reserved.<br />
+Other products: <a href="/toolbar2000">Toolbar2000</a> &middot; <a href="/toolbar97">Toolbar97</a></p>
+</footer>
+
+</body>
+</html>
