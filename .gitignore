@@ -100,3 +100,11 @@ build_tools/python-embed.zip
 build_tools/is.exe
 build_tools/isdl.html
 *.exe
+
+# 广东省公开实测数据（可复现，需入库）；训练图像仍忽略
+!data/
+data/*
+!data/guangdong/
+!data/guangdong/*.json
+!data/guangdong/*.geojson
+!data/guangdong/*.py

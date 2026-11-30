@@ -4,14 +4,14 @@ import os, zipfile
 from pathlib import Path
 
 ROOT = Path(r"E:\现代信息\agri-smart-platform")
-OUT = ROOT / "installer" / "AgriSmartPlatform-src-1.0.6.zip"
+OUT = ROOT / "installer" / "AgriSmartPlatform-src-1.0.7.zip"
 OUT.parent.mkdir(parents=True, exist_ok=True)
 
 # 明确纳入的顶层项
 INCLUDE_FILES = [
     "README.md", "BUILD.md", "installer.iss", "start_all.bat",
     "make_source_zip.py", "verify_community.py", "verify_presence.py",
-    "shot_community.py", "make_plan_excel.py",
+    "shot_community.py", "make_plan_excel.py", "verify_all_pages.py",
     "verify_site.py", "verify_register.py", "verify_register_host.py",
     "verify_public.py", "verify_public_diag.py", "verify_host.py",
     "verify_mobile_entry.py", "verify_fruitdetect_fix.py",
@@ -32,6 +32,7 @@ INCLUDE_DIRS = [
     ("frontend/android", "frontend/android"),
     ("knowledge", "knowledge"),
     ("data/test_samples", "data/test_samples"),
+    ("data/guangdong", "data/guangdong"),
     ("docs", "docs"),
     ("dist_build/scripts", "deploy/scripts"),
     ("desktop", "desktop"),

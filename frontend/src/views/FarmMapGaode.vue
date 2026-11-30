@@ -99,7 +99,14 @@
       </div>
     </div>
 
-    <div v-if="mapError" class="map-error-overlay">
+    <!-- 未配置高德 Key 时，用公开行政边界渲染广东省真实地块分布（合规、零 Key） -->
+    <GuangdongFallbackMap
+      v-if="mapError && allFarms.length"
+      :farms="allFarms"
+      @farm="focusFarm"
+      @city="focusCity"
+    />
+    <div v-else-if="mapError" class="map-error-overlay">
       <div class="error-content">
         <i class="el-icon-warning-outline"></i>
         <p>地图资源加载失败</p>
@@ -181,9 +188,11 @@
 
 <script>
 import { loadAmapSdk, resetAmapLoader } from '@/utils/amapLoader'
+import GuangdongFallbackMap from '@/components/GuangdongFallbackMap.vue'
 
 export default {
   name: 'FarmMapGaode',
+  components: { GuangdongFallbackMap },
   data() {
     return {
       map: null,
@@ -403,6 +412,13 @@ export default {
 
     toggleRegion(region) {
       this.expandedRegions[region] = !this.expandedRegions[region];
+    },
+
+    // 降级地图点击城市：联动右侧详情与该市第一块地
+    focusCity(city) {
+      const name = city.name || ''
+      const farm = this.allFarms.find(f => (f.district || '').includes(name.replace(/[市区]$/, '')))
+      if (farm) this.focusFarm(farm)
     },
 
     async loadFarms() {
@@ -755,13 +771,15 @@ export default {
 
     focusFarm(farm) {
       this.currentFarm = farm;
+      // 降级地图（无高德 Key）模式下没有 AMap 实例，只更新详情卡即可
+      if (!this.map) return
       let target = [110.479, 29.117];
       if(farm.centerLng) target = [farm.centerLng, farm.centerLat];
-      
       this.map.setZoomAndCenter(18, target);
     },
 
     resetView() {
+      if (!this.map) { this.currentFarm = null; return }
       this.map.setZoomAndCenter(14, [110.479, 29.117]);
       this.mapPitch = 60;
       this.map.setPitch(60);

@@ -1,0 +1,162 @@
+[
+  {
+    "slug": "home",
+    "name": "工作台",
+    "text_len": 509,
+    "components": 0,
+    "errors": [],
+    "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\home.png"
+  },
+  {
+    "slug": "auto-patrol",
+    "name": "无人农场指挥中心",
+    "text_len": 711,
+    "components": 3,
+    "errors": [],
+    "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\auto-patrol.png"
+  },
+  {
+    "slug": "alert-center",
+    "name": "预警研判中心",
+    "text_len": 430,
+    "components": 0,
+    "errors": [],
+    "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\alert-center.png"
+  },
+  {
+    "slug": "farmmap3d",
+    "name": "3D数字孪生",
+    "text_len": 845,
+    "components": 1,
+    "errors": [],
+    "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\farmmap3d.png"
+  },
+  {
+    "slug": "community",
+    "name": "农友圈",
+    "text_len": 1871,
+    "components": 0,
+    "errors": [],
+    "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\community.png"
+  },
+  {
+    "slug": "online-farmers",
+    "name": "农户在线看板",
+    "text_len": 1756,
+    "components": 3,
+    "errors": [],
+    "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\online-farmers.png"
+  },
+  {
+    "slug": "aether-monitor",
+    "name": "环境监测",
+    "text_len": 935,
+    "components": 3,
+    "errors": [],
+    "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\aether-monitor.png"
+  },
+  {
+    "slug": "fruit-detect",
+    "name": "视觉巡检",
+    "text_len": 448,
+    "components": 0,
+    "errors": [],
+    "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\fruit-detect.png"
+  },
+  {
+    "slug": "crop-diagnosis",
+    "name": "作物诊断",
+    "text_len": 728,
+    "components": 0,
+    "errors": [],
+    "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\crop-diagnosis.png"
+  },
+  {
+    "slug": "field-inspection",
+    "name": "现场巡检",
+    "text_len": 432,
+    "components": 0,
+    "errors": [],
+    "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\field-inspection.png"
+  },
+  {
+    "slug": "chat",
+    "name": "消息中心",
+    "text_len": 239,
+    "components": 0,
+    "errors": [],
+    "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\chat.png"
+  },
+  {
+    "slug": "dashbordnew",
+    "name": "监测分析大屏",
+    "text_len": 577,
+    "components": 2,
+    "errors": [],
+    "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\dashbordnew.png"
+  },
+  {
+    "slug": "reality-twin",
+    "name": "农场实景孪生",
+    "text_len": 575,
+    "components": 1,
+    "errors": [],
+    "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\reality-twin.png"
+  },
+  {
+    "slug": "statistic",
+    "name": "地块数据总览",
+    "text_len": 777,
+    "components": 0,
+    "errors": [],
+    "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\statistic.png"
+  },
+  {
+    "slug": "farmland",
+    "name": "地块资产图谱",
+    "text_len": 1218,
+    "components": 3,
+    "errors": [],
+    "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\farmland.png"
+  },
+  {
+    "slug": "farm-map-gaode",
+    "name": "GIS农场地图",
+    "text_len": 754,
+    "components": 0,
+    "errors": [],
+    "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\farm-map-gaode.png"
+  },
+  {
+    "slug": "supply-center",
+    "name": "供给协同中心",
+    "text_len": 402,
+    "components": 3,
+    "errors": [],
+    "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\supply-center.png"
+  },
+  {
+    "slug": "market-center",
+    "name": "产销协同中心",
+    "text_len": 401,
+    "components": 3,
+    "errors": [],
+    "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\market-center.png"
+  },
+  {
+    "slug": "role",
+    "name": "数据报表中心",
+    "text_len": 3403,
+    "components": 6,
+    "errors": [],
+    "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\role.png"
+  },
+  {
+    "slug": "notice",
+    "name": "系统公告",
+    "text_len": 348,
+    "components": 0,
+    "errors": [],
+    "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\notice.png"
+  }
+]
