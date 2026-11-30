@@ -18,9 +18,9 @@
 
 ---
 
-> **桌面版（推荐）**：安装 `installer/AgriSmartPlatform-Setup-1.0.8.exe`，双击桌面图标直接打开
+> **桌面版（推荐）**：安装 `installer/AgriSmartPlatform-Setup-1.0.9.exe`，双击桌面图标直接打开
 > 「帮帮农智慧农业平台」窗口，像 QQ 一样使用，不需要浏览器。
-> v1.0.8 默认装到 `D:\AgriSmartPlatform`，升级时自动关闭旧版 Qt/Python/Java/MariaDB 进程，
+> v1.0.9 默认装到 `D:\AgriSmartPlatform`，升级时自动关闭旧版 Qt/Python/Java/MariaDB 进程，
 > 不再出现 `libssl-3.dll` 被占用导致安装中断。
 
 > **手机 App（安卓，v1.0.3）**：`installer/BangBangAgro-App-1.0.3.apk`（9.5MB，已签名）
@@ -40,7 +40,8 @@
 > ⚠️ `.host` 分享链接**必须带 `/app/` 路径**：根路径 `/?sharecode=...` 会被 WorkBuddy 网关 302 到 `/app/` 时吞掉 sharecode 参数，导致「链接不完整」403。对外的唯一分享地址用上面的 GitHub 永久入口，云端技术入口仅作备用，不要只发域名。
 > 内置账号 `admin` / `admin123`，也可以自己点「注册」新建账号（注册后直接用它登录）。
 > 这一版跑在云上，本机关机也能访问。
-> 本地完整版（Java + MariaDB + Qt 控制台）见 `installer/AgriSmartPlatform-Setup-1.0.8.exe`。
+> 本地完整版（Java + MariaDB + Qt 控制台）见 `installer/AgriSmartPlatform-Setup-1.0.9.exe`。
+> 广东 21 市真实数据证据页：本地 `http://127.0.0.1:9090/guangdong-evidence.html`，云端 `/app/guangdong-evidence.html`。
 
 > **账号体系**：注册 / 登录 / 设置安全问题 / 忘记密码找回，本地版与云端版行为一致。
 > 注册成功后如果弹「设置安全问题」，可以跳过，之后再登录不受影响。
@@ -55,11 +56,11 @@
 
 ---
 
-## 交付形态（v1.0.8）
+## 交付形态（v1.0.9）
 
 | 形态 | 交付物 | 说明 |
 |---|---|---|
-| Windows 安装包 | `installer/AgriSmartPlatform-Setup-1.0.8.exe` | 约 474 MB，默认装 D 盘，内置全部运行时（含安卓 App 1.0.3） |
+| Windows 安装包 | `installer/AgriSmartPlatform-Setup-1.0.9.exe` | 约 505 MB，默认装 D 盘，内置全部运行时与广东 21 市实景证据包 |
 | 安卓 App | `installer/BangBangAgro-App-1.0.3.apk` | 9.5 MB，签名版，可直接覆盖安装 |
 | 免安装目录 | `dist_build/` | 与安装包内容一致，可直接运行 |
 | Qt 桌面控制台 | 桌面「启动智慧农业平台」 | PySide6 原生窗口，三服务状态灯 + 一键启停 + 实时日志 |
@@ -72,6 +73,13 @@
 > - **农友圈**：注册即得 6 位农友 ID，UID 搜人、加好友、心得发布（9 图 + 话题 + 可见范围）、点赞评论、个人主页均可使用。
 > - **农场实景孪生**：手机绕地块拍 8~12 张环拍，Three.js 球面分片生成 360° 可旋转场景，支持热点标注与分享码。
 > - **内测修复**：修掉 `friendship` 表缺失、WebGL 纹理 CORS 黑屏、登录返回丢 UID、重复 WebSocket 连接误踢新会话、不存在用户可加好友、心得 XSS、分享链接 hash 路由错误共 7 个问题。
+
+> **v1.0.9 新增（广东 21 市农田实景证据包）**
+> - **21 市卫星实景**：每市中心周边约 0.2°×0.2° 的 Esri World Imagery 导出图，随安装包内置，来源与署名可追溯。
+> - **3D/实景孪生非空**：21 个 `farm_scene` + 21 张 `farm_scene_photo` + 21 条带来源的农友圈心得，打开「实景孪生」即可逐市查看。
+> - **独立证据页**：`http://127.0.0.1:9090/guangdong-evidence.html`（云端 `/app/guangdong-evidence.html`），21 张卡片展示卫星图、Open-Meteo 实测气象、作物参考与许可来源。
+> - **数据口径诚实**：当前网络无法复核广东统计年鉴 21 市官方面积，系统明确不写伪面积；卫星图不冒充地面手持照片，作物标签标注为产业布局参考。
+> - **全量验收**：20 个导航页全部有内容、零 console error；证据页 21 张卡片、21 张图片全部加载成功。
 
 > **v1.0.8 新增（安装器与运行时完整性修复）**
 > - **修复升级安装中断**：安装前按安装目录精确关闭旧版 `pythonw.exe` / `QtWebEngineProcess.exe` / `java.exe` / `mysqld.exe`，解决截图中的 `libssl-3.dll` 拒绝访问（错误代码 5）；不误杀无关程序。
@@ -388,13 +396,13 @@ HSV 空间切分三类叶片像素：
 
 ### 安装包下载：GitHub 与 Gitee 的分工
 
-Gitee 免费仓库**单文件上限 100 MB**，而 Windows 安装包约 474 MB、源码包约 162 MB，物理上无法上传到 Gitee。
+Gitee 免费仓库**单文件上限 100 MB**，而 Windows 安装包约 505 MB、源码包约 165 MB，物理上无法上传到 Gitee。
 所以两个平台分工如下：
 
 | 交付物 | 大小 | GitHub Releases | Gitee 发行版 |
 |---|---|---|---|
-| `AgriSmartPlatform-Setup-1.0.8.exe` | 474 MB | ✅ 可下载 | ❌ 超限，用 GitHub |
-| `AgriSmartPlatform-src-1.0.8.zip` | 162 MB | ✅ 可下载 | ❌ 超限，用 GitHub |
+| `AgriSmartPlatform-Setup-1.0.9.exe` | 505 MB | ✅ 可下载 | ❌ 超限，用 GitHub |
+| `AgriSmartPlatform-src-1.0.9.zip` | 165 MB | ✅ 可下载 | ❌ 超限，用 GitHub |
 | `BangBangAgro-App-1.0.3.apk` | 9.5 MB | ✅ 可下载 | ✅ 可下载 |
 
 也就是说：**代码和目录在 Gitee 上完整同步，安卓 APK 在 Gitee 也能直接下；只有 Windows 安装包和源码 zip 必须走 GitHub Releases。**

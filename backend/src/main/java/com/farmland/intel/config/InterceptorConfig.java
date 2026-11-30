@@ -30,10 +30,10 @@ public class InterceptorConfig implements WebMvcConfigurer {
                 // 与 /inventory、/notice 等同名接口天然隔离。
                 .excludePathPatterns(
                         "/", "/app", "/app/", "/app/**",
-                        "/index.html", "/favicon.ico", "/manifest.json", "/robots.txt",
+                        "/index.html", "/guangdong-evidence.html", "/favicon.ico", "/manifest.json", "/robots.txt",
                         "/static/**", "/assets/**", "/css/**", "/js/**", "/img/**",
                         "/images/**", "/fonts/**", "/models/**", "/textures/**",
-                        "/tinymce/**", "/media/**",
+                        "/guangdong/**", "/tinymce/**", "/media/**",
                         "/*.js", "/*.css", "/*.map", "/*.png", "/*.jpg", "/*.jpeg",
                         "/*.gif", "/*.svg", "/*.ico", "/*.webp", "/*.woff", "/*.woff2",
                         "/*.ttf", "/*.eot"

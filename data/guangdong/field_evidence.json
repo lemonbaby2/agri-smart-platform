@@ -1,0 +1,445 @@
+{
+  "meta": {
+    "province": "广东省",
+    "fetchedAt": "2026-12-01T02:41:38+08:00",
+    "cityCount": 21,
+    "imagery": {
+      "source": "Esri World Imagery MapServer/export",
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/export",
+      "attribution": "Esri, Maxar, Earthstar Geographics, and the GIS User Community",
+      "licenseNote": "Esri World Imagery 仅供非商业教学演示；转发需保留署名，商业部署请替换自有影像源。"
+    },
+    "weather": {
+      "source": "Open-Meteo Forecast API",
+      "url": "https://open-meteo.com/",
+      "license": "CC-BY 4.0"
+    },
+    "boundary": {
+      "source": "DataV.GeoAtlas 广东省 21 市边界",
+      "url": "https://geo.datav.aliyun.com/areas_v3/bound/440000_full.json"
+    },
+    "officialAreaNote": "当前网络下广东统计年鉴站点拒绝自动访问，未取得可复核的 21 市官方耕地面积；本数据包不编造面积字段。"
+  },
+  "cities": [
+    {
+      "adcode": "440100",
+      "name": "广州市",
+      "lng": 113.280637,
+      "lat": 23.125178,
+      "bbox": "113.18064,23.02518,113.38064,23.22518",
+      "image": "/guangdong/440100.jpg",
+      "imageBytes": 129266,
+      "cropHint": "叶菜,番茄",
+      "weather": {
+        "temperature": 19.0,
+        "humidity": 88,
+        "precipitation": 0.0,
+        "windSpeed": 4.5,
+        "soilMoisture": 0.163,
+        "weatherText": "晴",
+        "time": "2026-12-01T01:00"
+      },
+      "dataSource": "Open-Meteo(CC-BY 4.0) 气象 + Esri World Imagery 卫星实景 + DataV 行政边界"
+    },
+    {
+      "adcode": "440200",
+      "name": "韶关市",
+      "lng": 113.591544,
+      "lat": 24.801322,
+      "bbox": "113.49154,24.70132,113.69154,24.90132",
+      "image": "/guangdong/440200.jpg",
+      "imageBytes": 111348,
+      "cropHint": "水稻,烟叶",
+      "weather": {
+        "temperature": 15.2,
+        "humidity": 93,
+        "precipitation": 0.0,
+        "windSpeed": 0.4,
+        "soilMoisture": 0.406,
+        "weatherText": "晴",
+        "time": "2026-12-01T01:00"
+      },
+      "dataSource": "Open-Meteo(CC-BY 4.0) 气象 + Esri World Imagery 卫星实景 + DataV 行政边界"
+    },
+    {
+      "adcode": "440300",
+      "name": "深圳市",
+      "lng": 114.085947,
+      "lat": 22.547,
+      "bbox": "113.98595,22.44700,114.18595,22.64700",
+      "image": "/guangdong/440300.jpg",
+      "imageBytes": 117615,
+      "cropHint": "叶菜,草莓",
+      "weather": {
+        "temperature": 19.5,
+        "humidity": 88,
+        "precipitation": 0.0,
+        "windSpeed": 9.1,
+        "soilMoisture": 0.083,
+        "weatherText": "晴",
+        "time": "2026-12-01T01:00"
+      },
+      "dataSource": "Open-Meteo(CC-BY 4.0) 气象 + Esri World Imagery 卫星实景 + DataV 行政边界"
+    },
+    {
+      "adcode": "440400",
+      "name": "珠海市",
+      "lng": 113.553986,
+      "lat": 22.224979,
+      "bbox": "113.45399,22.12498,113.65399,22.32498",
+      "image": "/guangdong/440400.jpg",
+      "imageBytes": 95447,
+      "cropHint": "水产,水稻",
+      "weather": {
+        "temperature": 21.5,
+        "humidity": 85,
+        "precipitation": 0.0,
+        "windSpeed": 9.4,
+        "soilMoisture": 0.038,
+        "weatherText": "晴",
+        "time": "2026-12-01T01:00"
+      },
+      "dataSource": "Open-Meteo(CC-BY 4.0) 气象 + Esri World Imagery 卫星实景 + DataV 行政边界"
+    },
+    {
+      "adcode": "440500",
+      "name": "汕头市",
+      "lng": 116.708463,
+      "lat": 23.37102,
+      "bbox": "116.60846,23.27102,116.80846,23.47102",
+      "image": "/guangdong/440500.jpg",
+      "imageBytes": 119256,
+      "cropHint": "水稻,蔬菜",
+      "weather": {
+        "temperature": 18.5,
+        "humidity": 84,
+        "precipitation": 0.0,
+        "windSpeed": 8.0,
+        "soilMoisture": 0.015,
+        "weatherText": "晴",
+        "time": "2026-12-01T01:00"
+      },
+      "dataSource": "Open-Meteo(CC-BY 4.0) 气象 + Esri World Imagery 卫星实景 + DataV 行政边界"
+    },
+    {
+      "adcode": "440600",
+      "name": "佛山市",
+      "lng": 113.122717,
+      "lat": 23.028762,
+      "bbox": "113.02272,22.92876,113.22272,23.12876",
+      "image": "/guangdong/440600.jpg",
+      "imageBytes": 136162,
+      "cropHint": "桑葚,蔬菜",
+      "weather": {
+        "temperature": 18.8,
+        "humidity": 91,
+        "precipitation": 0.0,
+        "windSpeed": 3.2,
+        "soilMoisture": 0.123,
+        "weatherText": "晴",
+        "time": "2026-12-01T01:00"
+      },
+      "dataSource": "Open-Meteo(CC-BY 4.0) 气象 + Esri World Imagery 卫星实景 + DataV 行政边界"
+    },
+    {
+      "adcode": "440700",
+      "name": "江门市",
+      "lng": 113.094942,
+      "lat": 22.590431,
+      "bbox": "112.99494,22.49043,113.19494,22.69043",
+      "image": "/guangdong/440700.jpg",
+      "imageBytes": 134465,
+      "cropHint": "水稻,陈皮",
+      "weather": {
+        "temperature": 18.8,
+        "humidity": 90,
+        "precipitation": 0.0,
+        "windSpeed": 3.1,
+        "soilMoisture": 0.189,
+        "weatherText": "晴",
+        "time": "2026-12-01T01:00"
+      },
+      "dataSource": "Open-Meteo(CC-BY 4.0) 气象 + Esri World Imagery 卫星实景 + DataV 行政边界"
+    },
+    {
+      "adcode": "440800",
+      "name": "湛江市",
+      "lng": 110.364977,
+      "lat": 21.274898,
+      "bbox": "110.26498,21.17490,110.46498,21.37490",
+      "image": "/guangdong/440800.jpg",
+      "imageBytes": 125026,
+      "cropHint": "甘蔗,菠萝",
+      "weather": {
+        "temperature": 22.4,
+        "humidity": 88,
+        "precipitation": 0.0,
+        "windSpeed": 15.4,
+        "soilMoisture": 0.108,
+        "weatherText": "晴间多云",
+        "time": "2026-12-01T01:00"
+      },
+      "dataSource": "Open-Meteo(CC-BY 4.0) 气象 + Esri World Imagery 卫星实景 + DataV 行政边界"
+    },
+    {
+      "adcode": "440900",
+      "name": "茂名市",
+      "lng": 110.919229,
+      "lat": 21.659751,
+      "bbox": "110.81923,21.55975,111.01923,21.75975",
+      "image": "/guangdong/440900.jpg",
+      "imageBytes": 129188,
+      "cropHint": "荔枝,龙眼",
+      "weather": {
+        "temperature": 20.3,
+        "humidity": 91,
+        "precipitation": 0.0,
+        "windSpeed": 14.3,
+        "soilMoisture": 0.363,
+        "weatherText": "晴间多云",
+        "time": "2026-12-01T01:00"
+      },
+      "dataSource": "Open-Meteo(CC-BY 4.0) 气象 + Esri World Imagery 卫星实景 + DataV 行政边界"
+    },
+    {
+      "adcode": "441200",
+      "name": "肇庆市",
+      "lng": 112.472529,
+      "lat": 23.051546,
+      "bbox": "112.37253,22.95155,112.57253,23.15155",
+      "image": "/guangdong/441200.jpg",
+      "imageBytes": 111796,
+      "cropHint": "水稻,蔬菜",
+      "weather": {
+        "temperature": 18.2,
+        "humidity": 90,
+        "precipitation": 0.0,
+        "windSpeed": 3.1,
+        "soilMoisture": 0.348,
+        "weatherText": "晴",
+        "time": "2026-12-01T01:00"
+      },
+      "dataSource": "Open-Meteo(CC-BY 4.0) 气象 + Esri World Imagery 卫星实景 + DataV 行政边界"
+    },
+    {
+      "adcode": "441300",
+      "name": "惠州市",
+      "lng": 114.412599,
+      "lat": 23.079404,
+      "bbox": "114.31260,22.97940,114.51260,23.17940",
+      "image": "/guangdong/441300.jpg",
+      "imageBytes": 127607,
+      "cropHint": "荔枝,蔬菜",
+      "weather": {
+        "temperature": 17.9,
+        "humidity": 92,
+        "precipitation": 0.0,
+        "windSpeed": 3.5,
+        "soilMoisture": 0.312,
+        "weatherText": "晴",
+        "time": "2026-12-01T01:00"
+      },
+      "dataSource": "Open-Meteo(CC-BY 4.0) 气象 + Esri World Imagery 卫星实景 + DataV 行政边界"
+    },
+    {
+      "adcode": "441400",
+      "name": "梅州市",
+      "lng": 116.117582,
+      "lat": 24.299112,
+      "bbox": "116.01758,24.19911,116.21758,24.39911",
+      "image": "/guangdong/441400.jpg",
+      "imageBytes": 118808,
+      "cropHint": "茶叶,柚子",
+      "weather": {
+        "temperature": 13.9,
+        "humidity": 88,
+        "precipitation": 0.0,
+        "windSpeed": 1.5,
+        "soilMoisture": 0.347,
+        "weatherText": "晴",
+        "time": "2026-12-01T01:00"
+      },
+      "dataSource": "Open-Meteo(CC-BY 4.0) 气象 + Esri World Imagery 卫星实景 + DataV 行政边界"
+    },
+    {
+      "adcode": "441500",
+      "name": "汕尾市",
+      "lng": 115.364238,
+      "lat": 22.774485,
+      "bbox": "115.26424,22.67448,115.46424,22.87448",
+      "image": "/guangdong/441500.jpg",
+      "imageBytes": 87983,
+      "cropHint": "水稻,水产",
+      "weather": {
+        "temperature": 17.9,
+        "humidity": 86,
+        "precipitation": 0.0,
+        "windSpeed": 10.7,
+        "soilMoisture": 0.165,
+        "weatherText": "晴间多云",
+        "time": "2026-12-01T01:00"
+      },
+      "dataSource": "Open-Meteo(CC-BY 4.0) 气象 + Esri World Imagery 卫星实景 + DataV 行政边界"
+    },
+    {
+      "adcode": "441600",
+      "name": "河源市",
+      "lng": 114.697802,
+      "lat": 23.746266,
+      "bbox": "114.59780,23.64627,114.79780,23.84627",
+      "image": "/guangdong/441600.jpg",
+      "imageBytes": 107425,
+      "cropHint": "茶叶,猕猴桃",
+      "weather": {
+        "temperature": 15.3,
+        "humidity": 92,
+        "precipitation": 0.0,
+        "windSpeed": 0.3,
+        "soilMoisture": 0.324,
+        "weatherText": "晴",
+        "time": "2026-12-01T01:00"
+      },
+      "dataSource": "Open-Meteo(CC-BY 4.0) 气象 + Esri World Imagery 卫星实景 + DataV 行政边界"
+    },
+    {
+      "adcode": "441700",
+      "name": "阳江市",
+      "lng": 111.975107,
+      "lat": 21.859222,
+      "bbox": "111.87511,21.75922,112.07511,21.95922",
+      "image": "/guangdong/441700.jpg",
+      "imageBytes": 119067,
+      "cropHint": "荔枝,水稻",
+      "weather": {
+        "temperature": 19.8,
+        "humidity": 92,
+        "precipitation": 0.0,
+        "windSpeed": 5.6,
+        "soilMoisture": 0.278,
+        "weatherText": "晴间多云",
+        "time": "2026-12-01T01:00"
+      },
+      "dataSource": "Open-Meteo(CC-BY 4.0) 气象 + Esri World Imagery 卫星实景 + DataV 行政边界"
+    },
+    {
+      "adcode": "441800",
+      "name": "清远市",
+      "lng": 113.051227,
+      "lat": 23.685022,
+      "bbox": "112.95123,23.58502,113.15123,23.78502",
+      "image": "/guangdong/441800.jpg",
+      "imageBytes": 113533,
+      "cropHint": "清远鸡,茶叶",
+      "weather": {
+        "temperature": 17.0,
+        "humidity": 89,
+        "precipitation": 0.0,
+        "windSpeed": 1.9,
+        "soilMoisture": 0.328,
+        "weatherText": "晴",
+        "time": "2026-12-01T01:00"
+      },
+      "dataSource": "Open-Meteo(CC-BY 4.0) 气象 + Esri World Imagery 卫星实景 + DataV 行政边界"
+    },
+    {
+      "adcode": "441900",
+      "name": "东莞市",
+      "lng": 113.746262,
+      "lat": 23.046237,
+      "bbox": "113.64626,22.94624,113.84626,23.14624",
+      "image": "/guangdong/441900.jpg",
+      "imageBytes": 143066,
+      "cropHint": "蔬菜,花卉",
+      "weather": {
+        "temperature": 18.4,
+        "humidity": 91,
+        "precipitation": 0.0,
+        "windSpeed": 4.0,
+        "soilMoisture": 0.203,
+        "weatherText": "晴",
+        "time": "2026-12-01T01:00"
+      },
+      "dataSource": "Open-Meteo(CC-BY 4.0) 气象 + Esri World Imagery 卫星实景 + DataV 行政边界"
+    },
+    {
+      "adcode": "442000",
+      "name": "中山市",
+      "lng": 113.382391,
+      "lat": 22.521113,
+      "bbox": "113.28239,22.42111,113.48239,22.62111",
+      "image": "/guangdong/442000.jpg",
+      "imageBytes": 124044,
+      "cropHint": "水产,蔬菜",
+      "weather": {
+        "temperature": 19.6,
+        "humidity": 87,
+        "precipitation": 0.0,
+        "windSpeed": 6.2,
+        "soilMoisture": 0.237,
+        "weatherText": "晴",
+        "time": "2026-12-01T01:00"
+      },
+      "dataSource": "Open-Meteo(CC-BY 4.0) 气象 + Esri World Imagery 卫星实景 + DataV 行政边界"
+    },
+    {
+      "adcode": "445100",
+      "name": "潮州市",
+      "lng": 116.632301,
+      "lat": 23.661701,
+      "bbox": "116.53230,23.56170,116.73230,23.76170",
+      "image": "/guangdong/445100.jpg",
+      "imageBytes": 129127,
+      "cropHint": "茶叶,柑橘",
+      "weather": {
+        "temperature": 14.8,
+        "humidity": 94,
+        "precipitation": 0.0,
+        "windSpeed": 1.8,
+        "soilMoisture": 0.204,
+        "weatherText": "晴",
+        "time": "2026-12-01T01:00"
+      },
+      "dataSource": "Open-Meteo(CC-BY 4.0) 气象 + Esri World Imagery 卫星实景 + DataV 行政边界"
+    },
+    {
+      "adcode": "445200",
+      "name": "揭阳市",
+      "lng": 116.355733,
+      "lat": 23.543778,
+      "bbox": "116.25573,23.44378,116.45573,23.64378",
+      "image": "/guangdong/445200.jpg",
+      "imageBytes": 136385,
+      "cropHint": "蔬菜,青橄榄",
+      "weather": {
+        "temperature": 16.1,
+        "humidity": 92,
+        "precipitation": 0.0,
+        "windSpeed": 3.2,
+        "soilMoisture": 0.181,
+        "weatherText": "晴",
+        "time": "2026-12-01T01:00"
+      },
+      "dataSource": "Open-Meteo(CC-BY 4.0) 气象 + Esri World Imagery 卫星实景 + DataV 行政边界"
+    },
+    {
+      "adcode": "445300",
+      "name": "云浮市",
+      "lng": 112.044439,
+      "lat": 22.929801,
+      "bbox": "111.94444,22.82980,112.14444,23.02980",
+      "image": "/guangdong/445300.jpg",
+      "imageBytes": 93254,
+      "cropHint": "蚕桑,水稻",
+      "weather": {
+        "temperature": 17.8,
+        "humidity": 93,
+        "precipitation": 0.0,
+        "windSpeed": 0.7,
+        "soilMoisture": 0.315,
+        "weatherText": "晴",
+        "time": "2026-12-01T01:00"
+      },
+      "dataSource": "Open-Meteo(CC-BY 4.0) 气象 + Esri World Imagery 卫星实景 + DataV 行政边界"
+    }
+  ]
+}
