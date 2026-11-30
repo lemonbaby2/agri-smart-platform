@@ -4,7 +4,7 @@ import os, zipfile
 from pathlib import Path
 
 ROOT = Path(r"E:\现代信息\agri-smart-platform")
-OUT = ROOT / "installer" / "AgriSmartPlatform-src-1.0.4.zip"
+OUT = ROOT / "installer" / "AgriSmartPlatform-src-1.0.5.zip"
 OUT.parent.mkdir(parents=True, exist_ok=True)
 
 # 明确纳入的顶层项
@@ -40,7 +40,7 @@ INCLUDE_DIRS = [
 ]
 VISION_PY = ["diagnosis_service.py", "onnx_engine.py", "export_onnx.py",
              "verify_onnx.py", "run_server.py", "train_corn_agml.py",
-             "detect_tools.py", "api_server.py"]
+             "detect_tools.py", "api_server.py", "daily_weight_iteration.py"]
 
 SKIP_DIR_NAMES = {"__pycache__", "node_modules", ".git", "target", "dist", ".venv",
                   ".gradle", ".idea"}

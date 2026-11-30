@@ -87,3 +87,8 @@ temp/
 # ---------- 嵌套 Git 元数据 ----------
 public-entry/.git/
 **/.git/
+
+# ---------- 独立仓库 / 工具目录 ----------
+# public-entry 是 agri-entry 永久入口的独立仓库，不纳入主仓库
+public-entry/
+.workbuddy/

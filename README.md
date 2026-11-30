@@ -18,12 +18,12 @@
 
 ---
 
-> **桌面版（推荐）**：安装 `installer/AgriSmartPlatform-Setup-1.0.4.exe`，双击桌面图标直接打开
+> **桌面版（推荐）**：安装 `installer/AgriSmartPlatform-Setup-1.0.5.exe`，双击桌面图标直接打开
 > 「帮帮农智慧农业平台」窗口，像 QQ 一样使用，不需要浏览器。
 
-> **手机 App（安卓，v1.0.2）**：`installer/BangBangAgro-App-1.0.2.apk`（9.5MB，已签名）
+> **手机 App（安卓，v1.0.3）**：`installer/BangBangAgro-App-1.0.3.apk`（9.5MB，已签名）
 > 默认连云端账号中心，电脑可不开机；v1.0.1 修复分享码缺失导致的登录失败，
-> v1.0.2 修复「抓拍分析」后决策中心不刷新、监控模式状态误报的问题。
+> v1.0.2 修复「抓拍分析」后决策中心不刷新、监控模式状态误报；v1.0.3 全网重建，内嵌最新页面与云端登录修复。
 > 装到手机后可以连蓝牙传感器自动读温湿度、扫棚口信标一键打卡巡检。
 > 为什么必须装 App：iPhone 的 Safari 至今不支持网页蓝牙（Web Bluetooth），只靠网页连不了设备。
 > 技术栈 Capacitor 7 + `@capacitor-community/bluetooth-le`，Vue3 代码复用约 95%。
@@ -39,7 +39,7 @@
 > ⚠️ `.host` 分享链接**必须带 `/app/` 路径**：根路径 `/?sharecode=...` 会被 WorkBuddy 网关 302 到 `/app/` 时吞掉 sharecode 参数，导致「链接不完整」403。对外的唯一分享地址用上面的 GitHub 永久入口，云端技术入口仅作备用，不要只发域名。
 > 内置账号 `admin` / `admin123`，也可以自己点「注册」新建账号（注册后直接用它登录）。
 > 这一版跑在云上，本机关机也能访问。
-> 本地完整版（Java + MariaDB + Qt 控制台）见 `installer/AgriSmartPlatform-Setup-1.0.4.exe`。
+> 本地完整版（Java + MariaDB + Qt 控制台）见 `installer/AgriSmartPlatform-Setup-1.0.5.exe`。
 
 > **账号体系**：注册 / 登录 / 设置安全问题 / 忘记密码找回，本地版与云端版行为一致。
 > 注册成功后如果弹「设置安全问题」，可以跳过，之后再登录不受影响。
@@ -54,12 +54,12 @@
 
 ---
 
-## 交付形态（v1.0.0）
+## 交付形态（v1.0.5）
 
 | 形态 | 交付物 | 说明 |
 |---|---|---|
-| Windows 安装包 | `installer/AgriSmartPlatform-Setup-1.0.4.exe` | 439 MB，双击安装，内置全部运行时（含安卓 App 1.0.2） |
-| 安卓 App 修复版 | `installer/BangBangAgro-App-1.0.2.apk` | 9.5 MB，修好手机端云端登录；可直接覆盖安装 |
+| Windows 安装包 | `installer/AgriSmartPlatform-Setup-1.0.5.exe` | 422 MB，双击安装，内置全部运行时（含安卓 App 1.0.3） |
+| 安卓 App | `installer/BangBangAgro-App-1.0.3.apk` | 9.5 MB，签名版，可直接覆盖安装 |
 | 免安装目录 | `dist_build/` | 与安装包内容一致，可直接运行 |
 | Qt 桌面控制台 | 桌面「启动智慧农业平台」 | PySide6 原生窗口，三服务状态灯 + 一键启停 + 实时日志 |
 | Web 工作台 | `http://localhost:9090` | 自动跳转 `/app/`，账号 `admin` / `admin123` |
@@ -358,6 +358,22 @@ HSV 空间切分三类叶片像素：
 
 | 仓库 | 用途 |
 |---|---|
+| [lemonbaby2/agri-smart-platform](https://github.com/lemonbaby2/agri-smart-platform) | GitHub 主仓库（源码 + Releases 下载） |
+| [li-zipeng123/agri-smart-platform](https://gitee.com/li-zipeng123/agri-smart-platform) | Gitee 国内镜像（源码 + 安卓 APK 附件） |
 | [lemonbaby2/agri-entry](https://github.com/lemonbaby2/agri-entry) | 手机/微信分享用的无参数永久跳转入口 |
 | [lemonbaby2/challenge-cup-report](https://github.com/lemonbaby2/challenge-cup-report) | 挑战杯科技发明制作类作品报告与原创图表构建源码 |
 | [lemonbaby2/zhinongbao-agri-data-book](https://github.com/lemonbaby2/zhinongbao-agri-data-book) | 智农宝数据手册与阅读器 |
+
+### 安装包下载：GitHub 与 Gitee 的分工
+
+Gitee 免费仓库**单文件上限 100 MB**，而 Windows 安装包 422 MB、源码包 137 MB，物理上无法上传到 Gitee。
+所以两个平台分工如下：
+
+| 交付物 | 大小 | GitHub Releases | Gitee 发行版 |
+|---|---|---|---|
+| `AgriSmartPlatform-Setup-1.0.5.exe` | 422 MB | ✅ 可下载 | ❌ 超限，用 GitHub |
+| `AgriSmartPlatform-src-1.0.5.zip` | 137 MB | ✅ 可下载 | ❌ 超限，用 GitHub |
+| `BangBangAgro-App-1.0.3.apk` | 9.5 MB | ✅ 可下载 | ✅ 可下载 |
+
+也就是说：**代码和目录在 Gitee 上完整同步，安卓 APK 在 Gitee 也能直接下；只有 Windows 安装包和源码 zip 必须走 GitHub Releases。**
+
