@@ -18,8 +18,10 @@
 
 ---
 
-> **桌面版（推荐）**：安装 `installer/AgriSmartPlatform-Setup-1.0.7.exe`，双击桌面图标直接打开
+> **桌面版（推荐）**：安装 `installer/AgriSmartPlatform-Setup-1.0.8.exe`，双击桌面图标直接打开
 > 「帮帮农智慧农业平台」窗口，像 QQ 一样使用，不需要浏览器。
+> v1.0.8 默认装到 `D:\AgriSmartPlatform`，升级时自动关闭旧版 Qt/Python/Java/MariaDB 进程，
+> 不再出现 `libssl-3.dll` 被占用导致安装中断。
 
 > **手机 App（安卓，v1.0.3）**：`installer/BangBangAgro-App-1.0.3.apk`（9.5MB，已签名）
 > 默认连云端账号中心，电脑可不开机；v1.0.1 修复分享码缺失导致的登录失败，
@@ -30,16 +32,15 @@
 > 打包细节见 `docs/App打包与蓝牙说明.md`。
 
 > **手机/微信/QQ 分享入口（永久，推荐发这条）**：https://lemonbaby2.github.io/agri-entry/
-> 这个入口不带任何 `?` 参数，聊天软件不会截断；打开后自动跳到云端完整地址。
+> 这个入口不带任何 `?` 参数，聊天软件不会截断；打开后自动跳到云端完整地址。2026-12-01 实测 HTTP 200。
 >
 > **云端技术入口（不要发给别人）**：https://brics-agent-prep.app.workbuddy.host/app/?sharecode=QQTKP5VRM6
-> **固定备用入口（本机需开机）**：https://pc-20251018bohh.tail83f79e.ts.net/app/
-> **临时隧道**：已停用，旧 `wheel-houston-represented-ice.trycloudflare.com` 域名已失效，不再作为交付入口。
+> 同样实测 HTTP 200。旧 Tailscale 固定备用域名当前返回 502、旧 Cloudflare 临时隧道已停用，均不再作为交付入口。
 >
 > ⚠️ `.host` 分享链接**必须带 `/app/` 路径**：根路径 `/?sharecode=...` 会被 WorkBuddy 网关 302 到 `/app/` 时吞掉 sharecode 参数，导致「链接不完整」403。对外的唯一分享地址用上面的 GitHub 永久入口，云端技术入口仅作备用，不要只发域名。
 > 内置账号 `admin` / `admin123`，也可以自己点「注册」新建账号（注册后直接用它登录）。
 > 这一版跑在云上，本机关机也能访问。
-> 本地完整版（Java + MariaDB + Qt 控制台）见 `installer/AgriSmartPlatform-Setup-1.0.7.exe`。
+> 本地完整版（Java + MariaDB + Qt 控制台）见 `installer/AgriSmartPlatform-Setup-1.0.8.exe`。
 
 > **账号体系**：注册 / 登录 / 设置安全问题 / 忘记密码找回，本地版与云端版行为一致。
 > 注册成功后如果弹「设置安全问题」，可以跳过，之后再登录不受影响。
@@ -54,16 +55,16 @@
 
 ---
 
-## 交付形态（v1.0.7）
+## 交付形态（v1.0.8）
 
 | 形态 | 交付物 | 说明 |
 |---|---|---|
-| Windows 安装包 | `installer/AgriSmartPlatform-Setup-1.0.7.exe` | 约 430 MB，双击安装，内置全部运行时（含安卓 App 1.0.3） |
+| Windows 安装包 | `installer/AgriSmartPlatform-Setup-1.0.8.exe` | 约 474 MB，默认装 D 盘，内置全部运行时（含安卓 App 1.0.3） |
 | 安卓 App | `installer/BangBangAgro-App-1.0.3.apk` | 9.5 MB，签名版，可直接覆盖安装 |
 | 免安装目录 | `dist_build/` | 与安装包内容一致，可直接运行 |
 | Qt 桌面控制台 | 桌面「启动智慧农业平台」 | PySide6 原生窗口，三服务状态灯 + 一键启停 + 实时日志 |
 | Web 工作台 | `http://localhost:9090` | 自动跳转 `/app/`，账号 `admin` / `admin123` |
-| 公网演示 | 安装目录「公网分享-临时链接.bat」 | 生成 `https://xxx.trycloudflare.com`，随时开关 |
+| 公网演示 | https://lemonbaby2.github.io/agri-entry/ | 永久入口，云端在线不依赖本机；临时隧道仍可从安装目录生成 |
 
 > **v1.0.6 新增（农友协作与在线看板）**
 > - **农户在线看板**：左侧菜单「农户在线看板」，每 5 秒刷新，展示每个农户的好友数、实景农场数、心得数、在线状态和最近活跃时间；登录后可按昵称/用户名/农友 ID 搜索并直接加好友、看主页、私信。
@@ -71,6 +72,13 @@
 > - **农友圈**：注册即得 6 位农友 ID，UID 搜人、加好友、心得发布（9 图 + 话题 + 可见范围）、点赞评论、个人主页均可使用。
 > - **农场实景孪生**：手机绕地块拍 8~12 张环拍，Three.js 球面分片生成 360° 可旋转场景，支持热点标注与分享码。
 > - **内测修复**：修掉 `friendship` 表缺失、WebGL 纹理 CORS 黑屏、登录返回丢 UID、重复 WebSocket 连接误踢新会话、不存在用户可加好友、心得 XSS、分享链接 hash 路由错误共 7 个问题。
+
+> **v1.0.8 新增（安装器与运行时完整性修复）**
+> - **修复升级安装中断**：安装前按安装目录精确关闭旧版 `pythonw.exe` / `QtWebEngineProcess.exe` / `java.exe` / `mysqld.exe`，解决截图中的 `libssl-3.dll` 拒绝访问（错误代码 5）；不误杀无关程序。
+> - **默认安装到 D 盘**：有 D 盘且剩余 ≥2GB 时默认 `D:\AgriSmartPlatform`，否则回退系统盘；不再沿用旧版 C 盘路径，旧数据不删除。
+> - **修复启动闪退**：补齐嵌入式 Python 的 `python312.zip` 标准库（`encodings` 等），并隔离外部 `PYTHONPATH/PYTHONHOME`，避免 WorkBuddy/IDE/Anaconda 环境变量污染。
+> - **公网入口校准**：永久入口与云端入口实测 HTTP 200；失效的 Tailscale 固定域名从入口页、README 与使用说明中移除。
+> - **本机验收**：D 盘安装完成并启动，`/health`、`/api/health`、`/app/`、`/app/login` 全部 HTTP 200。
 
 > **v1.0.7 新增（广东真实数据接入与全链路打通）**
 > - **3D 数字孪生黑屏修复**：恢复 9 张缺失的 Three.js 贴图（grass/soil/rain/snow/smoke），灌入广东 21 市真实地块，打开即见 21 块农田与作物模型。
@@ -380,13 +388,13 @@ HSV 空间切分三类叶片像素：
 
 ### 安装包下载：GitHub 与 Gitee 的分工
 
-Gitee 免费仓库**单文件上限 100 MB**，而 Windows 安装包 422 MB、源码包 137 MB，物理上无法上传到 Gitee。
+Gitee 免费仓库**单文件上限 100 MB**，而 Windows 安装包约 474 MB、源码包约 162 MB，物理上无法上传到 Gitee。
 所以两个平台分工如下：
 
 | 交付物 | 大小 | GitHub Releases | Gitee 发行版 |
 |---|---|---|---|
-| `AgriSmartPlatform-Setup-1.0.5.exe` | 422 MB | ✅ 可下载 | ❌ 超限，用 GitHub |
-| `AgriSmartPlatform-src-1.0.7.zip` | 137 MB | ✅ 可下载 | ❌ 超限，用 GitHub |
+| `AgriSmartPlatform-Setup-1.0.8.exe` | 474 MB | ✅ 可下载 | ❌ 超限，用 GitHub |
+| `AgriSmartPlatform-src-1.0.8.zip` | 162 MB | ✅ 可下载 | ❌ 超限，用 GitHub |
 | `BangBangAgro-App-1.0.3.apk` | 9.5 MB | ✅ 可下载 | ✅ 可下载 |
 
 也就是说：**代码和目录在 Gitee 上完整同步，安卓 APK 在 Gitee 也能直接下；只有 Windows 安装包和源码 zip 必须走 GitHub Releases。**

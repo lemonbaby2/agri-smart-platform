@@ -4,7 +4,7 @@
 ; ============================================================
 
 #define MyAppName "帮帮农智慧农业平台"
-#define MyAppVersion "1.0.7"
+#define MyAppVersion "1.0.8"
 #define MyAppPublisher "帮帮农智慧农业平台"
 #define MyAppDesc "作物生长状态与病虫害智能诊断系统"
 
@@ -20,7 +20,10 @@ VersionInfoDescription={#MyAppName} 安装程序
 
 ; 装到 C:\AgriSmartPlatform：数据库需要可写的 data 目录，
 ; 放在 Program Files 下会被 UAC 拦住，导致数据库起不来。
-DefaultDirName={sd}\AgriSmartPlatform
+; 默认装 D 盘；无 D 盘或 D 盘空间不足时回退系统盘。
+; 不沿用旧安装目录，否则老用户升级会被 Inno 自动带回 C:\AgriSmartPlatform。
+DefaultDirName={code:GetDefaultInstallDir}
+UsePreviousAppDir=no
 DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=yes
 AllowNoIcons=yes
@@ -43,7 +46,11 @@ Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
 ShowLanguageDialog=no
-CloseApplications=no
+; 兜底：若还有被占用的文件，安装引擎自动关闭本软件相关进程，不弹「拒绝访问」。
+; 主逻辑在 [Code].StopOldServices，按安装目录精确结束，不误杀无关程序。
+CloseApplications=yes
+CloseApplicationsFilter=pythonw.exe,python.exe,java.exe,mysqld.exe,QtWebEngineProcess.exe,*.dll,*.pyd,*.jar
+RestartApplications=no
 
 [Languages]
 Name: "chs"; MessagesFile: "compiler:Languages\ChineseSimplified.isl"
@@ -108,41 +115,69 @@ begin
   end;
 end;
 
-{ 升级安装前先停掉旧版服务。
-  否则 java.exe 会锁住 backend.jar、mysqld.exe 会锁住 data\mysql，
-  覆盖文件时直接失败，用户看到的是「安装中途报错」。 }
+{ 默认安装目录：优先 D 盘；没有 D 盘或 D 盘不足 2GB 时回退系统盘。 }
+function GetDefaultInstallDir(Param: String): String;
+var
+  FreeMB, TotalMB: Cardinal;
+begin
+  Result := ExpandConstant('{sd}\AgriSmartPlatform');
+  if DirExists('D:\') then
+  begin
+    if GetSpaceOnDisk('D:\', True, FreeMB, TotalMB) and (FreeMB >= 2048) then
+      Result := 'D:\AgriSmartPlatform';
+  end;
+end;
+
+{ 升级安装前停掉旧版进程。
+  1) 旧目录里的停止脚本先停 Java / Python / MariaDB；
+  2) 再按「可执行文件在 AgriSmartPlatform 安装目录内」精确结束残留进程，
+     覆盖 pythonw.exe / QtWebEngineProcess.exe 这类锁住 libssl-3.dll 的桌面端；
+  3) 最后兜底结束命令行带 backend.jar 的 Java。
+  只处理 C/D 盘的安装目录和本次目标目录，不动用户其它软件。 }
 procedure StopOldServices();
 var
   ResultCode: Integer;
-  StopBat: String;
-  TmpBat: String;
-  Script: String;
+  StopBat, TmpBat, Ps1: String;
+  BatScript, PsScript: String;
 begin
-  // 首选：旧版自带的停止脚本（会按序停 Java / Python / MariaDB）
   StopBat := ExpandConstant('{app}\停止智慧农业平台.bat');
   if FileExists(StopBat) then
   begin
-    // .bat 必须经 cmd.exe 启动，Inno 的 Exec 不能直接执行批处理
     Exec(ExpandConstant('{cmd}'), '/c ""' + StopBat + '""', '',
          SW_HIDE, ewWaitUntilTerminated, ResultCode);
-    Sleep(2000);
-    Exit;
+    Sleep(1200);
   end;
 
-  // 兜底：老版本没有停止脚本时，先用临时批处理精确结束占用文件的进程。
-  // 只匹配命令行里带 backend.jar 的 java，不动用户其它 Java 程序。
-  TmpBat := ExpandConstant('{tmp}\agri_stop_old.bat');
-  Script := '@echo off' + #13#10 +
-            'powershell -NoProfile -ExecutionPolicy Bypass -Command "' +
-            'Get-CimInstance Win32_Process -Filter \"Name=''java.exe''\" | ' +
-            'Where-Object { $_.CommandLine -like ''*backend.jar*'' } | ' +
-            'ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }"' + #13#10 +
-            'taskkill /F /IM mysqld.exe /T >nul 2>&1' + #13#10;
-  if SaveStringToFile(TmpBat, Script, False) then
+  Ps1 := ExpandConstant('{tmp}\agri_stop_running.ps1');
+  PsScript := '$ErrorActionPreference = ''SilentlyContinue''' + #13#10 +
+    '$roots = @(''C:\AgriSmartPlatform\'', ''D:\AgriSmartPlatform\'')' + #13#10 +
+    '$appRoot = ''' + ExpandConstant('{app}') + '\' + '''' + #13#10 +
+    'if (-not ($roots -contains $appRoot)) { $roots += $appRoot }' + #13#10 +
+    '$procs = Get-CimInstance Win32_Process | Where-Object {' + #13#10 +
+    '  $p = $_; $exe = $p.ExecutablePath; $cl = $p.CommandLine' + #13#10 +
+    '  $byPath = $false' + #13#10 +
+    '  foreach ($root in $roots) { if ($exe -and $exe.StartsWith($root, [System.StringComparison]::OrdinalIgnoreCase)) { $byPath = $true; break } }' + #13#10 +
+    '  $byCmd = $false' + #13#10 +
+    '  if ($cl) {' + #13#10 +
+    '    $normalized = $cl.Replace(''/'', ''\'')' + #13#10 +
+    '    foreach ($root in $roots) { if ($normalized.IndexOf($root, [System.StringComparison]::OrdinalIgnoreCase) -ge 0) { $byCmd = $true; break } }' + #13#10 +
+    '  }' + #13#10 +
+    '  $byPath -or $byCmd' + #13#10 +
+    '}' + #13#10 +
+    'foreach ($p in $procs) { Stop-Process -Id $p.ProcessId -Force -ErrorAction SilentlyContinue }' + #13#10 +
+    'Get-CimInstance Win32_Process -Filter "Name=''java.exe''" | Where-Object { $_.CommandLine -like ''*backend.jar*'' } | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }' + #13#10;
+
+  if not SaveStringToFile(Ps1, PsScript, False) then
+    Exit;
+
+  TmpBat := ExpandConstant('{tmp}\agri_stop_running.bat');
+  BatScript := '@echo off' + #13#10 +
+    'powershell -NoProfile -ExecutionPolicy Bypass -File "' + Ps1 + '" >nul 2>&1' + #13#10;
+  if SaveStringToFile(TmpBat, BatScript, False) then
   begin
     Exec(ExpandConstant('{cmd}'), '/c ""' + TmpBat + '""', '',
          SW_HIDE, ewWaitUntilTerminated, ResultCode);
-    Sleep(1800);
+    Sleep(2500);
   end;
 end;
 
@@ -161,8 +196,9 @@ begin
              '① 双击桌面「启动智慧农业平台」，直接打开桌面应用窗口' + #13#10 +
              '② 无需浏览器，窗口内直接登录使用' + #13#10 +
              '③ 默认账号：admin    密码：admin123' + #13#10 +
-             '④ 账号已与云端打通：手机/其它电脑注册的账号，这里直接能登录' + #13#10 +
-             '⑤ 左侧菜单进入「作物诊断」，先选作物再上传叶片照片' + #13#10#13#10 +
+             '④ 升级安装会自动关闭旧版窗口，不再出现 libssl-3.dll 被占用' + #13#10 +
+             '⑤ 默认安装到 D:\AgriSmartPlatform；旧版 C 盘数据不会被删除' + #13#10 +
+             '⑥ 左侧菜单进入「作物诊断」，先选作物再上传叶片照片' + #13#10#13#10 +
              '详细说明见安装目录下的 docs\使用说明.txt',
              mbInformation, MB_OK);
   end;
