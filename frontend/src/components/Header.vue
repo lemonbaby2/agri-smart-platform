@@ -168,6 +168,21 @@ export default {
 
 .breadcrumb {
   margin-left: 15px;
+  white-space: nowrap;
+}
+
+/* 手机端只保留当前页名，否则「首页 / 某某页」会被挤成两行竖排 */
+@media (max-width: 768px) {
+  .breadcrumb {
+    margin-left: 8px;
+  }
+  .breadcrumb :deep(.el-breadcrumb__item:first-child),
+  .breadcrumb :deep(.el-breadcrumb__separator) {
+    display: none;
+  }
+  .breadcrumb :deep(.el-breadcrumb__inner) {
+    white-space: nowrap;
+  }
 }
 
 :deep(.breadcrumb .el-breadcrumb__item) {

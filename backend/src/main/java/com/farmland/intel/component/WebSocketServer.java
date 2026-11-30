@@ -40,7 +40,8 @@ public class WebSocketServer {
     // 用户ID到用户名的映射，方便群聊时查找
     public static final Map<String, Integer> userOnlineIds = new ConcurrentHashMap<>();
 
-    // 已认证的会话集合（key = username）
+    // 已认证的会话集合（key = session.getId()）。
+    // 早期用 username 做 key，同一账号多端登录时旧连接断开会把新连接也标成未认证。
     private static final Set<String> authenticatedSessions = ConcurrentHashMap.newKeySet();
 
     @OnOpen
@@ -76,12 +77,12 @@ public class WebSocketServer {
                 return;
             }
 
-            // 认证通过，注册会话
-            authenticatedSessions.add(username);
+            // 认证通过，注册会话（按 sessionId 记录，避免多端互相踢下线）
+            authenticatedSessions.add(session.getId());
 
             // 关闭同一用户名的旧连接
             Session oldSession = sessionMap.get(username);
-            if (oldSession != null && oldSession.isOpen()) {
+            if (oldSession != null && oldSession.isOpen() && !oldSession.getId().equals(session.getId())) {
                 try {
                     oldSession.close();
                 } catch (Exception e) {
@@ -110,7 +111,7 @@ public class WebSocketServer {
         }
 
         // 未认证的会话不允许发送业务消息
-        if (!authenticatedSessions.contains(username)) {
+        if (!authenticatedSessions.contains(session.getId())) {
             log.warn("未认证的WebSocket消息，username={}", username);
             try {
                 session.close(new CloseReason(CloseReason.CloseCodes.VIOLATED_POLICY, "未认证"));
@@ -156,9 +157,12 @@ public class WebSocketServer {
 
     @OnClose
     public void onClose(Session session, @PathParam("username") String username) {
-        sessionMap.remove(username);
-        userOnlineIds.remove(username);
-        authenticatedSessions.remove(username);
+        // 只移除当前这条会话：旧连接关闭时不能把已顶替它的新连接状态删掉
+        if (session != null) authenticatedSessions.remove(session.getId());
+        if (username != null && session != null && session == sessionMap.get(username)) {
+            sessionMap.remove(username);
+            userOnlineIds.remove(username);
+        }
         log.info("连接关闭，移除username={}, 当前在线人数为：{}", username, sessionMap.size());
 
         broadcastOnlineUsers();
@@ -167,10 +171,10 @@ public class WebSocketServer {
     @OnError
     public void onError(Session session, @PathParam("username") String username, Throwable error) {
         log.error("WebSocket发生错误，username={}", username, error);
-        if (username != null && sessionMap.containsKey(username)) {
+        if (session != null) authenticatedSessions.remove(session.getId());
+        if (username != null && session != null && session == sessionMap.get(username)) {
             sessionMap.remove(username);
             userOnlineIds.remove(username);
-            authenticatedSessions.remove(username);
             log.info("错误处理：已移除username={}的session，当前在线人数：{}", username, sessionMap.size());
         }
     }

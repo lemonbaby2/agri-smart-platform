@@ -74,6 +74,7 @@ import {
   Bell,
   Box,
   ChatDotSquare,
+  ChatLineSquare,
   Connection,
   Cpu,
   DataAnalysis,
@@ -99,6 +100,8 @@ const mainMenus = [
   { path: '/auto-patrol', icon: Connection, title: '无人农场指挥中心' },
   { path: '/alert-center', icon: DataAnalysis, title: '预警研判中心' },
   { path: '/farmmap3d', icon: OfficeBuilding, title: '3D 数字孪生' },
+  { path: '/community', icon: ChatLineSquare, title: '农友圈' },
+  { path: '/online-farmers', icon: Connection, title: '农户在线看板' },
   { path: '/aether-monitor', icon: Cpu, title: '环境监测' },
   { path: '/fruit-detect', icon: PictureRounded, title: '视觉巡检' },
   { path: '/crop-diagnosis', icon: FirstAidKit, title: '作物诊断' },
@@ -113,6 +116,7 @@ const supportGroups = [
     title: '农场数据',
     children: [
       { path: '/dashbordnew', icon: DataLine, title: '监测分析大屏' },
+      { path: '/reality-twin', icon: PictureRounded, title: '农场实景孪生' },
       { path: '/statistic', icon: PieChart, title: '地块数据总览' },
       { path: '/farmland', icon: LocationInformation, title: '地块资产图谱' },
       { path: '/farm-map-gaode', icon: MapLocation, title: 'GIS 农场地图' }

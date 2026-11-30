@@ -8,6 +8,7 @@ import request from '@/utils/request'
 import { assetUrl } from '@/utils/assetUrl'
 import { installLegacyElementIcons, mountLegacyElementIconFallbacks } from '@/utils/legacyElementIcons'
 import { handleApiError } from '@/utils/errorHandler'
+import { getStoredUser } from '@/utils/authStorage'
 import './assets/gloable.css'
 import './assets/green-theme.css'
 import './assets/showcase-operations.css'
@@ -30,3 +31,27 @@ app.config.globalProperties.$assetUrl = assetUrl
 
 app.mount('#app')
 mountLegacyElementIconFallbacks()
+
+// ---- 全局在线心跳 -------------------------------------------------------
+// 登录后每 20 秒上报一次，农户在线看板按 90 秒窗口展示在线状态。
+// 心跳是「尽力而为」的后台请求：失败不弹错、不打断业务、401 不踢用户。
+function isCloudBackend() {
+  const base = String(request.defaults.baseURL || '')
+  return /app\.workbuddy\.host/i.test(base) || /app\.workbuddy\.host/i.test(window.location.href)
+}
+
+function sendHeartbeat() {
+  if (isCloudBackend()) return
+  const user = getStoredUser()
+  if (!user || !user.token) return
+  request.post('/community/presence/heartbeat', {
+    page: window.location.pathname,
+    client: navigator.userAgent.indexOf('Android') >= 0 ? 'app' : 'web'
+  }, { silentAuth: true, timeout: 5000 }).catch(() => {})
+}
+
+setTimeout(sendHeartbeat, 3000)
+setInterval(sendHeartbeat, 20000)
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden) sendHeartbeat()
+})

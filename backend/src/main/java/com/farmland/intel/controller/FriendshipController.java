@@ -45,11 +45,14 @@ public class FriendshipController {
     public Result addFriend(@RequestBody Map<String, Object> body) {
         User currentUser = TokenUtils.getCurrentUser();
         if (currentUser == null) return Result.error("401", "未登录");
-        Integer friendId = body == null ? null : (Integer) body.get("friendId");
+        Object raw = body == null ? null : body.get("friendId");
+        Integer friendId = null;
+        try { if (raw != null) friendId = Integer.valueOf(String.valueOf(raw)); } catch (Exception ignored) { }
         if (friendId == null) return Result.error("400", "参数错误");
         if (friendId.equals(currentUser.getId())) return Result.error("400", "不能添加自己为好友");
         String result = friendshipService.addFriend(currentUser.getId(), friendId);
         if ("already".equals(result)) return Result.error("400", "已经是好友了");
+        if ("notfound".equals(result)) return Result.error("404", "该农户不存在");
         return Result.success("添加成功");
     }
 
@@ -85,13 +88,16 @@ public class FriendshipController {
     public Result sendRequest(@RequestBody Map<String, Object> body) {
         User currentUser = TokenUtils.getCurrentUser();
         if (currentUser == null) return Result.error("401", "未登录");
-        Integer toUserId = body == null ? null : (Integer) body.get("toUserId");
+        Object raw = body == null ? null : body.get("toUserId");
+        Integer toUserId = null;
+        try { if (raw != null) toUserId = Integer.valueOf(String.valueOf(raw)); } catch (Exception ignored) { }
         if (toUserId == null) return Result.error("400", "参数错误");
         String result = friendshipService.sendFriendRequest(currentUser.getId(), toUserId);
         if ("sent".equals(result))    return Result.success("申请已发送，等待对方同意");
         if ("already".equals(result)) return Result.error("400", "已经是好友了");
         if ("pending".equals(result)) return Result.error("400", "已发送过申请，请等待对方处理");
         if ("self".equals(result))    return Result.error("400", "不能添加自己");
+        if ("notfound".equals(result)) return Result.error("404", "该农户不存在");
         return Result.error("500", "发送失败");
     }
 

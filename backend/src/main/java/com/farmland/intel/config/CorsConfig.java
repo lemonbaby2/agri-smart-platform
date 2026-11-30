@@ -11,7 +11,11 @@ import org.springframework.web.filter.CorsFilter;
 public class CorsConfig {
     private static final long MAX_AGE = 24 * 60 * 60;
 
-    @Value("${cors.allowed-origins:http://localhost:8080,http://127.0.0.1:8080,http://localhost:5173,http://127.0.0.1:5173}")
+    // 默认放开本机任意端口：安装包由 Spring 自己托管前端（同源，不触发 CORS），
+    // 但用户常用 127.0.0.1 / localhost / 局域网 IP 混着访问，
+    // 而 /file/upload 返回的是带域名的绝对地址，混用时会跨域。
+    // WebGL 纹理（实景孪生）对 CORS 极敏感，这里用 originPattern 覆盖本机全部端口。
+    @Value("${cors.allowed-origins:http://localhost:[*],http://127.0.0.1:[*]}")
     private String allowedOrigins;
 
     @Bean
@@ -21,7 +25,7 @@ public class CorsConfig {
         for (String origin : allowedOrigins.split(",")) {
             String trimmed = origin.trim();
             if (!trimmed.isEmpty()) {
-                corsConfiguration.addAllowedOrigin(trimmed);
+                corsConfiguration.addAllowedOriginPattern(trimmed);
             }
         }
         corsConfiguration.addAllowedHeader("*");

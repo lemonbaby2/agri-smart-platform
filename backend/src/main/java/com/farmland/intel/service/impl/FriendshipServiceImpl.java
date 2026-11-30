@@ -45,6 +45,7 @@ public class FriendshipServiceImpl extends ServiceImpl<FriendshipMapper, Friends
     @Override
     @Transactional
     public String addFriend(Integer userId, Integer friendId) {
+        if (friendId == null || userMapper.selectById(friendId) == null) return "notfound";
         if (isFriend(userId, friendId)) return "already";
 
         Friendship f1 = new Friendship();
@@ -140,6 +141,7 @@ public class FriendshipServiceImpl extends ServiceImpl<FriendshipMapper, Friends
     /** 发送好友申请（pending 状态） */
     @Override
     public String sendFriendRequest(Integer fromUserId, Integer toUserId) {
+        if (toUserId == null || userMapper.selectById(toUserId) == null) return "notfound";
         if (fromUserId.equals(toUserId)) return "self";
         if (isFriend(fromUserId, toUserId)) return "already";
 

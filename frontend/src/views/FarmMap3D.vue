@@ -8,6 +8,10 @@
         </div>
       </div>
       <div class="right-area">
+        <div class="reality-entry" @click="goRealityTwin" title="用手机环拍照片还原可旋转的真实农场">
+          <span class="re-360">360°</span>
+          <span>实景孪生</span>
+        </div>
         <div class="weather-badge">
            <img src="@/assets/sun.png" class="weather-img" alt="天气" />
            <span>{{ weather.temp }}°C {{ weatherModeText }}</span>
@@ -360,6 +364,7 @@ export default {
   
   methods: {
     updateTime() { this.currentTime = new Date().toLocaleString('zh-CN', { hour12: false }); },
+    goRealityTwin() { this.$router.push('/reality-twin'); },
     normalize(val, max) { return Math.min((Number(val) / max) * 100, 100); },
     preloadDroneModel() {
       this.getDroneTemplate().catch(error => {
@@ -1714,6 +1719,19 @@ export default {
 .title-text .main { font-size: 18px; font-weight: bold; color: #2E7D32; } 
 .title-text .sub { font-size: 12px; color: #888; letter-spacing: 1px; }
 .right-area { display: flex; gap: 16px; align-items: center; }
+.reality-entry {
+    display: flex; align-items: center; gap: 7px;
+    background: linear-gradient(135deg, #059669, #0d9488);
+    color: #fff; font-size: 14px; font-weight: 600;
+    padding: 7px 14px; border-radius: 20px; cursor: pointer;
+    box-shadow: 0 6px 16px rgba(5, 150, 105, 0.28);
+    transition: transform 0.18s, box-shadow 0.18s;
+}
+.reality-entry:hover { transform: translateY(-1px); box-shadow: 0 9px 22px rgba(5, 150, 105, 0.38); }
+.re-360 {
+    font-size: 10px; font-weight: 800; color: #04211a;
+    background: #a7f3d0; border-radius: 7px; padding: 1px 5px;
+}
 .weather-badge, .time-badge {
     background: #f1f8e9; color: #558b2f;
     padding: 6px 12px; border-radius: 20px; font-size: 14px; font-weight: 500;

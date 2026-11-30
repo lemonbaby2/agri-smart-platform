@@ -92,3 +92,11 @@ public-entry/.git/
 # public-entry 是 agri-entry 永久入口的独立仓库，不纳入主仓库
 public-entry/
 .workbuddy/
+
+# ---------- 本地下载的构建工具（非源码，不入库） ----------
+build_tools/apache-maven-3.9.9/
+build_tools/maven.zip
+build_tools/python-embed.zip
+build_tools/is.exe
+build_tools/isdl.html
+*.exe
