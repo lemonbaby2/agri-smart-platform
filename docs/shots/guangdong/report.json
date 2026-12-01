@@ -2,7 +2,7 @@
   {
     "slug": "home",
     "name": "工作台",
-    "text_len": 516,
+    "text_len": 512,
     "components": 0,
     "errors": [],
     "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\home.png"
@@ -66,7 +66,7 @@
   {
     "slug": "aether-monitor",
     "name": "环境监测",
-    "text_len": 618,
+    "text_len": 617,
     "components": 3,
     "errors": [],
     "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\aether-monitor.png"
@@ -98,14 +98,9 @@
   {
     "slug": "chat",
     "name": "消息中心",
-    "text_len": 239,
+    "text_len": 243,
     "components": 0,
-    "errors": [
-      "WebSocket connection to 'ws://127.0.0.1:9303/imserver/demo' failed: Error during WebSocket handshake: Unexpected response code: 400",
-      "WebSocket error Event",
-      "WebSocket connection to 'ws://127.0.0.1:9303/imserver/demo' failed: Error during WebSocket handshake: Unexpected response code: 400",
-      "WebSocket error Event"
-    ],
+    "errors": [],
     "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\chat.png"
   },
   {
@@ -127,7 +122,7 @@
   {
     "slug": "statistic",
     "name": "地块数据总览",
-    "text_len": 756,
+    "text_len": 758,
     "components": 0,
     "errors": [],
     "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\statistic.png"

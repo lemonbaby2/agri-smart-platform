@@ -7,7 +7,7 @@
     "worstRight": 419,
     "smallTaps": 1,
     "bodyFont": "16px",
-    "textLen": 403,
+    "textLen": 401,
     "hasSidebar": true,
     "slug": "home",
     "name": "工作台",
@@ -127,7 +127,7 @@
     "worstRight": 390,
     "smallTaps": 0,
     "bodyFont": "16px",
-    "textLen": 511,
+    "textLen": 510,
     "hasSidebar": true,
     "slug": "aether-monitor",
     "name": "环境监测",
@@ -187,14 +187,11 @@
     "worstRight": 390,
     "smallTaps": 0,
     "bodyFont": "16px",
-    "textLen": 191,
+    "textLen": 195,
     "hasSidebar": true,
     "slug": "chat",
     "name": "消息中心",
-    "errors": [
-      "WebSocket connection to 'ws://127.0.0.1:9303/imserver/demo' failed: Error during WebSocket handshake: Unexpected response code: 400",
-      "WebSocket error Event"
-    ],
+    "errors": [],
     "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\mobile\\m-chat.png"
   },
   {
@@ -209,10 +206,7 @@
     "hasSidebar": true,
     "slug": "dashbordnew",
     "name": "监测分析大屏",
-    "errors": [
-      "WebSocket connection to 'ws://127.0.0.1:9303/imserver/demo' failed: Error during WebSocket handshake: Unexpected response code: 400",
-      "WebSocket error Event"
-    ],
+    "errors": [],
     "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\mobile\\m-dashbordnew.png"
   },
   {
@@ -238,7 +232,7 @@
     "worstRight": 670,
     "smallTaps": 2,
     "bodyFont": "16px",
-    "textLen": 588,
+    "textLen": 587,
     "hasSidebar": true,
     "slug": "statistic",
     "name": "地块数据总览",
