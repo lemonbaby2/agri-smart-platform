@@ -165,6 +165,77 @@ def init_db():
         c.executescript(FIELD_SCHEMA)
     seed_admin()
     seed_beacons()
+    seed_guangdong()
+
+
+def seed_guangdong():
+    """首次部署把广东 21 市真实数据灌进 SQLite。
+
+    云端容器的 *.db 不进 Git，所以数据必须能在启动时自愈：
+    读 webapp/guangdong/field_evidence.json（与本地安装版同一份清单），
+    生成 field_evidence / farm_scene / farm_scene_photo / agri_post 四张表的数据。
+    已有数据时直接返回，不重复写入。
+    """
+    manifest_path = WEBAPP / "guangdong" / "field_evidence.json"
+    if not manifest_path.is_file():
+        return
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except Exception as e:
+        print(f"[cloud] 广东数据清单读取失败: {e}", flush=True)
+        return
+    cities = manifest.get("cities") or []
+    if not cities:
+        return
+    now = (manifest.get("meta", {}).get("fetchedAt") or "").replace("T", " ")[:19]
+    attribution = manifest.get("meta", {}).get("imagery", {}).get("attribution", "Esri")
+    with db() as c:
+        done = c.execute("SELECT COUNT(*) FROM field_evidence").fetchone()[0]
+        if done:
+            return
+        owner = c.execute("SELECT id FROM sys_user ORDER BY id LIMIT 1").fetchone()
+        owner_id = owner[0] if owner else 1
+        for ct in cities:
+            url = "/app" + ct["image"]
+            w = ct.get("weather") or {}
+            c.execute(
+                "INSERT OR REPLACE INTO field_evidence (adcode,name,lng,lat,bbox,image,image_bytes,"
+                "crop_hint,temperature,humidity,precipitation,wind_speed,soil_moisture,weather_text,"
+                "observed_at,data_source) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (ct["adcode"], ct["name"], ct["lng"], ct["lat"], ct["bbox"], url,
+                 ct.get("imageBytes"), ct.get("cropHint"), w.get("temperature"), w.get("humidity"),
+                 w.get("precipitation"), w.get("windSpeed"), w.get("soilMoisture"),
+                 w.get("weatherText"), (w.get("time") or "").replace("T", " "),
+                 ct.get("dataSource")))
+            c.execute(
+                "INSERT INTO farm_scene (user_id,title,location,crop,description,cover_url,"
+                "photo_count,view_count,like_count,is_public,share_code,adcode,create_time,update_time)"
+                " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (owner_id, f"粤·{ct['name']} 卫星实景地块",
+                 f"广东省{ct['name']}（{ct['lng']:.4f},{ct['lat']:.4f}）", ct.get("cropHint"),
+                 f"{ct['name']}公开数据实景：气象实测 {(w.get('time') or '').replace('T', ' ')} "
+                 f"{w.get('temperature')}℃ / 湿度 {w.get('humidity')}% / "
+                 f"土壤体积含水量 {w.get('soilMoisture')} m³/m³ / {w.get('weatherText')}。"
+                 f"影像为地市中心周边约 0.2°×0.2° 的 Esri World Imagery 卫星实景。",
+                 url, 1, 0, 0, 1, "GDEV" + ct["adcode"], ct["adcode"], now, now))
+            scene_id = c.execute("SELECT last_insert_rowid()").fetchone()[0]
+            c.execute(
+                "INSERT INTO farm_scene_photo (scene_id,url,seq,angle_deg,caption,hotspot_label,hotspot_note)"
+                " VALUES (?,?,?,?,?,?,?)",
+                (scene_id, url, 0, 0, f"{ct['name']}行政中心周边遥感实景", "耕地分布",
+                 f"署名：{attribution}"))
+            soil_pct = min(100, max(0, round(float(w.get("soilMoisture") or 0) / 0.35 * 100)))
+            c.execute(
+                "INSERT INTO agri_post (user_id,content,images,tags,scene_id,farm_id,visibility,"
+                "like_count,comment_count,create_time) VALUES (?,?,?,?,?,?,?,?,?,?)",
+                (owner_id,
+                 f"【数据实景·{ct['name']}】{w.get('weatherText')} {w.get('temperature')}℃，"
+                 f"湿度 {w.get('humidity')}%，土壤含水量 {w.get('soilMoisture')} m³/m³"
+                 f"（约田间持水量 {soil_pct}%），风速 {w.get('windSpeed')} m/s。"
+                 f"作物布局参考：{ct.get('cropHint')}。图片来源：Esri World Imagery；"
+                 f"气象来源：Open-Meteo（CC-BY 4.0）；边界来源：DataV.GeoAtlas。",
+                 url, "广东真实数据,农田实景", scene_id, None, 1, 0, 0, now))
+    print(f"[cloud] 广东 21 市数据已入库（{len(cities)} 市）", flush=True)
 
 
 def seed_beacons():
@@ -930,6 +1001,238 @@ def health():
         "crops": list(ds.CROP_MODELS.keys()),
         "time": time.strftime("%Y-%m-%d %H:%M:%S"),
     })
+
+
+# ============================================================
+#  广东 21 市真实数据（云端 SQLite 版）
+#  数据由 data/guangdong/seed_cloud_guangdong.py 从 field_evidence.json 灌入，
+#  与本地安装版 MariaDB 同源，保证「网站看到的」和「软件里看到的」是同一批数据。
+# ============================================================
+
+_GD_META = {
+    "province": "广东省",
+    "imagery": {
+        "source": "Esri World Imagery MapServer/export",
+        "attribution": "Esri, Maxar, Earthstar Geographics, and the GIS User Community",
+        "licenseNote": "仅供非商业教学演示；转发需保留署名。",
+    },
+    "weather": {"source": "Open-Meteo Forecast API", "license": "CC-BY 4.0"},
+    "boundary": {"source": "DataV.GeoAtlas 广东省 21 市边界",
+                 "url": "https://geo.datav.aliyun.com/areas_v3/bound/440000_full.json"},
+}
+
+
+def _gd_rows():
+    conn = db()
+    try:
+        rows = conn.execute(
+            "SELECT * FROM field_evidence ORDER BY CAST(adcode AS INTEGER)").fetchall()
+    finally:
+        conn.close()
+    out = []
+    for r in rows:
+        d = dict(r)
+        out.append({
+            "adcode": d["adcode"],
+            "name": d["name"],
+            "lng": d["lng"],
+            "lat": d["lat"],
+            "bbox": d["bbox"],
+            "image": d["image"],
+            "imageBytes": d["image_bytes"],
+            "cropHint": d["crop_hint"],
+            "weather": {
+                "temperature": d["temperature"],
+                "humidity": d["humidity"],
+                "precipitation": d["precipitation"],
+                "windSpeed": d["wind_speed"],
+                "soilMoisture": d["soil_moisture"],
+                "weatherText": d["weather_text"],
+                "time": (d["observed_at"] or "").replace(" ", "T"),
+            },
+            "dataSource": d["data_source"],
+        })
+    return out
+
+
+@app.route("/guangdong/cities", methods=["GET"])
+def gd_cities():
+    cities = _gd_rows()
+    if not cities:
+        # 容器首次冷启动且数据库是空的：现灌一次
+        seed_guangdong()
+        cities = _gd_rows()
+    meta = dict(_GD_META)
+    meta["cityCount"] = len(cities)
+    meta["fetchedAt"] = cities[0]["weather"]["time"] if cities else ""
+    return ok({"meta": meta, "cities": cities})
+
+
+@app.route("/guangdong/summary", methods=["GET"])
+def gd_summary():
+    cities = _gd_rows()
+    if not cities:
+        return ok({"cities": 0})
+    temps = [c["weather"]["temperature"] for c in cities if c["weather"]["temperature"] is not None]
+    soils = [c["weather"]["soilMoisture"] for c in cities if c["weather"]["soilMoisture"] is not None]
+    return ok({
+        "cities": len(cities),
+        "avgTemperature": round(sum(temps) / len(temps), 1) if temps else None,
+        "avgSoilMoisture": round(sum(soils) / len(soils), 4) if soils else None,
+        "rainyCities": len([c for c in cities if (c["weather"]["precipitation"] or 0) > 0]),
+        "_source": "field_evidence (Esri + Open-Meteo + DataV)",
+    })
+
+
+_SCENE_COLS = ("s.id AS id, s.user_id AS userId, s.title AS title, s.location AS location, "
+               "s.crop AS crop, s.description AS description, s.cover_url AS coverUrl, "
+               "s.photo_count AS photoCount, s.view_count AS viewCount, s.like_count AS likeCount, "
+               "s.is_public AS isPublic, s.share_code AS shareCode, "
+               "s.create_time AS createTime, s.update_time AS updateTime")
+
+_POST_COLS = ("p.id AS id, p.user_id AS userId, p.content AS content, p.images AS images, "
+              "p.tags AS tags, p.scene_id AS sceneId, p.farm_id AS farmId, p.visibility AS visibility, "
+              "p.like_count AS likeCount, p.comment_count AS commentCount, p.create_time AS createTime")
+
+
+def _author(uid):
+    conn = db()
+    try:
+        r = conn.execute("SELECT id, username, nickname, avatar_url FROM sys_user WHERE id=?",
+                         (uid,)).fetchone()
+    finally:
+        conn.close()
+    if not r:
+        return {"userId": uid, "username": "unknown", "nickname": "农户", "avatar": None}
+    return {"userId": r["id"], "username": r["username"],
+            "nickname": r["nickname"] or r["username"], "avatar": r["avatar_url"]}
+
+
+@app.route("/community/scene/list", methods=["GET"])
+def cloud_scene_list():
+    scope = request.args.get("scope", "public")
+    where = "WHERE s.is_public=1" if scope != "mine" else "WHERE s.user_id=1"
+    conn = db()
+    try:
+        rows = [dict(r) for r in conn.execute(
+            f"SELECT {_SCENE_COLS} FROM farm_scene s {where} "
+            "ORDER BY s.update_time DESC, s.id ASC LIMIT 60").fetchall()]
+        for row in rows:
+            photos = [dict(p) for p in conn.execute(
+                "SELECT id, scene_id AS sceneId, url, seq, angle_deg AS angleDeg, caption, "
+                "hotspot_label AS hotspotLabel, hotspot_note AS hotspotNote "
+                "FROM farm_scene_photo WHERE scene_id=? ORDER BY seq", (row["id"],)).fetchall()]
+            row["photos"] = photos
+            row["author"] = _author(row["userId"])
+    finally:
+        conn.close()
+    return ok(rows)
+
+
+@app.route("/community/scene/<int:sid>", methods=["GET"])
+def cloud_scene_detail(sid):
+    conn = db()
+    try:
+        r = conn.execute(f"SELECT {_SCENE_COLS} FROM farm_scene s WHERE s.id=?", (sid,)).fetchone()
+        if not r:
+            return err("场景不存在", "404")
+        row = dict(r)
+        row["photos"] = [dict(p) for p in conn.execute(
+            "SELECT id, scene_id AS sceneId, url, seq, angle_deg AS angleDeg, caption, "
+            "hotspot_label AS hotspotLabel, hotspot_note AS hotspotNote "
+            "FROM farm_scene_photo WHERE scene_id=? ORDER BY seq", (sid,)).fetchall()]
+        posts = [dict(p) for p in conn.execute(
+            f"SELECT {_POST_COLS} FROM agri_post p WHERE p.scene_id=?", (sid,)).fetchall()]
+        row["posts"] = posts
+        row["author"] = _author(row["userId"])
+        row["isOwner"] = False
+    finally:
+        conn.close()
+    return ok(row)
+
+
+@app.route("/community/feed", methods=["GET"])
+def cloud_feed():
+    page = max(1, int(request.args.get("page", 1) or 1))
+    size = min(50, max(1, int(request.args.get("size", 10) or 10)))
+    tag = (request.args.get("tag") or "").strip()
+    sql = f"SELECT {_POST_COLS} FROM agri_post p WHERE p.visibility=1"
+    args = []
+    if tag:
+        sql += " AND p.tags LIKE ?"
+        args.append("%" + tag + "%")
+    sql += " ORDER BY p.id DESC LIMIT ? OFFSET ?"
+    args += [size, (page - 1) * size]
+    conn = db()
+    try:
+        rows = [dict(r) for r in conn.execute(sql, args).fetchall()]
+        for row in rows:
+            row["author"] = _author(row["userId"])
+            # 与本地 Java 版字段对齐：images 存逗号分隔串，接口额外返回 imageList 数组
+            row["imageList"] = [u.strip() for u in str(row.get("images") or "").split(",") if u.strip()]
+            row["liked"] = False
+            row["comments"] = [dict(c) for c in conn.execute(
+                "SELECT id, post_id AS postId, user_id AS userId, content, create_time AS createTime "
+                "FROM agri_post_comment WHERE post_id=? ORDER BY id", (row["id"],)).fetchall()]
+            scene = None
+            if row.get("sceneId"):
+                scene = conn.execute(
+                    "SELECT id, title, share_code AS shareCode FROM farm_scene WHERE id=?",
+                    (row["sceneId"],)).fetchone()
+            row["scene"] = dict(scene) if scene else None
+    finally:
+        conn.close()
+    return ok(rows)
+
+
+@app.route("/community/stats", methods=["GET"])
+def cloud_community_stats():
+    conn = db()
+    try:
+        scene_count = conn.execute("SELECT COUNT(*) FROM farm_scene").fetchone()[0]
+        post_count = conn.execute("SELECT COUNT(*) FROM agri_post").fetchone()[0]
+        user_count = conn.execute("SELECT COUNT(*) FROM sys_user").fetchone()[0]
+        city_count = conn.execute("SELECT COUNT(*) FROM field_evidence").fetchone()[0]
+    finally:
+        conn.close()
+    return ok({"scenes": scene_count, "posts": post_count,
+               "users": user_count, "cities": city_count})
+
+
+@app.route("/community/presence/farmers", methods=["GET"])
+def cloud_farmers():
+    conn = db()
+    try:
+        rows = conn.execute(
+            "SELECT u.id AS userId, u.username, u.nickname, u.avatar_url AS avatar, "
+            "(SELECT COUNT(*) FROM farm_scene s WHERE s.user_id=u.id) AS sceneCount, "
+            "(SELECT COUNT(*) FROM agri_post p WHERE p.user_id=u.id) AS postCount "
+            "FROM sys_user u ORDER BY u.id").fetchall()
+    finally:
+        conn.close()
+    out = [{"userId": r["userId"], "username": r["username"],
+            "nickname": r["nickname"] or r["username"], "avatar": r["avatar"],
+            "sceneCount": r["sceneCount"], "postCount": r["postCount"],
+            "online": False, "isFriend": False, "friendCount": 0} for r in rows]
+    return ok(out)
+
+
+@app.route("/community/presence/public", methods=["GET"])
+def cloud_presence_public():
+    conn = db()
+    try:
+        users = conn.execute("SELECT COUNT(*) FROM sys_user").fetchone()[0]
+    finally:
+        conn.close()
+    return ok({"totalUsers": users, "onlineUsers": 1, "onlineFriends": 0,
+               "friendPairs": 0, "farmers": [], "source": "cloud-demo"})
+
+
+@app.route("/community/presence/heartbeat", methods=["POST", "OPTIONS"])
+def cloud_heartbeat():
+    if request.method == "OPTIONS":
+        return ok(None)
+    return ok({"online": True, "mode": "cloud-demo"})
 
 
 # ============================================================

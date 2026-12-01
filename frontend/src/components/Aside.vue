@@ -100,6 +100,7 @@ const mainMenus = [
   { path: '/auto-patrol', icon: Connection, title: '无人农场指挥中心' },
   { path: '/alert-center', icon: DataAnalysis, title: '预警研判中心' },
   { path: '/farmmap3d', icon: OfficeBuilding, title: '3D 数字孪生' },
+  { path: '/guangdong-data', icon: MapLocation, title: '广东农田实景' },
   { path: '/community', icon: ChatLineSquare, title: '农友圈' },
   { path: '/online-farmers', icon: Connection, title: '农户在线看板' },
   { path: '/aether-monitor', icon: Cpu, title: '环境监测' },

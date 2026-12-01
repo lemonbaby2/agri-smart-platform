@@ -86,7 +86,9 @@ export default {
       return this.collapseBtnClass === 'el-icon-s-unfold' ? Expand : Fold
     },
     currentPathName () {
-      return this.appStore.currentPathName;
+      // 优先用路由 meta.title（中文名），没有时回退到 store 里的路由名
+      const meta = this.$route && this.$route.meta
+      return (meta && meta.title) || this.appStore.currentPathName;
     }
   },
   data() {

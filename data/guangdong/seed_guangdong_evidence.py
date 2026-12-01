@@ -137,7 +137,7 @@ def main():
         )
         stmts.append(
             "INSERT INTO agri_post(user_id,content,images,tags,scene_id,farm_id,visibility,like_count,comment_count) VALUES ("
-            f"{admin_id},{esc(post)},{esc(json.dumps([url], ensure_ascii=False))},"
+            f"{admin_id},{esc(post)},{esc(url)},"
             f"{esc('#广东21市 #卫星实景 #Open-Meteo #DataV')},@scene_id,NULL,1,0,0)"
         )
 
