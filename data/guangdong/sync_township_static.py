@@ -31,6 +31,9 @@ def main():
                 shutil.rmtree(dest)
             shutil.copytree(src, dest)
         shutil.copyfile(manifest, root / "township" / "township_evidence.json")
+        val = BASE / "stitch_validation.json"
+        if val.is_file():
+            shutil.copyfile(val, root / "panorama" / "stitch_validation.json")
         # 安装版前端从 /guangdong 取清单，这里再放一份便于核对
         shutil.copyfile(manifest, root / "township-evidence.json")
         print("synced", root)

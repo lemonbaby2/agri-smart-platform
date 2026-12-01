@@ -100,6 +100,33 @@
             ｜ 样点：{{ fmt(currentPano.lat, 5) }}, {{ fmt(currentPano.lng, 5) }}
             ｜ 拼接方式：{{ currentPano.type === 'aerial-sphere' ? '81 张卫星瓦片极坐标拼接球幕' : '多张真实地面照片羽化拼接' }}
           </div>
+
+          <div class="tw-validate">
+            <div class="tw-validate-head">
+              <h3>投影拼接视觉算法验证</h3>
+              <p>用真实农田影像检验「多视角 / 跨分辨率能否投影对齐并还原」：SIFT 特征 + BFMatcher 比值筛选
+                 + RANSAC 单应矩阵 + 羽化融合。指标为算法可复核值，不等同于土地测绘精度。</p>
+            </div>
+            <div v-if="!validCases.length" class="tw-empty">验证数据加载中…</div>
+            <div class="tw-validate-grid">
+              <div v-for="c in validCases" :key="c.id" class="tw-validate-card">
+                <div class="tw-vc-title">{{ c.title }}</div>
+                <div class="tw-vc-conclusion" :class="c.usableForMetric === false ? 'weak' : ''">{{ c.conclusion }}</div>
+                <div class="tw-vc-metrics">
+                  <span>内点率 <b>{{ pct(c.metrics.inlierRatio) }}</b></span>
+                  <span>重投影 <b>{{ fmt(c.metrics.reprojectionRmsePx, 2) }} px</b></span>
+                  <span>内点 <b>{{ c.metrics.inliers }}</b></span>
+                  <span>匹配 <b>{{ c.metrics.goodMatches }}</b></span>
+                  <span>覆盖率 <b>{{ pct(c.metrics.overlapCoverage) }}</b></span>
+                </div>
+                <div class="tw-vc-imgs">
+                  <img v-if="c.image" :src="img(c.image)" :alt="c.title + '拼接结果'" />
+                  <img v-if="c.matchesImage" :src="img(c.matchesImage)" :alt="c.title + '特征匹配'" />
+                </div>
+                <div class="tw-vc-source">算法：{{ c.method }}</div>
+              </div>
+            </div>
+          </div>
         </div>
       </el-tab-pane>
 
@@ -190,8 +217,10 @@ export default {
       towns: [],
       districts: [],
       panos: [],
+      validCases: [],
       college: { name: '广东现代信息工程职业学院（天河珠吉路一带）', lat: 23.1635, lng: 113.4932, sample: { weather: {} } },
       meta: {},
+      validations: {},
       detailVisible: false,
       sourceVisible: false,
       currentTown: null,
@@ -226,6 +255,9 @@ export default {
       const vals = this.towns.map(t => Number(t.sample.green)).filter(v => !isNaN(v))
       if (!vals.length) return '—'
       return Math.round(vals.reduce((a, b) => a + b, 0) / vals.length * 100)
+    },
+    validCases() {
+      return (this.validations.cases || []).filter(c => c.metrics)
     },
     collegeConclusion() {
       const s = this.college.sample || {}
@@ -288,12 +320,28 @@ export default {
             }
             this.panos = this.panos.map(p => ({ ...p, imageSrc: p.image ? this.img(p.image) : '' }))
             if (this.panos.length) this.switchPano(this.panos[0])
+            this.loadValidation()
             return
           } catch (e) { /* 试下一个源 */ }
         }
         this.$message && this.$message.warning('未取到乡镇农田数据清单')
       } finally {
         this.loading = false
+      }
+    },
+    async loadValidation() {
+      for (const u of ['/panorama/stitch_validation.json', '/app/panorama/stitch_validation.json',
+                       '/township/stitch-validation']) {
+        try {
+          const r = await fetch(u, { cache: 'no-store' })
+          if (!r.ok) continue
+          const d = await r.json()
+          const payload = d && d.data && d.data.cases ? d.data : d
+          if (payload && payload.cases && payload.cases.length) {
+            this.validations = payload
+            return
+          }
+        } catch (e) { /* 下一个源 */ }
       }
     },
     openTown(t) {
@@ -447,6 +495,20 @@ export default {
 .tw-pano-tip { position:absolute; left:12px; bottom:10px; color:#d9e8de; font-size:11px;
   background:rgba(0,0,0,.42); padding:4px 9px; border-radius:8px; pointer-events:none; }
 .tw-pano-foot { margin-top:10px; color:#6b8476; font-size:12px; }
+.tw-validate { margin-top:18px; border-top:1px solid #e3ece6; padding-top:14px; }
+.tw-validate-head h3 { margin:0 0 4px; color:#1c5138; font-size:16px; }
+.tw-validate-head p { margin:0 0 10px; color:#769082; font-size:12px; line-height:1.7; }
+.tw-validate-grid { display:grid; grid-template-columns: repeat(auto-fill,minmax(320px,1fr)); gap:12px; }
+.tw-validate-card { background:#f8fbf9; border:1px solid #dfeae3; border-radius:12px; padding:12px; }
+.tw-vc-title { font-size:14px; font-weight:600; color:#234337; }
+.tw-vc-conclusion { margin:6px 0; font-size:12px; color:#1d7a4a; line-height:1.6; }
+.tw-vc-conclusion.weak { color:#b06a1e; }
+.tw-vc-metrics { display:flex; flex-wrap:wrap; gap:6px 12px; font-size:11px; color:#688073; margin-bottom:8px; }
+.tw-vc-metrics b { color:#204733; }
+.tw-vc-imgs { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+.tw-vc-imgs img { width:100%; height:120px; object-fit:cover; border-radius:6px; display:block; }
+.tw-vc-source { margin-top:7px; color:#8aa096; font-size:11px; line-height:1.5; }
+.tw-empty { color:#8aa096; font-size:12px; }
 .tw-college { background:#fff; border:1px solid #e3ece6; border-radius:14px; padding:16px; }
 .tw-college h3 { margin:0 0 6px; color:#1c5138; }
 .tw-college-note { color:#6b8476; font-size:12px; line-height:1.7; margin:0 0 12px; }
@@ -485,7 +547,7 @@ export default {
   .tw-pano-box { height: 46vh; min-height:260px; }
   .tw-pano-actions { width:100%; }
   .tw-pano-actions .el-button { margin:0 4px 4px 0; }
-  .tw-college-photos,.tw-detail-photos { grid-template-columns: 1fr; }
+  .tw-college-photos,.tw-detail-photos,.tw-validate-grid,.tw-vc-imgs { grid-template-columns: 1fr; }
   .tw-kv { flex-direction:column; gap:2px; }
   .tw-kv span { width:auto; }
 }

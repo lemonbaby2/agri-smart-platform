@@ -148,6 +148,17 @@ def register(app, ok, err, db, webapp: Path):
         except Exception as e:
             return err(f"乡镇数据读取失败：{e}", "500")
 
+    @app.route("/township/stitch-validation", methods=["GET"])
+    def township_stitch_validation():
+        """投影拼接视觉算法验证结果（SIFT 单应矩阵指标 + 结果图）。"""
+        path = webapp / "panorama" / "stitch_validation.json"
+        if not path.is_file():
+            return err("暂无拼接验证数据", "404")
+        try:
+            return ok(json.loads(path.read_text(encoding="utf-8")))
+        except Exception as e:
+            return err(f"验证数据读取失败：{e}", "500")
+
     @app.route("/township/list", methods=["GET"])
     def township_list():
         resp = township_evidence()

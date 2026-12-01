@@ -1,0 +1,147 @@
+{
+  "meta": {
+    "algorithm": "SIFT + BFMatcher ratio=0.75 + RANSAC(5px) + distance feather blending",
+    "whatIsVerified": "多视角/跨分辨率真实农田影像能否通过投影变换对齐并拼接还原",
+    "honestNote": "内点率与重投影误差是算法指标，不等同于农田面积或土地权属精度。"
+  },
+  "cases": [
+    {
+      "id": "ground_rice",
+      "title": "增城朱村稻田 · 真实地面照片投影拼接",
+      "district": "增城区",
+      "town": "朱村街道",
+      "source": [
+        "广州增城：精准发力“保田、护田、用田”筑牢粮食安全“耕”基",
+        "聚焦“百千万工程”⑫| “五抓”赋能兴乡村!朱村街推动“百千万工程”三年初见成效"
+      ],
+      "sourceUrls": [
+        "https://ghzyj.gz.gov.cn/zzfw/gzdt/content/post_10365331.html",
+        "https://www.sohu.com/a/977792451_121117491"
+      ],
+      "method": "SIFT 特征 + BFMatcher ratio test + RANSAC 单应矩阵 + 距离羽化融合",
+      "image": "/panorama/pano_ground.jpg",
+      "matchesImage": "/panorama/validation_ground_matches.jpg",
+      "metrics": {
+        "keypointsA": 3018,
+        "keypointsB": 3476,
+        "goodMatches": 129,
+        "inliers": 11,
+        "inlierRatio": 0.0853,
+        "reprojectionRmsePx": 2.631,
+        "homography": [
+          [
+            -0.249445,
+            0.450421,
+            35.818363
+          ],
+          [
+            -1.507104,
+            2.746768,
+            188.537829
+          ],
+          [
+            -0.007821,
+            0.014048,
+            1.0
+          ]
+        ],
+        "matchRatio": 0.85,
+        "contrastThreshold": 0.005,
+        "reason": "",
+        "overlapCoverage": 0.835
+      },
+      "usableForMetric": false,
+      "conclusion": "弱配准：仅 11 个内点（8.5%），两张非同期航拍重叠不足，单应矩阵只能作视觉参考；柱面羽化全景仍可连贯环视该片稻田。"
+    },
+    {
+      "id": "satellite_zengcheng",
+      "title": "增城区朱村街道 · z15/z16 跨分辨率投影拼接",
+      "district": "增城区",
+      "town": "朱村街道",
+      "source": [
+        "Esri World Imagery z15 瓦片",
+        "Esri World Imagery z16 瓦片"
+      ],
+      "sourceUrls": [
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/0/0",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/16/0/0"
+      ],
+      "method": "z15 三次立方升采样 → SIFT + RANSAC 单应矩阵 → 羽化融合",
+      "image": "/panorama/validation_satellite_zengcheng.jpg",
+      "matchesImage": "/panorama/validation_satellite_zengcheng_matches.jpg",
+      "metrics": {
+        "keypointsA": 4001,
+        "keypointsB": 4000,
+        "goodMatches": 486,
+        "inliers": 476,
+        "inlierRatio": 0.9794,
+        "reprojectionRmsePx": 0.263,
+        "homography": [
+          [
+            1.999335,
+            -0.000496,
+            -255.501318
+          ],
+          [
+            8.2e-05,
+            1.999033,
+            -255.593266
+          ],
+          [
+            0.0,
+            -1e-06,
+            1.0
+          ]
+        ],
+        "reason": "",
+        "overlapCoverage": 0.2493
+      },
+      "conclusion": "可还原：内点率 97.9%，重投影误差 0.26 px，重叠覆盖 24.9%"
+    },
+    {
+      "id": "satellite_nansha",
+      "title": "南沙区农田 · z15/z16 跨分辨率投影拼接",
+      "district": "南沙区",
+      "town": "万顷沙片区",
+      "source": [
+        "Esri World Imagery z15 瓦片",
+        "Esri World Imagery z16 瓦片"
+      ],
+      "sourceUrls": [
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/15/0/0",
+        "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/16/0/0"
+      ],
+      "method": "z15 三次立方升采样 → SIFT + RANSAC 单应矩阵 → 羽化融合",
+      "image": "/panorama/validation_satellite_nansha.jpg",
+      "matchesImage": "/panorama/validation_satellite_nansha_matches.jpg",
+      "metrics": {
+        "keypointsA": 2618,
+        "keypointsB": 801,
+        "goodMatches": 162,
+        "inliers": 135,
+        "inlierRatio": 0.8333,
+        "reprojectionRmsePx": 0.398,
+        "homography": [
+          [
+            1.996453,
+            -0.000611,
+            -254.88797
+          ],
+          [
+            0.000119,
+            1.996582,
+            -511.001833
+          ],
+          [
+            -2e-06,
+            -2e-06,
+            1.0
+          ]
+        ],
+        "reason": "",
+        "overlapCoverage": 0.2492
+      },
+      "conclusion": "可还原：内点率 83.3%，重投影误差 0.40 px，重叠覆盖 24.9%"
+    }
+  ]
+}
