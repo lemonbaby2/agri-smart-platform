@@ -13,6 +13,7 @@ import './assets/gloable.css'
 import './assets/green-theme.css'
 import './assets/showcase-operations.css'
 import './assets/legacy-element-icons.css'
+import './assets/mobile-shell.css'
 
 const app = createApp(App)
 

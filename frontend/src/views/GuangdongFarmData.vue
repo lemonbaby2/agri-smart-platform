@@ -514,4 +514,90 @@ export default {
   .dlg-wrap { flex-direction: column; }
   .dlg-img { width: 100%; height: 240px; }
 }
+
+/* ---------- 手机端（<=768px）：竖排、单列、字号收敛 ---------- */
+@media (max-width: 768px) {
+  .gd-page {
+    padding: 10px 10px 18px;
+    min-height: auto;
+  }
+  .gd-hero {
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+  }
+  .gd-hero-main {
+    width: 100%;
+    min-width: 0;
+  }
+  .gd-title {
+    font-size: 19px !important;
+    line-height: 1.4 !important;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .gd-title .gd-tag {
+    font-size: 11px;
+  }
+  .gd-sub {
+    font-size: 12px;
+    line-height: 1.65;
+  }
+  .gd-meta span {
+    font-size: 11px;
+  }
+  .gd-hero-side {
+    flex-direction: row;
+    flex-wrap: wrap;
+    min-width: 0;
+    width: 100%;
+    gap: 8px;
+  }
+  .gd-hero-side .el-button {
+    flex: 1 1 auto;
+    margin-left: 0 !important;
+  }
+  .gd-kpis {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .gd-kpi {
+    padding: 10px 12px;
+  }
+  .k-num {
+    font-size: 20px;
+  }
+  .k-label {
+    font-size: 11px;
+  }
+  .gd-toolbar {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .gd-toolbar .el-input {
+    width: 100% !important;
+  }
+  .gd-toolbar .el-select {
+    flex: 1 1 46%;
+  }
+  .gd-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .gd-thumb {
+    height: 170px;
+  }
+  .gd-source {
+    padding: 12px;
+    font-size: 11px;
+  }
+  .dlg-wrap {
+    flex-direction: column;
+  }
+  .dlg-img {
+    width: 100%;
+    height: 210px;
+  }
+}
 </style>

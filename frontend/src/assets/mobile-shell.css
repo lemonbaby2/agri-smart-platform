@@ -1,0 +1,267 @@
+/* ============================================================
+   全站手机端适配壳层（<=768px 生效，桌面端零影响）
+   - 顶栏：汉堡按钮可点、标题单行省略、不遮挡消息铃铛
+   - 侧栏：抽屉式，宽度不超过屏幕 82%
+   - 内容：栅格单列、表格横向滚动、弹窗/抽屉不溢出
+   - 浮窗：研判助手缩小并让出底部安全区
+   ============================================================ */
+
+@media screen and (max-width: 768px) {
+  html,
+  body,
+  #app {
+    max-width: 100%;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* ---------- 顶栏 ---------- */
+  .green-header {
+    height: 52px !important;
+    padding: 0 10px !important;
+    gap: 6px;
+  }
+
+  .green-header .header-left {
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    overflow: hidden;
+  }
+
+  .green-header .collapse-btn {
+    flex: 0 0 auto;
+    width: 38px;
+    height: 38px;
+    padding: 0 !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px !important;
+    border-radius: 10px;
+    background: rgba(76, 175, 80, 0.08);
+  }
+
+  .green-header .breadcrumb {
+    margin-left: 6px !important;
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+  }
+
+  .green-header .breadcrumb .el-breadcrumb__item:last-child {
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .green-header .breadcrumb .el-breadcrumb__inner {
+    display: inline-block;
+    max-width: 46vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: bottom;
+    font-size: 14px;
+  }
+
+  .green-header .msg-bell-btn {
+    flex: 0 0 auto;
+    margin: 0 4px 0 2px !important;
+  }
+
+  .green-header .user-info {
+    gap: 4px !important;
+  }
+
+  .green-header .user-avatar {
+    width: 30px !important;
+    height: 30px !important;
+  }
+
+  .green-header .user-name {
+    display: none !important;
+  }
+
+  .green-header .user-arrow {
+    font-size: 12px !important;
+  }
+
+  /* ---------- 侧栏 ---------- */
+  .green-sidebar {
+    width: min(82vw, 260px) !important;
+    max-width: 82vw;
+    z-index: 1200 !important;
+  }
+
+  .mobile-backdrop {
+    z-index: 1100 !important;
+  }
+
+  /* ---------- 内容区 ---------- */
+  .green-main {
+    padding: 8px !important;
+    height: calc(100vh - 52px) !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* 栅格一律单列，避免 4 个 KPI 被压成竖排豆腐块 */
+  .el-row > [class*="el-col-"] {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+  }
+
+  /* 横向布局容器允许换行，防止挤压成竖排文字 */
+  .kpi-row,
+  .middle-row,
+  .bottom-row,
+  .header-left,
+  .header-right,
+  .chart-row,
+  .stat-row,
+  .metric-row {
+    flex-wrap: wrap !important;
+  }
+
+  /* 表格：容器内横向滚动，不撑破页面 */
+  .el-table {
+    font-size: 12px !important;
+    width: 100% !important;
+  }
+
+  .el-table__body-wrapper,
+  .el-table__header-wrapper {
+    overflow-x: auto !important;
+  }
+
+  .el-table th,
+  .el-table td {
+    padding: 6px 4px !important;
+  }
+
+  .el-table .cell {
+    white-space: nowrap;
+  }
+
+  /* 工具条/筛选栏：换行 + 输入框自适应 */
+  .toolbar,
+  .filter-bar,
+  .search-bar,
+  .table-toolbar {
+    display: flex;
+    flex-wrap: wrap !important;
+    gap: 8px;
+    width: 100%;
+  }
+
+  /* 弹窗、抽屉、消息框不超出屏幕 */
+  .el-dialog {
+    width: 92vw !important;
+    max-width: 92vw !important;
+    margin: 8vh auto !important;
+  }
+
+  .el-dialog__body {
+    max-height: 66vh;
+    overflow-y: auto;
+  }
+
+  .el-drawer {
+    width: 86vw !important;
+    max-width: 86vw !important;
+  }
+
+  .el-message-box {
+    width: 88vw !important;
+    max-width: 88vw !important;
+  }
+
+  .el-message {
+    min-width: 0 !important;
+    width: 92vw !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    box-sizing: border-box;
+  }
+
+  .el-notification {
+    width: 90vw !important;
+    right: 5vw !important;
+  }
+
+  /* 分页器手机端压缩 */
+  .el-pagination {
+    flex-wrap: wrap !important;
+    justify-content: center;
+    gap: 4px;
+    padding: 6px 0;
+  }
+
+  .el-pagination .el-pagination__jump,
+  .el-pagination .el-pagination__sizes {
+    display: none !important;
+  }
+
+  /* 页内大标题收敛（很多页面写了 36-44px 的 hero 字号） */
+  .green-main h1 {
+    font-size: 22px !important;
+    line-height: 1.3 !important;
+  }
+
+  .green-main h2 {
+    font-size: 19px !important;
+    line-height: 1.35 !important;
+  }
+
+  .green-main h3 {
+    font-size: 16px !important;
+  }
+
+  /* 图片/画布不撑破容器 */
+  .green-main img,
+  .green-main canvas,
+  .green-main video {
+    max-width: 100%;
+  }
+
+  /* ---------- 研判助手浮窗 ---------- */
+  /* 只作用于全局悬浮球，不要命中大屏页里同名的对话气泡容器 */
+  .ai-chat-container:has(> .fab-btn) {
+    right: 12px !important;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  .ai-chat-container > .fab-btn {
+    width: 48px !important;
+    height: 48px !important;
+  }
+
+  .ai-chat-container > .fab-btn img {
+    width: 26px !important;
+    height: 26px !important;
+  }
+
+  .chat-window {
+    width: calc(100vw - 24px) !important;
+    max-width: 100% !important;
+    height: min(64vh, 520px) !important;
+    right: 0 !important;
+  }
+}
+
+/* 超小屏（iPhone SE / 老安卓） */
+@media screen and (max-width: 380px) {
+  .green-header .breadcrumb .el-breadcrumb__inner {
+    max-width: 38vw;
+    font-size: 13px;
+  }
+
+  .green-main {
+    padding: 6px !important;
+  }
+}
+
+/* 手机横屏：把高度还给内容 */
+@media screen and (max-width: 900px) and (orientation: landscape) {
+  .green-main {
+    height: calc(100vh - 52px) !important;
+  }
+}

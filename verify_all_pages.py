@@ -11,9 +11,13 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "docs" / "shots" / "guangdong"
 OUT.mkdir(parents=True, exist_ok=True)
-BASE = "http://127.0.0.1:9090/app/"
-USER = os.environ.get("AGRI_USER", "verifyA1796040308")
-PWD = os.environ.get("AGRI_PWD", "123456")
+BASE = (sys.argv[1] if len(sys.argv) > 1 else "http://127.0.0.1:9090/app").split("?")[0].rstrip("/")
+SHARE = os.environ.get("AGRI_SHARE", "QQTKP5VRM6")
+# 云端网关要求每个 URL 都带 sharecode，否则返回「链接不完整」403
+SUFFIX = f"?sharecode={SHARE}" if "workbuddy.host" in BASE else ""
+route = lambda slug: f"{BASE}/{slug}{SUFFIX}"
+USER = os.environ.get("AGRI_USER", "demo")
+PWD = os.environ.get("AGRI_PWD", "demo123456")
 
 PAGES = [
     ("home", "工作台"),
@@ -48,7 +52,7 @@ def main():
         ctx = browser.new_context(viewport={"width": 1500, "height": 950},
                                   device_scale_factor=1)
         pg = ctx.new_page()
-        pg.goto(BASE + "login", wait_until="domcontentloaded")
+        pg.goto(route("login"), wait_until="domcontentloaded")
         pg.wait_for_timeout(2200)
         ins = pg.locator("input")
         ins.nth(0).fill(USER)
@@ -61,7 +65,7 @@ def main():
             handler = lambda m: errs.append(m.text[:160]) if m.type == "error" else None
             pg.on("console", handler)
             try:
-                pg.goto(BASE + slug, wait_until="domcontentloaded", timeout=25000)
+                pg.goto(route(slug), wait_until="domcontentloaded", timeout=30000)
                 pg.wait_for_timeout(3200 if slug != "farmmap3d" else 6500)
                 path = OUT / f"{slug}.png"
                 pg.screenshot(path=str(path))

@@ -63,6 +63,8 @@ local.properties
 *.db
 *.sqlite
 *.sqlite3
+# 云端 SQLite 是账号/农友圈的唯一持久化载体，必须随仓库走，否则每次重新发布都会清空用户
+!cloud/data/agri.db
 .env.local
 **/.env.local
 
@@ -108,3 +110,6 @@ data/*
 !data/guangdong/*.json
 !data/guangdong/*.geojson
 !data/guangdong/*.py
+
+# WorkBuddy 发布标记文件
+*.genie

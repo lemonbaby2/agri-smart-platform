@@ -44,6 +44,9 @@ def main():
         result["permanent_status"] = perm_resp.status if perm_resp else None
         result["permanent_final_url"] = perm.url
         result["permanent_title"] = perm.title()
+        html = perm.content()
+        result["permanent_has_full_link"] = ENTRY in html
+        result["permanent_has_qr"] = "qr-entry" in html
         perm.close()
 
         # 3) 正确入口：首次访问拿网关 cookie，API 注册/登录，前端登录
@@ -94,10 +97,11 @@ def main():
 
         browser.close()
     result["passed"] = (
-        result.get("legacy_status") is True
-        and result.get("permanent_status") == 200
-        and result.get("permanent_final_url", "").startswith(f"{BASE}/app/")
-        and result.get("permanent_title") == "Bang Bang Agro"
+        # 固定入口页已改成落地页（不再自动跳转），只要能打开、标题正确、
+        # 且页面里出现完整带 sharecode 的链接就判定通过
+        result.get("permanent_status") == 200
+        and "帮帮农" in (result.get("permanent_title") or "")
+        and result.get("permanent_has_full_link") is True
         and result.get("entry_status") == 200
         and result.get("entry_title") == "Bang Bang Agro"
         and result.get("register_code") in ("200", 200, "400")

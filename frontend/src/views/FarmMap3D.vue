@@ -33,7 +33,10 @@
           <div class="nature-card stat-box">
             <img src="@/assets/ceniang.png" class="stat-img" alt="面积" />
             <div>
-              <div class="stat-num">{{ summary.totalArea }}<small>亩</small></div>
+              <div class="stat-num">
+                <template v-if="summary.totalArea > 0">{{ summary.totalArea }}<small>亩</small></template>
+                <template v-else><small>待测绘</small></template>
+              </div>
               <div class="stat-label">监测面积</div>
             </div>
           </div>
@@ -318,6 +321,16 @@ export default {
 
     window.addEventListener('resize', this._boundOnWindowResize = () => this.onWindowResize());
 
+    // 手机端三栏改竖排后容器尺寸会在挂载后才稳定，仅监听 window.resize 不够，
+    // 这里用 ResizeObserver 跟随容器真实尺寸重算相机与渲染缓冲，避免出现黑屏。
+    if (typeof ResizeObserver !== 'undefined' && this.$refs.threeContainer) {
+      this._ro = new ResizeObserver(() => {
+        if (this._roTimer) clearTimeout(this._roTimer);
+        this._roTimer = setTimeout(() => this.onWindowResize(), 120);
+      });
+      this._ro.observe(this.$refs.threeContainer);
+    }
+
     // 存 handler 引用，卸载时按引用精确移除(否则 mitt 的 off(type) 会删光该事件全部 handler，误伤其它组件)
     this._onIrrigationOn = () => {
       this.switchState.water = true;
@@ -344,6 +357,14 @@ export default {
     if (this._boundOnWindowResize) {
       window.removeEventListener('resize', this._boundOnWindowResize);
       this._boundOnWindowResize = null;
+    }
+    if (this._ro) {
+      this._ro.disconnect();
+      this._ro = null;
+    }
+    if (this._roTimer) {
+      clearTimeout(this._roTimer);
+      this._roTimer = null;
     }
     if (this.clockTimer) {
       clearInterval(this.clockTimer);
@@ -1889,5 +1910,73 @@ export default {
 :deep(.action-btn .action-img) {
   position: static !important; margin: 0 !important;
   transform: none !important; transition: none !important;
+}
+/* ---------- 手机端（<=768px）：三栏改竖排，3D 画布优先占屏 ---------- */
+@media (max-width: 768px) {
+  .farm-map-nature {
+    height: auto !important;
+    min-height: 100%;
+    overflow: visible !important;
+  }
+  .top-bar {
+    position: static !important;
+    height: auto !important;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 12px !important;
+  }
+  .title-text .main { font-size: 16px; }
+  .title-text .sub { font-size: 11px; }
+  .right-area {
+    width: 100%;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .reality-entry { font-size: 12px; padding: 5px 10px; }
+  .weather-badge, .time-badge { font-size: 12px; padding: 4px 9px; }
+  .weather-img { width: 16px; height: 16px; }
+
+  .main-container {
+    flex-direction: column;
+    height: auto !important;
+    padding: 8px !important;
+    gap: 8px;
+    overflow: visible !important;
+  }
+  .center-panel {
+    order: 1;
+    width: 100%;
+    height: 42vh;
+    min-height: 260px;
+    max-height: none !important;
+    flex: none;
+  }
+  .left-panel {
+    order: 2;
+    width: 100% !important;
+    max-height: none !important;
+    gap: 8px;
+  }
+  .list-card {
+    max-height: 46vh !important;
+  }
+  .right-panel {
+    order: 3;
+    width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    margin-bottom: 10px;
+  }
+  .scene-controls {
+    bottom: 10px !important;
+    gap: 8px !important;
+    padding: 5px 9px !important;
+    font-size: 12px !important;
+    max-width: calc(100% - 16px);
+  }
+  .icon-group { gap: 6px !important; }
+  .weather-icon { width: 20px; height: 20px; }
+  .stat-num { font-size: 15px; }
+  .detail-top { flex-wrap: wrap; gap: 8px; }
 }
 </style>

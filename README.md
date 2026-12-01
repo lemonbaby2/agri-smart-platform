@@ -31,13 +31,21 @@
 > 技术栈 Capacitor 7 + `@capacitor-community/bluetooth-le`，Vue3 代码复用约 95%。
 > 打包细节见 `docs/App打包与蓝牙说明.md`。
 
-> **手机/微信/QQ 分享入口（永久，推荐发这条）**：https://lemonbaby2.github.io/agri-entry/
-> 这个入口不带任何 `?` 参数，聊天软件不会截断；打开后自动跳到云端完整地址。2026-12-01 实测 HTTP 200。
+> **唯一对外分享地址（电脑 / 平板 / 手机通用，推荐只发这条）**：https://lemonbaby2.github.io/agri-entry/
+> 2026-12-01 改版为**落地页**：页面直接给「进入平台」按钮 + 手机扫码二维码 + 完整链接复制，
+> 不再依赖自动跳转，微信 / QQ / 短信里转发也不会丢参数。
 >
-> **云端技术入口（不要发给别人）**：https://brics-agent-prep.app.workbuddy.host/app/?sharecode=QQTKP5VRM6
-> 同样实测 HTTP 200。旧 Tailscale 固定备用域名当前返回 502、旧 Cloudflare 临时隧道已停用，均不再作为交付入口。
+> **云端完整直链（可发，必须整条复制）**：
+> `https://brics-agent-prep.app.workbuddy.host/app/?sharecode=QQTKP5VRM6`
 >
-> ⚠️ `.host` 分享链接**必须带 `/app/` 路径**：根路径 `/?sharecode=...` 会被 WorkBuddy 网关 302 到 `/app/` 时吞掉 sharecode 参数，导致「链接不完整」403。对外的唯一分享地址用上面的 GitHub 永久入口，云端技术入口仅作备用，不要只发域名。
+> 🚨 **「链接不完整，暂时无法访问」的根因与处理**（2026-12-01 已重新发布应用）：
+> 1. WorkBuddy 网关只认**带 sharecode 的完整链接**。只发域名 `brics-agent-prep.app.workbuddy.host`
+>    或漏掉 `?sharecode=QQTKP5VRM6`，网关在进入应用前就会返回 403「链接不完整」，应用端无法拦截或改写。
+> 2. 已经按要求「下线应用 → 重新发布」，新链接与旧链接一致（sharecode 未变，`verified: true`），
+>    发布后 `/`、`/app/`、`/statistic/dashboard`、`/guangdong/cities` 全部 200。
+> 3. 因此对外的**唯一分享地址固定用上面的 GitHub 落地页**；如果要直发云端链接，必须整条复制，
+>    千万别手工截断成域名。
+> 4. 同一台设备首次通过完整链接访问后，网关会写一年期 cookie `__wb_rsc`，之后即使只输域名也能进。
 > 内置账号 `admin` / `admin123`，也可以自己点「注册」新建账号（注册后直接用它登录）。
 > 这一版跑在云上，本机关机也能访问。
 > 本地完整版（Java + MariaDB + Qt 控制台）见 `installer/AgriSmartPlatform-Setup-1.0.10.exe`。
@@ -73,6 +81,21 @@
 > - **农友圈**：注册即得 6 位农友 ID，UID 搜人、加好友、心得发布（9 图 + 话题 + 可见范围）、点赞评论、个人主页均可使用。
 > - **农场实景孪生**：手机绕地块拍 8~12 张环拍，Three.js 球面分片生成 360° 可旋转场景，支持热点标注与分享码。
 > - **内测修复**：修掉 `friendship` 表缺失、WebGL 纹理 CORS 黑屏、登录返回丢 UID、重复 WebSocket 连接误踢新会话、不存在用户可加好友、心得 XSS、分享链接 hash 路由错误共 7 个问题。
+
+> **v1.0.11 新增（2026-12-01：电脑手机都能打开 + 全站手机端适配）**
+> 1. **入口修复**：按要求下线并重新发布应用，发布校验 `verified: true`；对外统一用 GitHub 落地页
+>    （进入按钮 + 二维码 + 一键复制完整链接），从源头杜绝「链接不完整」。
+> 2. **手机端全站适配**：新增 `frontend/src/assets/mobile-shell.css`，顶栏加可点汉堡菜单、
+>    标题单行省略、栅格强制单列、表格横向滚动、弹窗/抽屉不溢出；3D 数字孪生页三栏改竖排
+>    （3D 画布在上、点位列表与详情在下），并用 `ResizeObserver` 跟随容器尺寸重算相机，消除手机黑屏。
+> 3. **云端补齐只读接口**：`/statistic/dashboard`、`/statistic/dashboard/summary`、`/statistic`、
+>    `/agri-report/daily`、`/aether/weather/now`、`/aether/device/status`。首页农情日报、
+>    3D 页 21 个地块、监测大屏不再「暂无数据」，数据源仍是广东 21 市实测（Esri + Open-Meteo）。
+> 4. **一键体验**：登录页新增「一键体验演示账号」，账号 `demo / demo123456`，启动自愈创建，
+>    评审或参观者无需注册即可看到完整数据。
+> 5. **数据不丢**：`cloud/data/agri.db` 纳入版本库（原先被 `*.db` 忽略，每次重新发布账号全清空）。
+> 6. **验收**：桌面 1500×950 与 iPhone 390×844 双端各 21 页逐页截图，控制台错误 0，
+>    横向溢出 0；手机端无 WebSocket 报错（云端不发起 WS 连接）。
 
 > **v1.0.10 新增（导航内直接看 21 市真实数据 + 网站数据库同步）**
 > - **左侧导航新增「广东农田实景」**：点开即 21 市卡片墙，每市一张卫星实景图 + 实测气温/湿度/风速/降水 + 土壤含水量进度条，支持按温度/土壤排序、按地名或行政区划码搜索、点卡片看大图与完整溯源。

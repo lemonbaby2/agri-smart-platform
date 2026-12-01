@@ -370,19 +370,30 @@ def user_payload(row):
 
 
 def seed_admin():
-    """首次启动写入默认管理员，已有则不动（不会覆盖改过的密码）。"""
+    """首次启动写入默认管理员 + 演示账号，已有则不动（不会覆盖改过的密码）。
+
+    演示账号是「任何人打开网址点一下就能看」的兜底：
+    云端容器重建后 *.db 会被清空，这两个账号必须能自愈重建。
+    """
     u = os.environ.get("APP_USER", "admin")
     p = os.environ.get("APP_PASS", "admin123")
+    demo_u = os.environ.get("APP_DEMO_USER", "demo")
+    demo_p = os.environ.get("APP_DEMO_PASS", "demo123456")
+    now = time.strftime("%Y-%m-%d %H:%M:%S")
     with db() as c:
-        hit = c.execute("SELECT id FROM sys_user WHERE username = ?", (u,)).fetchone()
-        if hit:
-            return
-        c.execute(
-            "INSERT INTO sys_user (username, password, nickname, role, create_time) "
-            "VALUES (?,?,?,?,?)",
-            (u, hash_password(p), u, "ROLE_ADMIN", time.strftime("%Y-%m-%d %H:%M:%S")),
-        )
-        print(f"[cloud] 已创建默认管理员 {u}", flush=True)
+        for name, pwd, role, nick in (
+            (u, p, "ROLE_ADMIN", "管理员"),
+            (demo_u, demo_p, "ROLE_USER", "演示用户"),
+        ):
+            hit = c.execute("SELECT id FROM sys_user WHERE username = ?", (name,)).fetchone()
+            if hit:
+                continue
+            c.execute(
+                "INSERT INTO sys_user (username, password, nickname, role, create_time) "
+                "VALUES (?,?,?,?,?)",
+                (name, hash_password(pwd), nick, role, now),
+            )
+            print(f"[cloud] 已创建账号 {name}", flush=True)
 
 
 def get_user(username):
@@ -988,8 +999,36 @@ def patrol_trigger():
 
 @app.route("/aether/device/status", methods=["GET"])
 def aether_device_status():
-    return ok({"online": False, "temperature": None, "humidity": None, "soil": None,
-               "led": None, "fan": None, "pump": None, "source": "cloud-demo"})
+    """云端没有物理传感网关，用广东默认地市实测气象代表「环境采集值」。
+
+    字段与 Java 版一致，source 明示取值来源，避免被当成硬件读数。
+    """
+    try:
+        rows = _gd_rows()
+        if not rows:
+            seed_guangdong()
+            rows = _gd_rows()
+        city = next((c for c in rows if c["name"] in ("广州市", "广州")), rows[0] if rows else None)
+        if not city:
+            return ok({"online": False, "temperature": None, "humidity": None, "soil": None,
+                       "led": 0, "fan": 0, "pump": 0, "source": "cloud-demo"})
+        w = city.get("weather") or {}
+        soil = w.get("soilMoisture")
+        soil_pct = max(0, min(100, round(float(soil) / 0.35 * 100))) if soil is not None else None
+        return ok({
+            "online": True,
+            "temperature": w.get("temperature"),
+            "humidity": w.get("humidity"),
+            "soil": soil_pct,
+            "led": 0, "fan": 0, "pump": 0,
+            "city": city["name"],
+            "observedAt": w.get("time"),
+            "source": "Open-Meteo 实况（云端托管版无本地传感网关）",
+        })
+    except Exception as e:
+        print(f"[cloud] device status 失败: {e}", flush=True)
+        return ok({"online": False, "temperature": None, "humidity": None, "soil": None,
+                   "led": 0, "fan": 0, "pump": 0, "source": "cloud-demo"})
 
 
 @app.route("/health", methods=["GET"], endpoint="cloud_health")
@@ -1353,6 +1392,15 @@ def warmup():
             print(f"[cloud] 预热 {name} OK {int((time.time()-t0)*1000)}ms", flush=True)
         except Exception as e:
             print(f"[cloud] 预热 {name} 失败: {type(e).__name__}: {e}", flush=True)
+
+
+# ------------------------------------------------------------
+#  补齐农户端只读接口（农田总览 / 农情日报 / 实时天气）
+#  数据源与广东 21 市一致，均为 field_evidence 实测值
+# ------------------------------------------------------------
+import cloud_readonly_api  # noqa: E402
+
+cloud_readonly_api.register(app, ok, err, db, _gd_rows, seed_guangdong)
 
 
 if __name__ == "__main__":

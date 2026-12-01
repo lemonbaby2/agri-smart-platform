@@ -68,6 +68,14 @@
                 <span class="link-text" @click="$router.push('/register')">立即注册</span>
               </div>
             </div>
+
+            <!-- 给评审 / 参观者的一键体验入口：不注册即可看到广东 21 市真实数据 -->
+            <div class="demo-entry">
+              <el-button class="demo-btn" :loading="demoLoading" @click.prevent="loginDemo">
+                一键体验演示账号（无需注册）
+              </el-button>
+              <div class="demo-tip">演示账号 demo，只读浏览广东 21 市实景与农友圈</div>
+            </div>
           </el-form>
         </div>
       </div>
@@ -132,6 +140,7 @@ export default {
       pass: {},
       dialogFormVisible: false,
       logging: false,
+      demoLoading: false,
       resetLoading: false,
       resetStep: 1,
       securityQuestion: '',
@@ -169,6 +178,35 @@ export default {
         }).finally(() => {
           this.logging = false
         })
+      })
+    },
+    // 一键体验：先用 demo 账号登录，若云端还没有该账号则自动注册一个
+    loginDemo() {
+      if (this.demoLoading) return
+      this.demoLoading = true
+      const demoUser = { username: 'demo', password: 'demo123456' }
+      const doLogin = () => this.request.post('/user/login', demoUser).then(res => {
+        if (res.code === '200' || res.code === 200) {
+          setStoredAuth(res.data, res.data.menus)
+          setRoutes()
+          this.$router.push('/')
+          this.$message.success('已进入演示账号')
+          return true
+        }
+        return false
+      })
+      doLogin().catch(() => false).then(done => {
+        if (done) return
+        // 账号不存在则注册（已存在会返回 400，再登录一次即可）
+        return this.request.post('/user/register', {
+          username: demoUser.username,
+          password: demoUser.password,
+          confirmPassword: demoUser.password
+        }).catch(() => null).then(() => doLogin().catch(() => false)).then(ok2 => {
+          if (!ok2) this.$message.error('演示账号暂不可用，请手动注册后登录')
+        })
+      }).finally(() => {
+        this.demoLoading = false
       })
     },
     handlePass() {
@@ -590,5 +628,30 @@ export default {
   .login-card {
     border-radius: 18px;
   }
+}
+
+/* 一键体验区 */
+.demo-entry {
+  margin-top: 14px;
+  text-align: center;
+}
+.demo-btn {
+  width: 100%;
+  height: 38px;
+  border-radius: 10px;
+  border: 1px dashed #2f8f5b;
+  color: #1d7a4a;
+  background: #f2fbf6;
+  font-weight: 600;
+}
+.demo-btn:hover {
+  background: #e6f7ee;
+  border-color: #1d7a4a;
+}
+.demo-tip {
+  margin-top: 6px;
+  font-size: 11px;
+  color: #8aa096;
+  line-height: 1.5;
 }
 </style>

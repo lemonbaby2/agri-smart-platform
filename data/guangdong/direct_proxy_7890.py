@@ -13,7 +13,22 @@ LISTEN = ("127.0.0.1", 7890)
 BUF = 65536
 
 
-def pipe(src, dst):
+class Countdown:
+    """两个方向都收完之后再真正关闭套接字。"""
+
+    def __init__(self, n=2):
+        self.lock = threading.Lock()
+        self.left = n
+
+    def decrement_and_should_close(self):
+        with self.lock:
+            self.left -= 1
+            return self.left <= 0
+
+
+def pipe(src, dst, done):
+    """单向转发。收尾只做半关闭（SHUT_WR），避免把另一方向还在路上的数据丢掉，
+    这是 TLS/大上传经隧道时出现 'unexpected eof while reading' 的常见原因。"""
     try:
         while True:
             data = src.recv(BUF)
@@ -23,15 +38,16 @@ def pipe(src, dst):
     except OSError:
         pass
     finally:
-        for s in (src, dst):
-            try:
-                s.shutdown(socket.SHUT_RDWR)
-            except OSError:
-                pass
-            try:
-                s.close()
-            except OSError:
-                pass
+        try:
+            dst.shutdown(socket.SHUT_WR)
+        except OSError:
+            pass
+        if done.decrement_and_should_close():
+            for s in (src, dst):
+                try:
+                    s.close()
+                except OSError:
+                    pass
 
 
 def handle(conn):
@@ -66,9 +82,14 @@ def handle(conn):
         else:
             host, _, port = target.partition(":")
             upstream = socket.create_connection((host, int(port or 443)), timeout=20)
+            # 建立后必须解除超时：keep-alive 的隧道常空闲超过 20 秒，
+            # 带着 settimeout(20) 的套接字会让 recv 抛 timeout 而误关连接（Proxy CONNECT aborted）。
+            upstream.settimeout(None)
+            conn.settimeout(None)
             conn.sendall(b"HTTP/1.1 200 Connection Established\r\n\r\n")
-        threading.Thread(target=pipe, args=(conn, upstream), daemon=True).start()
-        threading.Thread(target=pipe, args=(upstream, conn), daemon=True).start()
+        done = Countdown(2)
+        threading.Thread(target=pipe, args=(conn, upstream, done), daemon=True).start()
+        threading.Thread(target=pipe, args=(upstream, conn, done), daemon=True).start()
     except Exception:
         try:
             conn.close()

@@ -414,6 +414,17 @@ export default {
     },
 
     connectWebSocket() {
+      // 云端托管版（app.workbuddy.host）只暴露单端口 HTTP，没有 WebSocket 服务；
+      // 直接不发起连接，避免浏览器在控制台刷 "WebSocket handshake 400" 的红色报错。
+      if (/(^|\.)app\.workbuddy\.host$/i.test(window.location.hostname)) {
+        if (!this._wsOfflineTipShown) {
+          this._wsOfflineTipShown = true
+          if (this.$message && this.$message.warning) {
+            this.$message.warning({ message: '云端版暂未启用实时消息通道，历史消息仍可正常查看', duration: 4000 })
+          }
+        }
+        return
+      }
       const userStr = getStoredUserRaw()
       const token = userStr ? JSON.parse(userStr).token : null
       if (!token || !this.myUsername) {

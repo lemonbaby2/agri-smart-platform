@@ -575,4 +575,42 @@ export default {
 :deep(.checkbox-group-ios .el-checkbox__input ){ display: none; }
 :deep(.checkbox-group-ios .el-checkbox__label ){ padding: 0; color: #8E8E93; font-weight: 600; font-size: 13px;}
 :deep(.checkbox-group-ios .el-checkbox.is-checked .el-checkbox__label ){ color: #1C1C1E; }
+/* ---------- 手机端（<=768px）：大屏改单列，标题不再竖排 ---------- */
+@media (max-width: 768px) {
+  .ios-dashboard {
+    padding: 10px !important;
+    min-height: auto;
+  }
+  .ios-header-bar {
+    flex-direction: column;
+    align-items: stretch !important;
+    gap: 10px;
+    padding: 12px !important;
+  }
+  .header-left {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 8px !important;
+  }
+  .title-box h1 {
+    font-size: 16px !important;
+    line-height: 1.4 !important;
+    white-space: normal !important;
+  }
+  .header-right {
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 8px !important;
+  }
+  .farm-select { width: 100% !important; }
+  .kpi-card { padding: 14px !important; gap: 12px !important; }
+  .kpi-value { font-size: 22px !important; }
+  .kpi-icon-box { width: 42px !important; height: 42px !important; }
+  .ai-card, .radar-card { height: auto !important; min-height: 260px; }
+  .chart-container { min-height: 200px !important; height: 220px !important; }
+  .chart-container.large { height: 240px !important; padding: 4px !important; }
+  .ai-metrics { flex-wrap: wrap !important; gap: 8px !important; }
+  .metric-item { flex: 1 1 45% !important; }
+  .card-header { flex-wrap: wrap; gap: 6px; }
+}
 </style>
