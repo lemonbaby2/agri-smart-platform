@@ -166,6 +166,10 @@ def init_db():
     seed_admin()
     seed_beacons()
     seed_guangdong()
+    try:
+        SEED_TOWNSHIP()
+    except Exception as _e:
+        print(f"[cloud] 乡镇数据初始化失败: {_e}", flush=True)
 
 
 def seed_guangdong():
@@ -404,6 +408,15 @@ def get_user(username):
 def get_user_by_id(uid):
     with db() as c:
         return c.execute("SELECT * FROM sys_user WHERE id = ?", (uid,)).fetchone()
+
+
+# ------------------------------------------------------------
+#  乡镇级农田数据（11 区 + 黄埔/增城 27 镇街 + 360 全景）
+#  必须在 init_db() 之前注册，gunicorn/import 启动也能自愈灌数
+# ------------------------------------------------------------
+import cloud_township_api  # noqa: E402
+
+SEED_TOWNSHIP = cloud_township_api.register(app, ok, err, db, WEBAPP)
 
 
 # 表结构在模块加载时就建好：平台若用 gunicorn / import 方式启动，

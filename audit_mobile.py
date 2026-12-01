@@ -29,6 +29,7 @@ PAGES = [
     ("alert-center", "预警研判中心"),
     ("farmmap3d", "3D数字孪生"),
     ("guangdong-data", "广东农田实景"),
+    ("township-farm", "乡镇农田实景"),
     ("community", "农友圈"),
     ("online-farmers", "农户在线看板"),
     ("aether-monitor", "环境监测"),

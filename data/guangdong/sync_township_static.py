@@ -1,0 +1,40 @@
+# -*- coding: utf-8 -*-
+"""把乡镇级证据包同步到安装版、云端版与前端构建产物的静态目录。"""
+import json
+import shutil
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+BASE = ROOT / "data" / "guangdong"
+
+TARGETS = [
+    ROOT / "frontend" / "dist",
+    ROOT / "cloud" / "webapp",
+    ROOT / "backend" / "src" / "main" / "resources" / "static",
+    ROOT / "backend" / "target" / "classes" / "static",
+]
+
+
+def main():
+    manifest = BASE / "township_evidence.json"
+    if not manifest.is_file():
+        raise SystemExit("缺少 township_evidence.json，请先运行 fetch_township_evidence.py")
+    data = json.loads(manifest.read_text(encoding="utf-8"))
+    for root in TARGETS:
+        if not root.is_dir():
+            continue
+        for name, src in (("township", BASE / "town_images"),
+                          ("township-photo", BASE / "town_photos"),
+                          ("panorama", BASE / "panoramas")):
+            dest = root / name
+            if dest.exists():
+                shutil.rmtree(dest)
+            shutil.copytree(src, dest)
+        shutil.copyfile(manifest, root / "township" / "township_evidence.json")
+        # 安装版前端从 /guangdong 取清单，这里再放一份便于核对
+        shutil.copyfile(manifest, root / "township-evidence.json")
+        print("synced", root)
+
+
+if __name__ == "__main__":
+    main()

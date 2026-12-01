@@ -95,6 +95,7 @@ const staticManageChildren = [
   { path: 'farm-map-gaode', name: 'FarmMapGaode', component: () => import('../views/FarmMapGaode.vue') },
   { path: 'farmmap3d', name: 'FarmMap3D', component: () => import('../views/FarmMap3D.vue') },
   { path: 'guangdong-data', name: 'GuangdongFarmData', meta: { title: '广东农田实景' }, component: () => import('../views/GuangdongFarmData.vue') },
+  { path: 'township-farm', name: 'TownshipFarm', meta: { title: '乡镇农田实景' }, component: () => import('../views/TownshipFarm.vue') },
   { path: 'reality-twin', name: 'RealityTwin', component: () => import('../views/RealityTwin.vue') },
   { path: 'community', name: 'AgriCircle', component: () => import('../views/Community.vue') },
   { path: 'online-farmers', name: 'OnlineFarmers', component: () => import('../views/OnlineFarmers.vue') },

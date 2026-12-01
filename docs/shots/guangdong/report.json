@@ -2,7 +2,7 @@
   {
     "slug": "home",
     "name": "工作台",
-    "text_len": 484,
+    "text_len": 516,
     "components": 0,
     "errors": [],
     "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\home.png"
@@ -10,7 +10,7 @@
   {
     "slug": "auto-patrol",
     "name": "无人农场指挥中心",
-    "text_len": 699,
+    "text_len": 706,
     "components": 3,
     "errors": [],
     "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\auto-patrol.png"
@@ -18,7 +18,7 @@
   {
     "slug": "alert-center",
     "name": "预警研判中心",
-    "text_len": 424,
+    "text_len": 431,
     "components": 0,
     "errors": [],
     "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\alert-center.png"
@@ -26,23 +26,31 @@
   {
     "slug": "farmmap3d",
     "name": "3D数字孪生",
-    "text_len": 0,
-    "components": 0,
+    "text_len": 841,
+    "components": 1,
     "errors": [],
     "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\farmmap3d.png"
   },
   {
     "slug": "guangdong-data",
     "name": "广东农田实景",
-    "text_len": 2373,
+    "text_len": 2380,
     "components": 0,
     "errors": [],
     "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\guangdong-data.png"
   },
   {
+    "slug": "township-farm",
+    "name": "乡镇农田实景",
+    "text_len": 3017,
+    "components": 1,
+    "errors": [],
+    "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\township-farm.png"
+  },
+  {
     "slug": "community",
     "name": "农友圈",
-    "text_len": 5901,
+    "text_len": 5908,
     "components": 0,
     "errors": [],
     "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\community.png"
@@ -50,7 +58,7 @@
   {
     "slug": "online-farmers",
     "name": "农户在线看板",
-    "text_len": 360,
+    "text_len": 367,
     "components": 3,
     "errors": [],
     "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\online-farmers.png"
@@ -58,7 +66,7 @@
   {
     "slug": "aether-monitor",
     "name": "环境监测",
-    "text_len": 611,
+    "text_len": 618,
     "components": 3,
     "errors": [],
     "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\aether-monitor.png"
@@ -66,7 +74,7 @@
   {
     "slug": "fruit-detect",
     "name": "视觉巡检",
-    "text_len": 438,
+    "text_len": 445,
     "components": 0,
     "errors": [],
     "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\fruit-detect.png"
@@ -74,7 +82,7 @@
   {
     "slug": "crop-diagnosis",
     "name": "作物诊断",
-    "text_len": 562,
+    "text_len": 569,
     "components": 0,
     "errors": [],
     "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\crop-diagnosis.png"
@@ -82,7 +90,7 @@
   {
     "slug": "field-inspection",
     "name": "现场巡检",
-    "text_len": 424,
+    "text_len": 431,
     "components": 0,
     "errors": [],
     "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\field-inspection.png"
@@ -90,15 +98,20 @@
   {
     "slug": "chat",
     "name": "消息中心",
-    "text_len": 236,
+    "text_len": 239,
     "components": 0,
-    "errors": [],
+    "errors": [
+      "WebSocket connection to 'ws://127.0.0.1:9303/imserver/demo' failed: Error during WebSocket handshake: Unexpected response code: 400",
+      "WebSocket error Event",
+      "WebSocket connection to 'ws://127.0.0.1:9303/imserver/demo' failed: Error during WebSocket handshake: Unexpected response code: 400",
+      "WebSocket error Event"
+    ],
     "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\chat.png"
   },
   {
     "slug": "dashbordnew",
     "name": "监测分析大屏",
-    "text_len": 316,
+    "text_len": 323,
     "components": 0,
     "errors": [],
     "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\dashbordnew.png"
@@ -106,7 +119,7 @@
   {
     "slug": "reality-twin",
     "name": "农场实景孪生",
-    "text_len": 627,
+    "text_len": 634,
     "components": 1,
     "errors": [],
     "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\reality-twin.png"
@@ -114,7 +127,7 @@
   {
     "slug": "statistic",
     "name": "地块数据总览",
-    "text_len": 750,
+    "text_len": 756,
     "components": 0,
     "errors": [],
     "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\statistic.png"
@@ -122,7 +135,7 @@
   {
     "slug": "farmland",
     "name": "地块资产图谱",
-    "text_len": 329,
+    "text_len": 336,
     "components": 3,
     "errors": [],
     "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\farmland.png"
@@ -130,7 +143,7 @@
   {
     "slug": "farm-map-gaode",
     "name": "GIS农场地图",
-    "text_len": 498,
+    "text_len": 505,
     "components": 0,
     "errors": [],
     "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\farm-map-gaode.png"
@@ -138,7 +151,7 @@
   {
     "slug": "supply-center",
     "name": "供给协同中心",
-    "text_len": 396,
+    "text_len": 403,
     "components": 3,
     "errors": [],
     "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\supply-center.png"
@@ -146,7 +159,7 @@
   {
     "slug": "market-center",
     "name": "产销协同中心",
-    "text_len": 395,
+    "text_len": 402,
     "components": 3,
     "errors": [],
     "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\market-center.png"
@@ -154,7 +167,7 @@
   {
     "slug": "role",
     "name": "数据报表中心",
-    "text_len": 508,
+    "text_len": 515,
     "components": 6,
     "errors": [],
     "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\role.png"
@@ -162,7 +175,7 @@
   {
     "slug": "notice",
     "name": "系统公告",
-    "text_len": 322,
+    "text_len": 329,
     "components": 0,
     "errors": [],
     "shot": "E:\\现代信息\\agri-smart-platform\\docs\\shots\\guangdong\\notice.png"
