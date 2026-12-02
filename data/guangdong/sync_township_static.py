@@ -27,9 +27,8 @@ def main():
                           ("township-photo", BASE / "town_photos"),
                           ("panorama", BASE / "panoramas")):
             dest = root / name
-            if dest.exists():
-                shutil.rmtree(dest)
-            shutil.copytree(src, dest)
+            # 增量覆盖：不做 rmtree，避免触发批量删除保护，也避免误删既有资源
+            shutil.copytree(src, dest, dirs_exist_ok=True)
         shutil.copyfile(manifest, root / "township" / "township_evidence.json")
         val = BASE / "stitch_validation.json"
         if val.is_file():

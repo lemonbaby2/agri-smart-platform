@@ -4,7 +4,7 @@
       <div class="tw-hero-main">
         <h2 class="tw-title">广州乡镇农田实景 <span class="tw-tag">乡镇级 · 可溯源</span></h2>
         <p class="tw-sub">
-          覆盖广州 11 区，重点下钻黄埔区 / 增城区 27 个镇街。每个镇街以公开影像绿度自动定位真实农田样点，
+          覆盖广州 11 区，重点下钻黄埔 / 增城 / 番禺 / 南沙四区 50 个镇街。每个镇街以公开影像绿度自动定位真实农田样点，
           配同一地点实测气象与公开检索的地面照片，并拼接 360° 实景。没有出处的面积、产量一律留空。
         </p>
         <div class="tw-meta">
@@ -37,6 +37,8 @@
           <el-select v-model="district" size="small" clearable placeholder="全部行政区" style="width: 150px">
             <el-option label="黄埔区" value="黄埔区" />
             <el-option label="增城区" value="增城区" />
+            <el-option label="番禺区" value="番禺区" />
+            <el-option label="南沙区" value="南沙区" />
           </el-select>
           <el-input v-model="keyword" size="small" clearable placeholder="搜镇街名称" style="width: 220px" />
           <el-radio-group v-model="sortBy" size="small">

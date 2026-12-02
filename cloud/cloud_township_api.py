@@ -63,25 +63,22 @@ def register(app, ok, err, db, webapp: Path):
             print(f"[cloud] 乡镇清单读取失败: {e}", flush=True)
             return None
 
+    _seed_state = {"mtime": None}
+
     def seed_township():
-        """空库时灌入 11 区 + 27 镇街 + 全景 + 学校周边证据。"""
+        """空库或清单文件更新后，刷新 11 区 + 50 镇街 + 全景 + 学校周边证据。"""
         m = _load_manifest()
         if not m or not m.get("townships"):
+            return
+        mt = manifest_path.stat().st_mtime if manifest_path.is_file() else 0
+        if _seed_state["mtime"] == mt:
             return
         now = time.strftime("%Y-%m-%d %H:%M:%S")
         with db() as c:
             c.executescript(TOWNSHIP_SCHEMA)
-            if c.execute("SELECT COUNT(*) FROM township_farm").fetchone()[0]:
-                # 老库补建全景表后也要能拿到全景
-                if not c.execute("SELECT COUNT(*) FROM farm_panorama").fetchone()[0]:
-                    for p in m.get("panoramas") or []:
-                        c.execute("INSERT OR REPLACE INTO farm_panorama "
-                                  "(id,title,image,town_id,district,town,lat,lng,type,note,create_time) "
-                                  "VALUES (?,?,?,?,?,?,?,?,?,?,?)",
-                                  (p.get("id"), p.get("title"), "/app" + (p.get("image") or ""),
-                                   p.get("townId"), p.get("district"), p.get("town"),
-                                   p.get("lat"), p.get("lng"), p.get("type"), p.get("note"), now))
-                return
+            c.execute("DELETE FROM township_farm")
+            c.execute("DELETE FROM farm_panorama")
+            c.execute("DELETE FROM township_meta")
             for t in m["townships"]:
                 s = t.get("sample") or {}
                 c.execute(
@@ -117,6 +114,7 @@ def register(app, ok, err, db, webapp: Path):
             c.execute("INSERT OR REPLACE INTO township_meta (key,value) VALUES ('districts',?)",
                       (json.dumps([{**d, "image": "/app" + d["image"] if d.get("image") else ""}
                                    for d in (m.get("districts") or [])], ensure_ascii=False),))
+        _seed_state["mtime"] = mt
         print(f"[cloud] 已灌入乡镇数据 {len(m['townships'])} 条 / 全景 {len(m.get('panoramas') or [])} 条", flush=True)
 
     @app.route("/township/evidence", methods=["GET"])

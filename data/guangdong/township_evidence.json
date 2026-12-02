@@ -1,7 +1,7 @@
 {
   "meta": {
-    "fetchedAt": "2026-12-01T20:07:07+08:00",
-    "scope": "广州市 11 区 + 黄埔区/增城区 27 个镇街代表点 + 学校周边",
+    "fetchedAt": "2026-12-02T16:14:07+08:00",
+    "scope": "广州市 11 区 + 黄埔/增城/番禺/南沙 50 个镇街代表点 + 学校周边",
     "imagery": {
       "source": "Esri World Imagery MapServer/tile",
       "attribution": "Esri, Maxar, Earthstar Geographics, and the GIS User Community",
@@ -37,36 +37,32 @@
       "offsetKm": 7.24,
       "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）",
       "weather": {
-        "temperature": 21.2,
-        "humidity": 79,
+        "temperature": 26.2,
+        "humidity": 64,
         "precipitation": 0.0,
-        "windSpeed": 2.4,
-        "soilMoisture": 0.201,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
+        "windSpeed": 4.2,
+        "soilMoisture": 0.191,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/college_near.jpg",
       "photos": [
         {
           "file": "/township-photo/college_1.jpg",
-          "title": "天河东圃20000平菜地,仅种菜,可做草莓园开放农村",
-          "sourceUrl": "https://m.zhaoshang800.com/gz/td_A23766428.html",
-          "searchQuery": "广州天河 东圃 菜地 实景",
-          "locationNote": "天河/东圃一带公开检索实景，具体地块位置未核实",
-          "bytes": 337598,
-          "width": 1400,
-          "height": 1050
+          "title": "送外卖途中路遇一菜地,驻足欣赏这少见的田园风光,绿意盎然真好",
+          "sourceUrl": "https://www.163.com/dy/article/JES4BDG60553JTLM.html?spss=dy_author",
+          "bytes": 104540,
+          "width": 660,
+          "height": 495
         },
         {
           "file": "/township-photo/college_2.jpg",
-          "title": "天河东圃20000平菜地,仅种菜,可做草莓园开放农村",
-          "sourceUrl": "https://m.zhaoshang800.com/gz/td_A23766428.html",
-          "searchQuery": "广州天河 东圃 菜地 实景",
-          "locationNote": "天河/东圃一带公开检索实景，具体地块位置未核实",
-          "bytes": 334224,
-          "width": 1400,
-          "height": 1050
+          "title": "选择幸福生活,选择远景",
+          "sourceUrl": "https://club.autohome.com.cn/bbs/threadowner/c1227f6a17637a03/78261644-1.html",
+          "bytes": 124366,
+          "width": 700,
+          "height": 524
         }
       ]
     }
@@ -89,14 +85,8 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 22.2,
-        "humidity": 79,
-        "precipitation": 0.0,
-        "windSpeed": 1.3,
-        "soilMoisture": 0.195,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
-        "source": "Open-Meteo CC-BY 4.0"
+        "source": "Open-Meteo 暂不可达",
+        "error": "HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read "
       },
       "image": "/township/440103.jpg",
       "tiles": 25
@@ -118,14 +108,8 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 22.2,
-        "humidity": 79,
-        "precipitation": 0.0,
-        "windSpeed": 1.3,
-        "soilMoisture": 0.195,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
-        "source": "Open-Meteo CC-BY 4.0"
+        "source": "Open-Meteo 暂不可达",
+        "error": "HTTPSConnectionPool(host='api.open-meteo.com', port=443): Read timed out. (read "
       },
       "image": "/township/440104.jpg",
       "tiles": 25
@@ -147,13 +131,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 21.9,
-        "humidity": 77,
+        "temperature": 25.6,
+        "humidity": 68,
         "precipitation": 0.0,
-        "windSpeed": 2.4,
-        "soilMoisture": 0.177,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
+        "windSpeed": 5.3,
+        "soilMoisture": 0.17,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440105.jpg",
@@ -176,13 +160,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 21.9,
-        "humidity": 77,
+        "temperature": 25.6,
+        "humidity": 68,
         "precipitation": 0.0,
-        "windSpeed": 2.4,
-        "soilMoisture": 0.177,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
+        "windSpeed": 5.3,
+        "soilMoisture": 0.17,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440106.jpg",
@@ -205,13 +189,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 22.2,
-        "humidity": 79,
+        "temperature": 25.6,
+        "humidity": 67,
         "precipitation": 0.0,
-        "windSpeed": 1.3,
-        "soilMoisture": 0.195,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
+        "windSpeed": 0.6,
+        "soilMoisture": 0.187,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440111.jpg",
@@ -234,13 +218,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 21.8,
-        "humidity": 79,
+        "temperature": 26.3,
+        "humidity": 65,
         "precipitation": 0.0,
-        "windSpeed": 2.9,
-        "soilMoisture": 0.211,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
+        "windSpeed": 5.5,
+        "soilMoisture": 0.205,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440112.jpg",
@@ -263,13 +247,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 22.1,
-        "humidity": 76,
+        "temperature": 26.3,
+        "humidity": 66,
         "precipitation": 0.0,
-        "windSpeed": 1.9,
-        "soilMoisture": 0.24,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
+        "windSpeed": 6.9,
+        "soilMoisture": 0.233,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440114.jpg",
@@ -292,13 +276,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 21.3,
-        "humidity": 82,
+        "temperature": 26.0,
+        "humidity": 70,
         "precipitation": 0.0,
-        "windSpeed": 3.2,
-        "soilMoisture": 0.249,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
+        "windSpeed": 5.1,
+        "soilMoisture": 0.242,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440113.jpg",
@@ -321,13 +305,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 22.5,
-        "humidity": 84,
+        "temperature": 24.6,
+        "humidity": 80,
         "precipitation": 0.0,
-        "windSpeed": 6.1,
+        "windSpeed": 5.5,
         "soilMoisture": 0.0,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440115.jpg",
@@ -350,13 +334,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 20.0,
-        "humidity": 87,
+        "temperature": 25.3,
+        "humidity": 66,
         "precipitation": 0.0,
-        "windSpeed": 1.5,
-        "soilMoisture": 0.405,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
+        "windSpeed": 4.8,
+        "soilMoisture": 0.395,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440118.jpg",
@@ -379,13 +363,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 20.0,
-        "humidity": 86,
+        "temperature": 26.2,
+        "humidity": 62,
         "precipitation": 0.0,
-        "windSpeed": 2.1,
-        "soilMoisture": 0.334,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
+        "windSpeed": 5.6,
+        "soilMoisture": 0.32,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440117.jpg",
@@ -403,8 +387,8 @@
       "nameCheck": {
         "verified": true,
         "matched": [
-          "广州市$黄埔区$$黄埔街道$257$",
           "广州市$黄埔区$$黄埔街道办事处$257$",
+          "广州市$黄埔区$$黄埔街道$257$",
           "广州市$黄埔区$$黄埔区黄埔街道政务服务中心$257$"
         ]
       },
@@ -418,13 +402,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 21.8,
-        "humidity": 79,
+        "temperature": 26.3,
+        "humidity": 65,
         "precipitation": 0.0,
-        "windSpeed": 2.9,
-        "soilMoisture": 0.211,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
+        "windSpeed": 5.5,
+        "soilMoisture": 0.205,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440112-01.jpg",
@@ -432,18 +416,18 @@
       "photos": [
         {
           "file": "/township-photo/440112-01_1.jpg",
-          "title": "广州黄埔做好留用地开发“大文章”,促进新型农村集体经济高质量发展",
-          "sourceUrl": "https://huacheng.gz-cmc.com/pages/2023/10/13/SF10920121967e05b82165486d956431.html",
+          "title": "最新人事任免",
+          "sourceUrl": "https://sd.sdnews.com.cn/heze/xwzx/202109/t20210918_2964553.htm",
           "searchQuery": "黄埔区黄埔街道 农田 稻田 果园 鱼塘 实景",
-          "bytes": 320389,
-          "width": 900,
-          "height": 506
+          "bytes": 876396,
+          "width": 800,
+          "height": 649
         },
         {
           "file": "/township-photo/440112-01_2.jpg",
           "title": "广州黄埔做好留用地开发“大文章”,促进新型农村集体经济高质量发展",
           "sourceUrl": "https://huacheng.gz-cmc.com/pages/2023/10/13/SF10920121967e05b82165486d956431.html",
-          "searchQuery": "黄埔区黄埔街道 农田 实景",
+          "searchQuery": "黄埔区黄埔街道 农田 稻田 果园 鱼塘 实景",
           "bytes": 320389,
           "width": 900,
           "height": 506
@@ -476,13 +460,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 21.6,
-        "humidity": 81,
+        "temperature": 27.5,
+        "humidity": 59,
         "precipitation": 0.0,
-        "windSpeed": 4.9,
-        "soilMoisture": 0.205,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
+        "windSpeed": 4.7,
+        "soilMoisture": 0.197,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440112-02.jpg",
@@ -499,12 +483,12 @@
         },
         {
           "file": "/township-photo/440112-02_2.jpg",
-          "title": "端午龙舟传文脉 黄埔华坑村绘就和美乡村新画卷",
-          "sourceUrl": "https://gd.sina.com.cn/news/2026-06-20/detail-inicznzx0799169.shtml?cre=tianyi&mod=pcpager_fintoutiao&loc=37&r=0&rfunc=10&tj=cxvertical_pc_pager_spt&tr=174",
-          "searchQuery": "黄埔区红山街道 农田 实景",
-          "bytes": 104313,
-          "width": 550,
-          "height": 427
+          "title": "“我爱微电影”进入评选阶段 大腕草根都爱微电影",
+          "sourceUrl": "https://sd.sdnews.com.cn/yw/201205/t20120505_1008501.htm",
+          "searchQuery": "黄埔区红山街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 876396,
+          "width": 800,
+          "height": 649
         }
       ],
       "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
@@ -520,7 +504,8 @@
         "verified": true,
         "matched": [
           "广州市$黄埔区$$鱼珠街道办事处$257$",
-          "广州市$黄埔区$$鱼珠街道$257$"
+          "广州市$黄埔区$$鱼珠街道$257$",
+          "广州市$黄埔区$$鱼珠街道茅岗社区应急救援站$257$"
         ]
       },
       "sample": {
@@ -533,13 +518,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 21.8,
-        "humidity": 79,
+        "temperature": 26.3,
+        "humidity": 65,
         "precipitation": 0.0,
-        "windSpeed": 2.9,
-        "soilMoisture": 0.211,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
+        "windSpeed": 5.5,
+        "soilMoisture": 0.205,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440112-03.jpg",
@@ -547,21 +532,21 @@
       "photos": [
         {
           "file": "/township-photo/440112-03_1.jpg",
-          "title": "稻田美景观鸟季，徒步运动尝美食，黄埔这个小小江心岛秋日胜春朝！_袁隆平",
-          "sourceUrl": "http://www.sohu.com/a/490124525_121117448",
-          "searchQuery": "黄埔区 鱼珠街道 稻田 果园",
-          "bytes": 169738,
-          "width": 1080,
-          "height": 810
+          "title": "“我爱微电影”进入评选阶段 大腕草根都爱微电影",
+          "sourceUrl": "https://sd.sdnews.com.cn/yw/201205/t20120505_1008501.htm",
+          "searchQuery": "黄埔区鱼珠街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 876396,
+          "width": 800,
+          "height": 649
         },
         {
           "file": "/township-photo/440112-03_2.jpg",
-          "title": "大丰收!金湾超大花海要来了",
-          "sourceUrl": "https://finance.sina.com.cn/wm/2026-10-23/doc-iniweqhu4907961.shtml",
-          "searchQuery": "黄埔区 鱼珠街道 稻田 果园",
-          "bytes": 140350,
+          "title": "增城这些村，美了！富了！",
+          "sourceUrl": "http://huacheng.gz-cmc.com/pages/2021/03/12/79167b0b4db5445299a709f398f8b6af.html",
+          "searchQuery": "黄埔区鱼珠街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 237373,
           "width": 1080,
-          "height": 720
+          "height": 829
         }
       ],
       "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
@@ -591,13 +576,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 21.6,
-        "humidity": 81,
+        "temperature": 27.5,
+        "humidity": 59,
         "precipitation": 0.0,
-        "windSpeed": 4.9,
-        "soilMoisture": 0.205,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
+        "windSpeed": 4.7,
+        "soilMoisture": 0.197,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440112-04.jpg",
@@ -605,21 +590,21 @@
       "photos": [
         {
           "file": "/township-photo/440112-04_1.jpg",
-          "title": "【音频】粤讲粤有古｜又是春耕好时节，原来今天的珠江美景，得益于广州悠久的农耕历史",
-          "sourceUrl": "https://news.ycwb.com/2022-03/01/content_40605997.htm",
-          "searchQuery": "黄埔区大沙街道 农田 实景",
-          "bytes": 63572,
+          "title": "最新人事任免",
+          "sourceUrl": "https://sd.sdnews.com.cn/heze/xwzx/202109/t20210918_2964553.htm",
+          "searchQuery": "黄埔区大沙街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 876396,
           "width": 800,
-          "height": 533
+          "height": 649
         },
         {
           "file": "/township-photo/440112-04_2.jpg",
-          "title": "沙田:抢抓农时育秧苗,助力春耕好“丰景”",
-          "sourceUrl": "http://nyncj.dg.gov.cn/zixun/snkd/content/post_4162339.html",
-          "searchQuery": "黄埔区大沙街道 农田 实景",
-          "bytes": 370007,
-          "width": 750,
-          "height": 422
+          "title": "珠海“五一”期间这场徒步，紧急新增170个名额！手慢无！",
+          "sourceUrl": "https://so.html5.qq.com/page/real/search_news?docid=70000021_153662dfa5714952",
+          "searchQuery": "黄埔区大沙街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 131473,
+          "width": 1080,
+          "height": 720
         }
       ],
       "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
@@ -649,13 +634,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 21.6,
-        "humidity": 81,
+        "temperature": 27.5,
+        "humidity": 59,
         "precipitation": 0.0,
-        "windSpeed": 4.9,
-        "soilMoisture": 0.205,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
+        "windSpeed": 4.7,
+        "soilMoisture": 0.197,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440112-05.jpg",
@@ -663,21 +648,21 @@
       "photos": [
         {
           "file": "/township-photo/440112-05_1.jpg",
-          "title": "建设美丽乡村——垦造水田篇（394）|旱地_网易订阅",
-          "sourceUrl": "https://www.163.com/dy/article/GSHKG0NM0532KV9K.html",
-          "searchQuery": "黄埔区文冲街道 农田 实景",
-          "bytes": 51176,
-          "width": 660,
-          "height": 495
+          "title": "“我爱微电影”进入评选阶段 大腕草根都爱微电影",
+          "sourceUrl": "https://sd.sdnews.com.cn/yw/201205/t20120505_1008501.htm",
+          "searchQuery": "黄埔区文冲街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 876396,
+          "width": 800,
+          "height": 649
         },
         {
           "file": "/township-photo/440112-05_2.jpg",
-          "title": "亲近大自然、欣赏田园风光——大白75永远陪伴我",
-          "sourceUrl": "https://club.autohome.com.cn/bbs/thread-c-3204-84520289-1.html",
-          "searchQuery": "黄埔区文冲街道 农田 实景",
-          "bytes": 71526,
-          "width": 700,
-          "height": 525
+          "title": "珠海“五一”期间这场徒步，紧急新增170个名额！手慢无！",
+          "sourceUrl": "https://so.html5.qq.com/page/real/search_news?docid=70000021_153662dfa5714952",
+          "searchQuery": "黄埔区文冲街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 131473,
+          "width": 1080,
+          "height": 720
         }
       ],
       "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
@@ -707,13 +692,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 21.6,
-        "humidity": 81,
+        "temperature": 27.5,
+        "humidity": 59,
         "precipitation": 0.0,
-        "windSpeed": 4.9,
-        "soilMoisture": 0.205,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
+        "windSpeed": 4.7,
+        "soilMoisture": 0.197,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440112-06.jpg",
@@ -721,21 +706,21 @@
       "photos": [
         {
           "file": "/township-photo/440112-06_1.jpg",
-          "title": "亲近大自然、欣赏田园风光——大白75永远陪伴我",
-          "sourceUrl": "https://club.autohome.com.cn/bbs/thread-c-3204-84520289-1.html",
-          "searchQuery": "黄埔区穗东街道 农田 实景",
-          "bytes": 71526,
-          "width": 700,
-          "height": 525
+          "title": "最新人事任免",
+          "sourceUrl": "https://sd.sdnews.com.cn/heze/xwzx/202109/t20210918_2964553.htm",
+          "searchQuery": "黄埔区穗东街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 876396,
+          "width": 800,
+          "height": 649
         },
         {
           "file": "/township-photo/440112-06_2.jpg",
-          "title": "“三金模式”助推乡村振兴|三金|乡村振兴|党建|股金|镇村_手机网易网",
-          "sourceUrl": "https://m.163.com/dy/article/I0GO7NBJ0550037C.html",
-          "searchQuery": "黄埔区穗东街道 农田 实景",
-          "bytes": 151827,
-          "width": 1306,
-          "height": 982
+          "title": "珠海“五一”期间这场徒步，紧急新增170个名额！手慢无！",
+          "sourceUrl": "https://so.html5.qq.com/page/real/search_news?docid=70000021_153662dfa5714952",
+          "searchQuery": "黄埔区穗东街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 131473,
+          "width": 1080,
+          "height": 720
         }
       ],
       "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
@@ -752,7 +737,7 @@
         "matched": [
           "广州市$黄埔区$$南岗街道$257$",
           "广州市$黄埔区$$南岗街道办事处$257$",
-          "广州市$黄埔区$$南岗街道办事处大院$257$"
+          "广州市$黄埔区$$南岗街道南岗社区颐康服务站$257$"
         ]
       },
       "sample": {
@@ -765,18 +750,37 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 21.1,
-        "humidity": 85,
+        "temperature": 27.0,
+        "humidity": 63,
         "precipitation": 0.0,
-        "windSpeed": 4.8,
-        "soilMoisture": 0.268,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
+        "windSpeed": 8.8,
+        "soilMoisture": 0.26,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440112-07.jpg",
       "tiles": 25,
-      "photos": [],
+      "photos": [
+        {
+          "file": "/township-photo/440112-07_1.jpg",
+          "title": "黄埔区南岗街道新出60亩空地,可做停车场,堆放仓储一类",
+          "sourceUrl": "https://m.zhaoshang800.com/gz/td_A21126003.html",
+          "searchQuery": "黄埔区南岗街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 163654,
+          "width": 750,
+          "height": 532
+        },
+        {
+          "file": "/township-photo/440112-07_2.jpg",
+          "title": "“我爱微电影”进入评选阶段 大腕草根都爱微电影",
+          "sourceUrl": "https://sd.sdnews.com.cn/yw/201205/t20120505_1008501.htm",
+          "searchQuery": "黄埔区南岗街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 876396,
+          "width": 800,
+          "height": 649
+        }
+      ],
       "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
     },
     {
@@ -804,13 +808,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 22.2,
-        "humidity": 77,
+        "temperature": 25.8,
+        "humidity": 69,
         "precipitation": 0.0,
-        "windSpeed": 1.0,
-        "soilMoisture": 0.25,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
+        "windSpeed": 4.7,
+        "soilMoisture": 0.245,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440112-08.jpg",
@@ -818,21 +822,21 @@
       "photos": [
         {
           "file": "/township-photo/440112-08_1.jpg",
-          "title": "中国农民丰收节,看黄埔沃野好“丰”景",
-          "sourceUrl": "https://www.hp.gov.cn/xwzx/bmdt/content/post_11026461.html",
-          "searchQuery": "黄埔区长洲街道 农田 实景",
-          "bytes": 609086,
-          "width": 785,
-          "height": 448
+          "title": "最新人事任免",
+          "sourceUrl": "https://sd.sdnews.com.cn/heze/xwzx/202109/t20210918_2964553.htm",
+          "searchQuery": "黄埔区长洲街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 876396,
+          "width": 800,
+          "height": 649
         },
         {
           "file": "/township-photo/440112-08_2.jpg",
-          "title": "通过部系统备案！这个区全域土地综合整治初见成效！",
-          "sourceUrl": "https://news.sohu.com/a/1004027028_121106875",
-          "searchQuery": "黄埔区长洲街道 农田 实景",
-          "bytes": 280058,
-          "width": 831,
-          "height": 468
+          "title": "黄埔文旅发展方向定了，知识城这样打造文旅古村落群！|古村落|文旅|科学城|长洲岛|黄埔|黄埔区_手机网易网",
+          "sourceUrl": "https://m.163.com/dy/article/GLV85FJM05149ECC.html",
+          "searchQuery": "黄埔区长洲街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 286299,
+          "width": 1080,
+          "height": 581
         }
       ],
       "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
@@ -862,13 +866,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 22.0,
-        "humidity": 81,
+        "temperature": 26.7,
+        "humidity": 64,
         "precipitation": 0.0,
-        "windSpeed": 3.4,
-        "soilMoisture": 0.073,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
+        "windSpeed": 6.8,
+        "soilMoisture": 0.067,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440112-09.jpg",
@@ -876,21 +880,21 @@
       "photos": [
         {
           "file": "/township-photo/440112-09_1.jpg",
-          "title": "佛山能做后勤运营诊断的蔬菜配送公司推荐:广东万家欢食品有限公司企业全景分析",
-          "sourceUrl": "https://www.qxnzx.com/pinpai/16786642.html",
-          "searchQuery": "黄埔区夏港街道 农田 实景",
-          "bytes": 92340,
-          "width": 900,
-          "height": 506
+          "title": "最新人事任免",
+          "sourceUrl": "https://sd.sdnews.com.cn/heze/xwzx/202109/t20210918_2964553.htm",
+          "searchQuery": "黄埔区夏港街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 876396,
+          "width": 800,
+          "height": 649
         },
         {
           "file": "/township-photo/440112-09_2.jpg",
-          "title": "稻田美景观鸟季，徒步运动尝美食，黄埔这个小小江心岛秋日胜春朝！_袁隆平",
-          "sourceUrl": "http://www.sohu.com/a/490124525_121117448",
-          "searchQuery": "黄埔区 夏港街道 稻田 果园",
-          "bytes": 169738,
-          "width": 1080,
-          "height": 810
+          "title": "黄埔城中村改造2021---夏园村（中）-Sevensem.com-志影网络",
+          "sourceUrl": "https://www.sevensem.com/shownews.asp?id=3109",
+          "searchQuery": "黄埔区夏港街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 278589,
+          "width": 945,
+          "height": 630
         }
       ],
       "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
@@ -920,13 +924,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 19.2,
-        "humidity": 82,
+        "temperature": 25.0,
+        "humidity": 65,
         "precipitation": 0.0,
-        "windSpeed": 4.5,
-        "soilMoisture": 0.29,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
+        "windSpeed": 5.1,
+        "soilMoisture": 0.284,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440112-10.jpg",
@@ -934,21 +938,21 @@
       "photos": [
         {
           "file": "/township-photo/440112-10_1.jpg",
-          "title": "春耕正当时！广州市黄埔区“隆平田”开耕",
-          "sourceUrl": "https://news.ycwb.com/2022-03/11/content_40628134.htm",
-          "searchQuery": "黄埔区萝岗街道 农田 实景",
-          "bytes": 105127,
+          "title": "“我爱微电影”进入评选阶段 大腕草根都爱微电影",
+          "sourceUrl": "https://sd.sdnews.com.cn/yw/201205/t20120505_1008501.htm",
+          "searchQuery": "黄埔区萝岗街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 876396,
           "width": 800,
-          "height": 456
+          "height": 649
         },
         {
           "file": "/township-photo/440112-10_2.jpg",
-          "title": "建设美丽乡村——垦造水田篇（394）|旱地_网易订阅",
-          "sourceUrl": "https://www.163.com/dy/article/GSHKG0NM0532KV9K.html",
-          "searchQuery": "黄埔区萝岗街道 农田 实景",
-          "bytes": 51176,
-          "width": 660,
-          "height": 495
+          "title": "增城这些村，美了！富了！",
+          "sourceUrl": "http://huacheng.gz-cmc.com/pages/2021/03/12/79167b0b4db5445299a709f398f8b6af.html",
+          "searchQuery": "黄埔区萝岗街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 237373,
+          "width": 1080,
+          "height": 829
         }
       ],
       "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
@@ -978,13 +982,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 19.2,
-        "humidity": 82,
+        "temperature": 25.0,
+        "humidity": 65,
         "precipitation": 0.0,
-        "windSpeed": 4.5,
-        "soilMoisture": 0.29,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
+        "windSpeed": 5.1,
+        "soilMoisture": 0.284,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440112-11.jpg",
@@ -992,21 +996,21 @@
       "photos": [
         {
           "file": "/township-photo/440112-11_1.jpg",
-          "title": "“三金模式”助推乡村振兴|三金|乡村振兴|党建|股金|镇村_手机网易网",
-          "sourceUrl": "https://m.163.com/dy/article/I0GO7NBJ0550037C.html",
-          "searchQuery": "黄埔区联和街道 农田 实景",
-          "bytes": 151827,
-          "width": 1306,
-          "height": 982
+          "title": "最新人事任免",
+          "sourceUrl": "https://sd.sdnews.com.cn/heze/xwzx/202109/t20210918_2964553.htm",
+          "searchQuery": "黄埔区联和街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 876396,
+          "width": 800,
+          "height": 649
         },
         {
           "file": "/township-photo/440112-11_2.jpg",
-          "title": "新政下全域土地综合整治的关键问题及解决路径",
-          "sourceUrl": "https://www.reportway.org/xiangcunnews/35717.html",
-          "searchQuery": "黄埔区联和街道 农田 实景",
-          "bytes": 724150,
-          "width": 697,
-          "height": 536
+          "title": "珠海“五一”期间这场徒步，紧急新增170个名额！手慢无！",
+          "sourceUrl": "https://so.html5.qq.com/page/real/search_news?docid=70000021_153662dfa5714952",
+          "searchQuery": "黄埔区联和街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 131473,
+          "width": 1080,
+          "height": 720
         }
       ],
       "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
@@ -1036,13 +1040,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 21.2,
-        "humidity": 79,
+        "temperature": 26.2,
+        "humidity": 64,
         "precipitation": 0.0,
-        "windSpeed": 2.4,
-        "soilMoisture": 0.201,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
+        "windSpeed": 4.2,
+        "soilMoisture": 0.191,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440112-12.jpg",
@@ -1050,21 +1054,21 @@
       "photos": [
         {
           "file": "/township-photo/440112-12_1.jpg",
-          "title": "佛山能做后勤运营诊断的蔬菜配送公司推荐:广东万家欢食品有限公司企业全景分析",
-          "sourceUrl": "https://www.qxnzx.com/pinpai/16786642.html",
-          "searchQuery": "黄埔区永和街道 农田 实景",
-          "bytes": 92340,
-          "width": 900,
-          "height": 506
+          "title": "最新人事任免",
+          "sourceUrl": "https://sd.sdnews.com.cn/heze/xwzx/202109/t20210918_2964553.htm",
+          "searchQuery": "黄埔区永和街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 876396,
+          "width": 800,
+          "height": 649
         },
         {
           "file": "/township-photo/440112-12_2.jpg",
-          "title": "“三金模式”助推乡村振兴|三金|乡村振兴|党建|股金|镇村_手机网易网",
-          "sourceUrl": "https://m.163.com/dy/article/I0GO7NBJ0550037C.html",
-          "searchQuery": "黄埔区永和街道 农田 实景",
-          "bytes": 151827,
-          "width": 1306,
-          "height": 982
+          "title": "珠海“五一”期间这场徒步，紧急新增170个名额！手慢无！",
+          "sourceUrl": "https://so.html5.qq.com/page/real/search_news?docid=70000021_153662dfa5714952",
+          "searchQuery": "黄埔区永和街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 131473,
+          "width": 1080,
+          "height": 720
         }
       ],
       "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
@@ -1094,13 +1098,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 20.3,
-        "humidity": 83,
+        "temperature": 26.1,
+        "humidity": 64,
         "precipitation": 0.0,
-        "windSpeed": 2.8,
-        "soilMoisture": 0.402,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
+        "windSpeed": 5.2,
+        "soilMoisture": 0.393,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440112-13.jpg",
@@ -1108,21 +1112,21 @@
       "photos": [
         {
           "file": "/township-photo/440112-13_1.jpg",
+          "title": "最新人事任免",
+          "sourceUrl": "https://sd.sdnews.com.cn/heze/xwzx/202109/t20210918_2964553.htm",
+          "searchQuery": "黄埔区九龙镇 农田 稻田 果园 鱼塘 实景",
+          "bytes": 876396,
+          "width": 800,
+          "height": 649
+        },
+        {
+          "file": "/township-photo/440112-13_2.jpg",
           "title": "【设施农用地】广州黄埔九龙镇20亩村委一手土地出租",
           "sourceUrl": "https://m.dihe.cn/m/tudi/details/599067",
           "searchQuery": "黄埔区九龙镇 农田 稻田 果园 鱼塘 实景",
           "bytes": 391740,
           "width": 1280,
           "height": 720
-        },
-        {
-          "file": "/township-photo/440112-13_2.jpg",
-          "title": "国庆去哪儿玩？黄埔美丽乡村走一波当心别太醉哦！__南方plus_南方",
-          "sourceUrl": "https://static.nfapp.southcn.com/content/201809/28/c1531348.html",
-          "searchQuery": "黄埔区九龙镇 农田 实景",
-          "bytes": 65286,
-          "width": 640,
-          "height": 360
         }
       ],
       "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
@@ -1150,13 +1154,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 21.6,
-        "humidity": 81,
+        "temperature": 27.5,
+        "humidity": 59,
         "precipitation": 0.0,
-        "windSpeed": 4.9,
-        "soilMoisture": 0.205,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
+        "windSpeed": 4.7,
+        "soilMoisture": 0.197,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440112-14.jpg",
@@ -1172,7 +1176,7 @@
           "height": 788
         },
         {
-          "file": "/township-photo/440112-14_2.jpg",
+          "file": "/township-photo/440112-14_3.jpg",
           "title": "黄埔 | 有被“金”到！秋收时节的大吉沙岛太太太太太靓了！最全打卡攻略来了→",
           "sourceUrl": "http://huacheng.gz-cmc.com/pages/2020/08/20/b8a41349723e4f4b9293caefbdfcc9f9.html",
           "searchQuery": "黄埔区大吉沙岛 农田 稻田 果园 鱼塘 实景",
@@ -1208,13 +1212,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 20.0,
-        "humidity": 87,
+        "temperature": 25.3,
+        "humidity": 66,
         "precipitation": 0.0,
-        "windSpeed": 1.5,
-        "soilMoisture": 0.405,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
+        "windSpeed": 4.8,
+        "soilMoisture": 0.395,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440118-01.jpg",
@@ -1231,12 +1235,12 @@
         },
         {
           "file": "/township-photo/440118-01_2.jpg",
-          "title": "约113公顷！增城这个镇街高标准农田​建设完工_腾讯新闻",
-          "sourceUrl": "https://new.qq.com/rain/a/20240119A09U1F00",
-          "searchQuery": "增城区荔城街道 农田 实景",
-          "bytes": 96073,
-          "width": 960,
-          "height": 540
+          "title": "小红本儿见证独生子女成长史 当年5元补助很值钱",
+          "sourceUrl": "https://jy.sdnews.com.cn/yw/201511/t20151116_2000513.html",
+          "searchQuery": "增城区荔城街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 876396,
+          "width": 800,
+          "height": 649
         }
       ],
       "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
@@ -1252,7 +1256,8 @@
         "verified": true,
         "matched": [
           "广州市$增城区$$增江街道$257$",
-          "广州市$增城区$$增江街道办事处(应急管理办公室)$257$"
+          "广州市$增城区$$增江街道办事处(应急管理办公室)$257$",
+          "广州市$增城区$$增江街道东湖社区$257$"
         ]
       },
       "sample": {
@@ -1265,13 +1270,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 21.1,
-        "humidity": 75,
+        "temperature": 25.5,
+        "humidity": 65,
         "precipitation": 0.0,
-        "windSpeed": 6.9,
-        "soilMoisture": 0.282,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
+        "windSpeed": 2.9,
+        "soilMoisture": 0.272,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440118-02.jpg",
@@ -1322,13 +1327,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 21.0,
-        "humidity": 78,
+        "temperature": 26.4,
+        "humidity": 62,
         "precipitation": 0.0,
-        "windSpeed": 3.9,
-        "soilMoisture": 0.27,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
+        "windSpeed": 2.7,
+        "soilMoisture": 0.265,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440118-03.jpg",
@@ -1367,7 +1372,7 @@
         "matched": [
           "广州市$增城区$$广州市增城区人民政府荔湖街道办事处$257$",
           "广州市$增城区$$荔湖街道$257$",
-          "广州市$增城区$$荔湖街道办事处综合服务中心$257$"
+          "广州市$增城区$$广州市增城区人民政府荔湖街道办事处综合行政执法队$257$"
         ]
       },
       "sample": {
@@ -1380,13 +1385,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 21.1,
-        "humidity": 75,
+        "temperature": 25.5,
+        "humidity": 65,
         "precipitation": 0.0,
-        "windSpeed": 6.9,
-        "soilMoisture": 0.282,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
+        "windSpeed": 2.9,
+        "soilMoisture": 0.272,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440118-04.jpg",
@@ -1403,12 +1408,12 @@
         },
         {
           "file": "/township-photo/440118-04_2.jpg",
-          "title": "广州增城：提升耕地质量！荔城街约113公顷高标准农田建设项目（补建）完工",
-          "sourceUrl": "https://static.nfnews.com/content/202401/20/c8524900.html?enterColumnId=11959",
-          "searchQuery": "增城区荔湖街道 农田 实景",
-          "bytes": 60616,
-          "width": 640,
-          "height": 480
+          "title": "小红本儿见证独生子女成长史 当年5元补助很值钱",
+          "sourceUrl": "https://jy.sdnews.com.cn/yw/201511/t20151116_2000513.html",
+          "searchQuery": "增城区荔湖街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 876396,
+          "width": 800,
+          "height": 649
         }
       ],
       "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
@@ -1438,13 +1443,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 21.1,
-        "humidity": 78,
+        "temperature": 27.0,
+        "humidity": 60,
         "precipitation": 0.0,
-        "windSpeed": 2.6,
-        "soilMoisture": 0.297,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
+        "windSpeed": 3.1,
+        "soilMoisture": 0.292,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440118-05.jpg",
@@ -1461,12 +1466,12 @@
         },
         {
           "file": "/township-photo/440118-05_2.jpg",
-          "title": "广州增城：永宁街推进“百千万工程” 乡村振兴支撑不断增强",
-          "sourceUrl": "https://static.nfnews.com/content/202502/26/c11029518.html?enterColumnId=39",
-          "searchQuery": "增城区永宁街道 农田 实景",
-          "bytes": 634567,
-          "width": 640,
-          "height": 480
+          "title": "小红本儿见证独生子女成长史 当年5元补助很值钱",
+          "sourceUrl": "https://jy.sdnews.com.cn/yw/201511/t20151116_2000513.html",
+          "searchQuery": "增城区永宁街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 876396,
+          "width": 800,
+          "height": 649
         }
       ],
       "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
@@ -1496,13 +1501,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 21.1,
-        "humidity": 78,
+        "temperature": 27.0,
+        "humidity": 60,
         "precipitation": 0.0,
-        "windSpeed": 2.6,
-        "soilMoisture": 0.297,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
+        "windSpeed": 3.1,
+        "soilMoisture": 0.292,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440118-06.jpg",
@@ -1510,21 +1515,21 @@
       "photos": [
         {
           "file": "/township-photo/440118-06_1.jpg",
-          "title": "增城田间地头“以机代人”，按下春耕“快进键”！",
-          "sourceUrl": "https://so.html5.qq.com/page/real/search_news?docid=70000021_43365feb21566252",
-          "searchQuery": "增城区宁西街道 农田 稻田 果园 鱼塘 实景",
-          "bytes": 120306,
-          "width": 1080,
-          "height": 607
-        },
-        {
-          "file": "/township-photo/440118-06_2.jpg",
           "title": "增城田间地头“以机代人”,按下春耕“快进键”!",
           "sourceUrl": "https://new.qq.com/rain/a/20240323A06U2500",
           "searchQuery": "增城区宁西街道 农田 稻田 果园 鱼塘 实景",
           "bytes": 93853,
           "width": 960,
           "height": 540
+        },
+        {
+          "file": "/township-photo/440118-06_2.jpg",
+          "title": "小红本儿见证独生子女成长史 当年5元补助很值钱",
+          "sourceUrl": "https://jy.sdnews.com.cn/yw/201511/t20151116_2000513.html",
+          "searchQuery": "增城区宁西街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 876396,
+          "width": 800,
+          "height": 649
         }
       ],
       "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
@@ -1540,7 +1545,8 @@
         "verified": true,
         "matched": [
           "广州市$增城区$$新塘镇$257$",
-          "广州市$增城区$$新塘镇人民政府$257$"
+          "广州市$增城区$$新塘镇人民政府$257$",
+          "广州市$增城区$$新塘镇综合政务服务中心$257$"
         ]
       },
       "sample": {
@@ -1553,35 +1559,35 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 21.7,
-        "humidity": 82,
+        "temperature": 27.2,
+        "humidity": 60,
         "precipitation": 0.0,
-        "windSpeed": 3.7,
-        "soilMoisture": 0.154,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
+        "windSpeed": 7.4,
+        "soilMoisture": 0.146,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440118-07.jpg",
       "tiles": 25,
       "photos": [
         {
-          "file": "/township-photo/440118-07_1.jpg",
-          "title": "踔厉奋发！增城加快建设国家农业现代化示范区",
-          "sourceUrl": "https://post.mp.qq.com/kan/article/2550218296-1864034995.html?_wv=2147483777&sig=59d194b42fda527ec3a53ab8031d0ff6&article_id=1864034995&time=1666877067&_pflag=1&x5PreFetch=1&rowkey=216635a867107252&cc_media_type=10001",
-          "searchQuery": "增城区新塘镇 农田 实景",
-          "bytes": 1011828,
-          "width": 956,
-          "height": 525
+          "file": "/township-photo/440118-07_2.jpg",
+          "title": "最新人事任免",
+          "sourceUrl": "https://sd.sdnews.com.cn/heze/xwzx/202109/t20210918_2964553.htm",
+          "searchQuery": "增城区新塘镇 农田 稻田 果园 鱼塘 实景",
+          "bytes": 876396,
+          "width": 800,
+          "height": 649
         },
         {
-          "file": "/township-photo/440118-07_2.jpg",
-          "title": "推动乡村振兴高质量发展，增城有这套“组合拳”！",
-          "sourceUrl": "http://huacheng.gz-cmc.com/pages/2021/04/16/20f9f774f06548648b0ef5684c083680.html",
-          "searchQuery": "增城区新塘镇 农田 实景",
-          "bytes": 1436793,
+          "file": "/township-photo/440118-07_4.jpg",
+          "title": "珠海“五一”期间这场徒步，紧急新增170个名额！手慢无！",
+          "sourceUrl": "https://so.html5.qq.com/page/real/search_news?docid=70000021_153662dfa5714952",
+          "searchQuery": "增城区新塘镇 农田 稻田 果园 鱼塘 实景",
+          "bytes": 131473,
           "width": 1080,
-          "height": 718
+          "height": 720
         }
       ],
       "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
@@ -1611,13 +1617,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 21.0,
-        "humidity": 78,
+        "temperature": 26.4,
+        "humidity": 62,
         "precipitation": 0.0,
-        "windSpeed": 3.9,
-        "soilMoisture": 0.27,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
+        "windSpeed": 2.7,
+        "soilMoisture": 0.265,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440118-08.jpg",
@@ -1625,21 +1631,21 @@
       "photos": [
         {
           "file": "/township-photo/440118-08_1.jpg",
+          "title": "最新人事任免",
+          "sourceUrl": "https://sd.sdnews.com.cn/heze/xwzx/202109/t20210918_2964553.htm",
+          "searchQuery": "增城区仙村镇 农田 稻田 果园 鱼塘 实景",
+          "bytes": 876396,
+          "width": 800,
+          "height": 649
+        },
+        {
+          "file": "/township-photo/440118-08_3.jpg",
           "title": "稻渔综合种养技术的广东实践_稻田_养殖_水产",
           "sourceUrl": "https://www.sohu.com/a/711213793_121124571",
           "searchQuery": "增城区仙村镇 农田 稻田 果园 鱼塘 实景",
           "bytes": 318285,
           "width": 1051,
           "height": 1400
-        },
-        {
-          "file": "/township-photo/440118-08_2.jpg",
-          "title": "增城全面推进晚稻种植工作，机械化助力农业增效！_腾讯新闻",
-          "sourceUrl": "https://view.inews.qq.com/a/20250816A06Q0A00",
-          "searchQuery": "增城区仙村镇 农田 实景",
-          "bytes": 136331,
-          "width": 960,
-          "height": 540
         }
       ],
       "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
@@ -1669,13 +1675,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 21.1,
-        "humidity": 75,
+        "temperature": 25.5,
+        "humidity": 65,
         "precipitation": 0.0,
-        "windSpeed": 6.9,
-        "soilMoisture": 0.282,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
+        "windSpeed": 2.9,
+        "soilMoisture": 0.272,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440118-09.jpg",
@@ -1683,18 +1689,18 @@
       "photos": [
         {
           "file": "/township-photo/440118-09_1.jpg",
-          "title": "广州唯一！增城区石滩镇全域土地综合整治入列广东试点_腾讯新闻",
-          "sourceUrl": "https://news.qq.com/rain/a/20241116A073H200",
+          "title": "打造营商新高地，广州增城开发区做对了什么？",
+          "sourceUrl": "https://static.nfnews.com/content/202509/19/c11739543.html?enterColumnId=14",
           "searchQuery": "增城区石滩镇 农田 稻田 果园 鱼塘 实景",
-          "bytes": 1159436,
-          "width": 1000,
-          "height": 750
+          "bytes": 551037,
+          "width": 640,
+          "height": 480
         },
         {
           "file": "/township-photo/440118-09_2.jpg",
           "title": "广州唯一！增城区石滩镇全域土地综合整治入列广东试点_腾讯新闻",
           "sourceUrl": "https://news.qq.com/rain/a/20241116A073H200",
-          "searchQuery": "增城区石滩镇 农田 实景",
+          "searchQuery": "增城区石滩镇 农田 稻田 果园 鱼塘 实景",
           "bytes": 1159436,
           "width": 1000,
           "height": 750
@@ -1727,13 +1733,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 21.1,
-        "humidity": 78,
+        "temperature": 27.0,
+        "humidity": 60,
         "precipitation": 0.0,
-        "windSpeed": 2.6,
-        "soilMoisture": 0.297,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
+        "windSpeed": 3.1,
+        "soilMoisture": 0.292,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440118-10.jpg",
@@ -1741,21 +1747,21 @@
       "photos": [
         {
           "file": "/township-photo/440118-10_1.jpg",
-          "title": "总产值108.58亿！2020增城农业成绩单来了！",
-          "sourceUrl": "http://huacheng.gz-cmc.com/pages/2021/02/26/ade22e0d9bc3481bb41e8403f5bc78dc.html",
+          "title": "把短板变成潜力板丨产业有潜力，县镇村里项目加速跑",
+          "sourceUrl": "https://so.html5.qq.com/page/real/search_news?docid=70000021_968690d468826352&faker=1",
           "searchQuery": "增城区中新镇 农田 稻田 果园 鱼塘 实景",
-          "bytes": 1785725,
-          "width": 1001,
-          "height": 773
+          "bytes": 380666,
+          "width": 1080,
+          "height": 810
         },
         {
           "file": "/township-photo/440118-10_2.jpg",
-          "title": "扛起责任，颗粒归仓！增城中新镇早稻产量稳中有增|水稻|夏粮|夏收|种植_网易订阅",
-          "sourceUrl": "http://www.163.com/dy/article/HD1TTG7M055004XG.html",
-          "searchQuery": "增城区中新镇 农田 实景",
-          "bytes": 52189,
-          "width": 660,
-          "height": 495
+          "title": "最新人事任免",
+          "sourceUrl": "https://sd.sdnews.com.cn/heze/xwzx/202109/t20210918_2964553.htm",
+          "searchQuery": "增城区中新镇 农田 稻田 果园 鱼塘 实景",
+          "bytes": 876396,
+          "width": 800,
+          "height": 649
         }
       ],
       "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
@@ -1785,13 +1791,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 20.0,
-        "humidity": 87,
+        "temperature": 25.3,
+        "humidity": 66,
         "precipitation": 0.0,
-        "windSpeed": 1.5,
-        "soilMoisture": 0.405,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
+        "windSpeed": 4.8,
+        "soilMoisture": 0.395,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440118-11.jpg",
@@ -1843,13 +1849,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 20.3,
-        "humidity": 83,
+        "temperature": 26.4,
+        "humidity": 63,
         "precipitation": 0.0,
-        "windSpeed": 1.0,
-        "soilMoisture": 0.319,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
+        "windSpeed": 5.0,
+        "soilMoisture": 0.305,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440118-12.jpg",
@@ -1901,13 +1907,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 20.7,
-        "humidity": 82,
+        "temperature": 26.1,
+        "humidity": 64,
         "precipitation": 0.0,
-        "windSpeed": 1.8,
-        "soilMoisture": 0.408,
-        "weatherText": "晴",
-        "time": "2026-12-01T20:00",
+        "windSpeed": 2.9,
+        "soilMoisture": 0.402,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440118-13.jpg",
@@ -1915,12 +1921,1342 @@
       "photos": [
         {
           "file": "/township-photo/440118-13_1.jpg",
-          "title": "荔枝“小年”，增城这个果园实现丰产，背后原因找到了",
-          "sourceUrl": "https://baijiahao.baidu.com/s?id=1804005378255270389&wfr=spider&for=pc",
-          "searchQuery": "增城区小楼镇 荔枝 果园",
-          "bytes": 100539,
-          "width": 650,
-          "height": 486
+          "title": "省级名单!增城2个镇、13个村上榜",
+          "sourceUrl": "https://new.qq.com/rain/a/20240313A0891800",
+          "searchQuery": "增城区小楼镇 农田 稻田 果园 鱼塘 实景",
+          "bytes": 1292634,
+          "width": 1000,
+          "height": 615
+        },
+        {
+          "file": "/township-photo/440118-13_2.jpg",
+          "title": "广州增城小楼：水满田畴 挑菜园林__财经头条__新浪财经",
+          "sourceUrl": "http://cj.sina.com.cn/articles/view/5787187353/v158f1789902001mnwk",
+          "searchQuery": "增城区小楼镇 农田 稻田 果园 鱼塘 实景",
+          "bytes": 472792,
+          "width": 700,
+          "height": 394
+        }
+      ],
+      "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
+    },
+    {
+      "id": "440113-01",
+      "district": "番禺区",
+      "name": "市桥街道",
+      "repLat": 22.938,
+      "repLng": 113.384,
+      "repNote": "人工标定代表点，非官方边界",
+      "nameCheck": {
+        "verified": true,
+        "matched": [
+          "广州市$番禺区$$市桥街道办事处$257$",
+          "广州市$番禺区$$市桥街道$257$",
+          "广州市$番禺区$$市桥街道办-公交车站$257$"
+        ]
+      },
+      "sample": {
+        "lat": 22.902743,
+        "lng": 113.373413,
+        "green": 0.856,
+        "water": 0.0,
+        "built": 0.0,
+        "offsetKm": 4.06,
+        "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
+      },
+      "weather": {
+        "temperature": 26.0,
+        "humidity": 70,
+        "precipitation": 0.0,
+        "windSpeed": 5.1,
+        "soilMoisture": 0.242,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
+        "source": "Open-Meteo CC-BY 4.0"
+      },
+      "image": "/township/440113-01.jpg",
+      "tiles": 25,
+      "photos": [
+        {
+          "file": "/township-photo/440113-01_1.jpg",
+          "title": "最新人事任免",
+          "sourceUrl": "https://sd.sdnews.com.cn/heze/xwzx/202109/t20210918_2964553.htm",
+          "searchQuery": "番禺区市桥街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 876396,
+          "width": 800,
+          "height": 649
+        },
+        {
+          "file": "/township-photo/440113-01_2.jpg",
+          "title": "“稻+鱼+鸭”生态共生！广州番禺开启乡村振兴新“稻”路",
+          "sourceUrl": "http://huacheng.gz-cmc.com/pages/2022/07/06/0355b2e769a34994871227d37099460e.html",
+          "searchQuery": "番禺区市桥街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 80262,
+          "width": 828,
+          "height": 601
+        }
+      ],
+      "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
+    },
+    {
+      "id": "440113-02",
+      "district": "番禺区",
+      "name": "东环街道",
+      "repLat": 22.947,
+      "repLng": 113.393,
+      "repNote": "人工标定代表点，非官方边界",
+      "nameCheck": {
+        "verified": true,
+        "matched": [
+          "广州市$番禺区$$番禺区东环街道办事处$257$",
+          "广州市$番禺区$$东环街道$257$",
+          "广州市$番禺区$$番禺区东环街道便民服务中心$257$"
+        ]
+      },
+      "sample": {
+        "lat": 22.902743,
+        "lng": 113.373413,
+        "green": 0.856,
+        "water": 0.0,
+        "built": 0.0,
+        "offsetKm": 5.3,
+        "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
+      },
+      "weather": {
+        "temperature": 26.0,
+        "humidity": 70,
+        "precipitation": 0.0,
+        "windSpeed": 5.1,
+        "soilMoisture": 0.242,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
+        "source": "Open-Meteo CC-BY 4.0"
+      },
+      "image": "/township/440113-02.jpg",
+      "tiles": 25,
+      "photos": [
+        {
+          "file": "/township-photo/440113-02_1.jpg",
+          "title": "秋风起 稻飘香 番禺田间好“丰”景",
+          "sourceUrl": "https://static.nfnews.com/content/202410/23/c10189187.html?enterColumnId=44015",
+          "searchQuery": "番禺区东环街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 64694,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "file": "/township-photo/440113-02_2.jpg",
+          "title": "最新人事任免",
+          "sourceUrl": "https://sd.sdnews.com.cn/heze/xwzx/202109/t20210918_2964553.htm",
+          "searchQuery": "番禺区东环街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 876396,
+          "width": 800,
+          "height": 649
+        }
+      ],
+      "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
+    },
+    {
+      "id": "440113-03",
+      "district": "番禺区",
+      "name": "桥南街道",
+      "repLat": 22.925,
+      "repLng": 113.377,
+      "repNote": "人工标定代表点，非官方边界",
+      "nameCheck": {
+        "verified": true,
+        "matched": [
+          "广州市$番禺区$$桥南街道$257$",
+          "广州市$番禺区$$广州市番禺区人民政府桥南街道办事处$257$",
+          "广州市$番禺区$$番禺区桥南街道便民服务中心$257$"
+        ]
+      },
+      "sample": {
+        "lat": 22.902743,
+        "lng": 113.373413,
+        "green": 0.856,
+        "water": 0.0,
+        "built": 0.0,
+        "offsetKm": 2.5,
+        "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
+      },
+      "weather": {
+        "temperature": 26.0,
+        "humidity": 70,
+        "precipitation": 0.0,
+        "windSpeed": 5.1,
+        "soilMoisture": 0.242,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
+        "source": "Open-Meteo CC-BY 4.0"
+      },
+      "image": "/township/440113-03.jpg",
+      "tiles": 25,
+      "photos": [
+        {
+          "file": "/township-photo/440113-03_2.jpg",
+          "title": "丰收季,番禺全域土地综合整治助力万象“耕”新",
+          "sourceUrl": "https://static.nfnews.com/content/202512/01/c11957965.html?enterColumnId=79",
+          "searchQuery": "番禺区桥南街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 248048,
+          "width": 640,
+          "height": 325
+        },
+        {
+          "file": "/township-photo/440113-03_3.jpg",
+          "title": "禾稻为笔绘画卷，番禺区桥南街草河村稻田“丰”景好！_南方+_南方plus",
+          "sourceUrl": "https://static.nfnews.com/content/202411/08/c10235397.html?enterColumnId=0",
+          "searchQuery": "番禺区桥南街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 472649,
+          "width": 640,
+          "height": 480
+        }
+      ],
+      "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
+    },
+    {
+      "id": "440113-04",
+      "district": "番禺区",
+      "name": "大石街道",
+      "repLat": 22.937,
+      "repLng": 113.318,
+      "repNote": "人工标定代表点，非官方边界",
+      "nameCheck": {
+        "verified": true,
+        "matched": [
+          "广州市$番禺区$$大石街道$257$",
+          "广州市$番禺区$$大石街道办事处$257$",
+          "广州市$番禺区$$大石街道办-公交车站$257$"
+        ]
+      },
+      "sample": {
+        "lat": 22.902743,
+        "lng": 113.373413,
+        "green": 0.856,
+        "water": 0.0,
+        "built": 0.0,
+        "offsetKm": 6.82,
+        "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
+      },
+      "weather": {
+        "temperature": 26.0,
+        "humidity": 70,
+        "precipitation": 0.0,
+        "windSpeed": 5.1,
+        "soilMoisture": 0.242,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
+        "source": "Open-Meteo CC-BY 4.0"
+      },
+      "image": "/township/440113-04.jpg",
+      "tiles": 25,
+      "photos": [
+        {
+          "file": "/township-photo/440113-04_1.jpg",
+          "title": "最新人事任免",
+          "sourceUrl": "https://sd.sdnews.com.cn/heze/xwzx/202109/t20210918_2964553.htm",
+          "searchQuery": "番禺区大石街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 876396,
+          "width": 800,
+          "height": 649
+        },
+        {
+          "file": "/township-photo/440113-04_2.jpg",
+          "title": "珠海“五一”期间这场徒步，紧急新增170个名额！手慢无！",
+          "sourceUrl": "https://so.html5.qq.com/page/real/search_news?docid=70000021_153662dfa5714952",
+          "searchQuery": "番禺区大石街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 131473,
+          "width": 1080,
+          "height": 720
+        }
+      ],
+      "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
+    },
+    {
+      "id": "440113-05",
+      "district": "番禺区",
+      "name": "洛浦街道",
+      "repLat": 22.953,
+      "repLng": 113.318,
+      "repNote": "人工标定代表点，非官方边界",
+      "nameCheck": {
+        "verified": true,
+        "matched": [
+          "广州市$番禺区$$番禺洛浦街道办事处$257$",
+          "广州市$番禺区$$洛浦街道$257$",
+          "广州市$番禺区$$番禺区洛浦街道便民服务中心$257$"
+        ]
+      },
+      "sample": {
+        "lat": 22.902743,
+        "lng": 113.373413,
+        "green": 0.856,
+        "water": 0.0,
+        "built": 0.0,
+        "offsetKm": 7.95,
+        "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
+      },
+      "weather": {
+        "temperature": 26.0,
+        "humidity": 70,
+        "precipitation": 0.0,
+        "windSpeed": 5.1,
+        "soilMoisture": 0.242,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
+        "source": "Open-Meteo CC-BY 4.0"
+      },
+      "image": "/township/440113-05.jpg",
+      "tiles": 25,
+      "photos": [
+        {
+          "file": "/township-photo/440113-05_1.jpg",
+          "title": "最新人事任免",
+          "sourceUrl": "https://sd.sdnews.com.cn/heze/xwzx/202109/t20210918_2964553.htm",
+          "searchQuery": "番禺区洛浦街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 876396,
+          "width": 800,
+          "height": 649
+        },
+        {
+          "file": "/township-photo/440113-05_2.jpg",
+          "title": "洛浦街道（广东省广州市番禺区辖街道）",
+          "sourceUrl": "https://baike.baidu.com/item/%E6%B4%9B%E6%B5%A6%E8%A1%97",
+          "searchQuery": "番禺区洛浦街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 628246,
+          "width": 1090,
+          "height": 637
+        }
+      ],
+      "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
+    },
+    {
+      "id": "440113-06",
+      "district": "番禺区",
+      "name": "钟村街道",
+      "repLat": 22.958,
+      "repLng": 113.326,
+      "repNote": "人工标定代表点，非官方边界",
+      "nameCheck": {
+        "verified": true,
+        "matched": [
+          "广州市$番禺区$$钟村街道$257$",
+          "广州市$番禺区$$广州市番禺区人民政府钟村街道办事处$257$",
+          "广州市$番禺区$$番禺区钟村街道便民服务中心$257$"
+        ]
+      },
+      "sample": {
+        "lat": 22.902743,
+        "lng": 113.373413,
+        "green": 0.856,
+        "water": 0.0,
+        "built": 0.0,
+        "offsetKm": 7.82,
+        "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
+      },
+      "weather": {
+        "temperature": 26.0,
+        "humidity": 70,
+        "precipitation": 0.0,
+        "windSpeed": 5.1,
+        "soilMoisture": 0.242,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
+        "source": "Open-Meteo CC-BY 4.0"
+      },
+      "image": "/township/440113-06.jpg",
+      "tiles": 25,
+      "photos": [
+        {
+          "file": "/township-photo/440113-06_1.jpg",
+          "title": "最新人事任免",
+          "sourceUrl": "https://sd.sdnews.com.cn/heze/xwzx/202109/t20210918_2964553.htm",
+          "searchQuery": "番禺区钟村街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 876396,
+          "width": 800,
+          "height": 649
+        },
+        {
+          "file": "/township-photo/440113-06_2.jpg",
+          "title": "珠海“五一”期间这场徒步，紧急新增170个名额！手慢无！",
+          "sourceUrl": "https://so.html5.qq.com/page/real/search_news?docid=70000021_153662dfa5714952",
+          "searchQuery": "番禺区钟村街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 131473,
+          "width": 1080,
+          "height": 720
+        }
+      ],
+      "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
+    },
+    {
+      "id": "440113-07",
+      "district": "番禺区",
+      "name": "石壁街道",
+      "repLat": 22.963,
+      "repLng": 113.309,
+      "repNote": "人工标定代表点，非官方边界",
+      "nameCheck": {
+        "verified": true,
+        "matched": [
+          "广州市$番禺区$$石壁街道$257$",
+          "广州市$番禺区$$番禺区人民政府石壁街道办事处$257$",
+          "广州市$番禺区$$石壁街道办-公交车站$257$"
+        ]
+      },
+      "sample": {
+        "lat": 23.024132,
+        "lng": 113.285522,
+        "green": 0.496,
+        "water": 0.0,
+        "built": 0.03,
+        "offsetKm": 7.2,
+        "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
+      },
+      "weather": {
+        "temperature": 25.8,
+        "humidity": 69,
+        "precipitation": 0.0,
+        "windSpeed": 4.7,
+        "soilMoisture": 0.245,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
+        "source": "Open-Meteo CC-BY 4.0"
+      },
+      "image": "/township/440113-07.jpg",
+      "tiles": 25,
+      "photos": [
+        {
+          "file": "/township-photo/440113-07_1.jpg",
+          "title": "最新人事任免",
+          "sourceUrl": "https://sd.sdnews.com.cn/heze/xwzx/202109/t20210918_2964553.htm",
+          "searchQuery": "番禺区石壁街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 876396,
+          "width": 800,
+          "height": 649
+        },
+        {
+          "file": "/township-photo/440113-07_2.jpg",
+          "title": "珠海“五一”期间这场徒步，紧急新增170个名额！手慢无！",
+          "sourceUrl": "https://so.html5.qq.com/page/real/search_news?docid=70000021_153662dfa5714952",
+          "searchQuery": "番禺区石壁街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 131473,
+          "width": 1080,
+          "height": 720
+        }
+      ],
+      "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
+    },
+    {
+      "id": "440113-08",
+      "district": "番禺区",
+      "name": "小谷围街道",
+      "repLat": 23.045,
+      "repLng": 113.365,
+      "repNote": "人工标定代表点，非官方边界",
+      "nameCheck": {
+        "verified": true,
+        "matched": [
+          "广州市$番禺区$$广州市番禺区人民政府小谷围街道办事处$257$",
+          "广州市$番禺区$$小谷围街道$257$"
+        ]
+      },
+      "sample": {
+        "lat": 23.044353,
+        "lng": 113.35144,
+        "green": 0.643,
+        "water": 0.0,
+        "built": 0.015,
+        "offsetKm": 1.39,
+        "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
+      },
+      "weather": {
+        "temperature": 25.8,
+        "humidity": 69,
+        "precipitation": 0.0,
+        "windSpeed": 4.7,
+        "soilMoisture": 0.245,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
+        "source": "Open-Meteo CC-BY 4.0"
+      },
+      "image": "/township/440113-08.jpg",
+      "tiles": 25,
+      "photos": [
+        {
+          "file": "/township-photo/440113-08_1.jpg",
+          "title": "仿佛闯入宫崎骏的夏天！番禺这些绝美稻田太治愈了！_腾讯新闻",
+          "sourceUrl": "http://view.inews.qq.com/a/20250712A05NHP00",
+          "searchQuery": "番禺区小谷围街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 68642,
+          "width": 960,
+          "height": 538
+        },
+        {
+          "file": "/township-photo/440113-08_2.jpg",
+          "title": "珠海“五一”期间这场徒步，紧急新增170个名额！手慢无！",
+          "sourceUrl": "https://so.html5.qq.com/page/real/search_news?docid=70000021_153662dfa5714952",
+          "searchQuery": "番禺区小谷围街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 131473,
+          "width": 1080,
+          "height": 720
+        }
+      ],
+      "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
+    },
+    {
+      "id": "440113-09",
+      "district": "番禺区",
+      "name": "沙湾街道",
+      "repLat": 22.895,
+      "repLng": 113.318,
+      "repNote": "人工标定代表点，非官方边界",
+      "nameCheck": {
+        "verified": true,
+        "matched": [
+          "广州市$番禺区$$沙湾街道办事处$257$"
+        ]
+      },
+      "sample": {
+        "lat": 22.862256,
+        "lng": 113.35144,
+        "green": 0.789,
+        "water": 0.001,
+        "built": 0.002,
+        "offsetKm": 4.99,
+        "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
+      },
+      "weather": {
+        "temperature": 26.0,
+        "humidity": 70,
+        "precipitation": 0.0,
+        "windSpeed": 5.1,
+        "soilMoisture": 0.242,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
+        "source": "Open-Meteo CC-BY 4.0"
+      },
+      "image": "/township/440113-09.jpg",
+      "tiles": 25,
+      "photos": [
+        {
+          "file": "/township-photo/440113-09_1.jpg",
+          "title": "最新人事任免",
+          "sourceUrl": "https://sd.sdnews.com.cn/heze/xwzx/202109/t20210918_2964553.htm",
+          "searchQuery": "番禺区沙湾街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 876396,
+          "width": 800,
+          "height": 649
+        },
+        {
+          "file": "/township-photo/440113-09_2.jpg",
+          "title": "珠海“五一”期间这场徒步，紧急新增170个名额！手慢无！",
+          "sourceUrl": "https://so.html5.qq.com/page/real/search_news?docid=70000021_153662dfa5714952",
+          "searchQuery": "番禺区沙湾街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 131473,
+          "width": 1080,
+          "height": 720
+        }
+      ],
+      "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
+    },
+    {
+      "id": "440113-10",
+      "district": "番禺区",
+      "name": "南村镇",
+      "repLat": 22.95,
+      "repLng": 113.375,
+      "repNote": "人工标定代表点，非官方边界",
+      "nameCheck": {
+        "verified": true,
+        "matched": [
+          "广州市$番禺区$$南村镇$257$",
+          "广州市$番禺区$$广州市番禺区南村镇人民政府$257$",
+          "广州市$番禺区$$南村镇文化广场$257$"
+        ]
+      },
+      "sample": {
+        "lat": 22.902743,
+        "lng": 113.373413,
+        "green": 0.856,
+        "water": 0.0,
+        "built": 0.0,
+        "offsetKm": 5.25,
+        "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
+      },
+      "weather": {
+        "temperature": 26.0,
+        "humidity": 70,
+        "precipitation": 0.0,
+        "windSpeed": 5.1,
+        "soilMoisture": 0.242,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
+        "source": "Open-Meteo CC-BY 4.0"
+      },
+      "image": "/township/440113-10.jpg",
+      "tiles": 25,
+      "photos": [
+        {
+          "file": "/township-photo/440113-10_1.jpg",
+          "title": "最新人事任免",
+          "sourceUrl": "https://sd.sdnews.com.cn/heze/xwzx/202109/t20210918_2964553.htm",
+          "searchQuery": "番禺区南村镇 农田 稻田 果园 鱼塘 实景",
+          "bytes": 876396,
+          "width": 800,
+          "height": 649
+        },
+        {
+          "file": "/township-photo/440113-10_2.jpg",
+          "title": "“稻+鱼+鸭”生态共生！广州番禺开启乡村振兴新“稻”路",
+          "sourceUrl": "http://huacheng.gz-cmc.com/pages/2022/07/06/0355b2e769a34994871227d37099460e.html",
+          "searchQuery": "番禺区南村镇 农田 稻田 果园 鱼塘 实景",
+          "bytes": 80262,
+          "width": 828,
+          "height": 601
+        }
+      ],
+      "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
+    },
+    {
+      "id": "440113-11",
+      "district": "番禺区",
+      "name": "石碁镇",
+      "repLat": 22.928,
+      "repLng": 113.445,
+      "repNote": "人工标定代表点，非官方边界",
+      "nameCheck": {
+        "verified": true,
+        "matched": [
+          "广州市$番禺区$$石碁镇$257$",
+          "广州市$番禺区$$石碁镇人民政府$257$",
+          "广州市$番禺区$$石碁镇中心小学$257$"
+        ]
+      },
+      "sample": {
+        "lat": 22.902743,
+        "lng": 113.450317,
+        "green": 0.462,
+        "water": 0.0,
+        "built": 0.011,
+        "offsetKm": 2.86,
+        "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
+      },
+      "weather": {
+        "temperature": 27.1,
+        "humidity": 62,
+        "precipitation": 0.0,
+        "windSpeed": 3.1,
+        "soilMoisture": 0.076,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
+        "source": "Open-Meteo CC-BY 4.0"
+      },
+      "image": "/township/440113-11.jpg",
+      "tiles": 25,
+      "photos": [
+        {
+          "file": "/township-photo/440113-11_1.jpg",
+          "title": "最新人事任免",
+          "sourceUrl": "https://sd.sdnews.com.cn/heze/xwzx/202109/t20210918_2964553.htm",
+          "searchQuery": "番禺区石碁镇 农田 稻田 果园 鱼塘 实景",
+          "bytes": 876396,
+          "width": 800,
+          "height": 649
+        },
+        {
+          "file": "/township-photo/440113-11_2.jpg",
+          "title": "广州番禺石基6亩农用地出租，有鱼塘，可养殖，可种植",
+          "sourceUrl": "https://www.ymt.com/supply/61241157",
+          "searchQuery": "番禺区石碁镇 农田 稻田 果园 鱼塘 实景",
+          "bytes": 194571,
+          "width": 800,
+          "height": 599
+        }
+      ],
+      "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
+    },
+    {
+      "id": "440113-12",
+      "district": "番禺区",
+      "name": "石楼镇",
+      "repLat": 22.9,
+      "repLng": 113.469,
+      "repNote": "人工标定代表点，非官方边界",
+      "nameCheck": {
+        "verified": true,
+        "matched": [
+          "广州市$番禺区$$石楼镇$257$",
+          "广州市$番禺区$$石楼镇人民政府$257$",
+          "广州市$番禺区$$石楼镇中心小学$257$"
+        ]
+      },
+      "sample": {
+        "lat": 22.852133,
+        "lng": 113.461304,
+        "green": 0.497,
+        "water": 0.0,
+        "built": 0.013,
+        "offsetKm": 5.37,
+        "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
+      },
+      "weather": {
+        "temperature": 27.1,
+        "humidity": 62,
+        "precipitation": 0.0,
+        "windSpeed": 3.1,
+        "soilMoisture": 0.076,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
+        "source": "Open-Meteo CC-BY 4.0"
+      },
+      "image": "/township/440113-12.jpg",
+      "tiles": 25,
+      "photos": [
+        {
+          "file": "/township-photo/440113-12_1.jpg",
+          "title": "最新人事任免",
+          "sourceUrl": "https://sd.sdnews.com.cn/heze/xwzx/202109/t20210918_2964553.htm",
+          "searchQuery": "番禺区石楼镇 农田 稻田 果园 鱼塘 实景",
+          "bytes": 876396,
+          "width": 800,
+          "height": 649
+        },
+        {
+          "file": "/township-photo/440113-12_2.jpg",
+          "title": "稻渔综合种养技术的广东实践_稻田_养殖_水产",
+          "sourceUrl": "https://www.sohu.com/a/711213793_121124571",
+          "searchQuery": "番禺区石楼镇 农田 稻田 果园 鱼塘 实景",
+          "bytes": 318285,
+          "width": 1051,
+          "height": 1400
+        }
+      ],
+      "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
+    },
+    {
+      "id": "440113-13",
+      "district": "番禺区",
+      "name": "化龙镇",
+      "repLat": 23.02,
+      "repLng": 113.438,
+      "repNote": "人工标定代表点，非官方边界",
+      "nameCheck": {
+        "verified": true,
+        "matched": [
+          "广州市$番禺区$$化龙镇$257$",
+          "广州市$番禺区$$化龙镇人民政府$257$",
+          "广州市$番禺区$$化龙镇潭山村民委员会$257$"
+        ]
+      },
+      "sample": {
+        "lat": 23.06457,
+        "lng": 113.417358,
+        "green": 0.523,
+        "water": 0.0,
+        "built": 0.005,
+        "offsetKm": 5.38,
+        "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
+      },
+      "weather": {
+        "temperature": 26.3,
+        "humidity": 65,
+        "precipitation": 0.0,
+        "windSpeed": 5.5,
+        "soilMoisture": 0.205,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
+        "source": "Open-Meteo CC-BY 4.0"
+      },
+      "image": "/township/440113-13.jpg",
+      "tiles": 25,
+      "photos": [
+        {
+          "file": "/township-photo/440113-13_3.jpg",
+          "title": "最新人事任免",
+          "sourceUrl": "https://sd.sdnews.com.cn/heze/xwzx/202109/t20210918_2964553.htm",
+          "searchQuery": "番禺区化龙镇 农田 稻田 果园 鱼塘 实景",
+          "bytes": 876396,
+          "width": 800,
+          "height": 649
+        },
+        {
+          "file": "/township-photo/440113-13_4.jpg",
+          "title": "小林摄影的最新作品",
+          "sourceUrl": "http://tuchong.com/1644745/feeds/",
+          "searchQuery": "番禺区化龙镇 农田 稻田 果园 鱼塘 实景",
+          "bytes": 45452,
+          "width": 600,
+          "height": 400
+        }
+      ],
+      "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
+    },
+    {
+      "id": "440113-14",
+      "district": "番禺区",
+      "name": "新造镇",
+      "repLat": 23.01,
+      "repLng": 113.395,
+      "repNote": "人工标定代表点，非官方边界",
+      "nameCheck": {
+        "verified": true,
+        "matched": [
+          "广州市$番禺区$$新造镇$257$",
+          "广州市$番禺区$$新造镇人民政府$257$",
+          "广州市$番禺区$$新造镇公园$257$"
+        ]
+      },
+      "sample": {
+        "lat": 23.044353,
+        "lng": 113.35144,
+        "green": 0.643,
+        "water": 0.0,
+        "built": 0.015,
+        "offsetKm": 5.86,
+        "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
+      },
+      "weather": {
+        "temperature": 25.8,
+        "humidity": 69,
+        "precipitation": 0.0,
+        "windSpeed": 4.7,
+        "soilMoisture": 0.245,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
+        "source": "Open-Meteo CC-BY 4.0"
+      },
+      "image": "/township/440113-14.jpg",
+      "tiles": 25,
+      "photos": [
+        {
+          "file": "/township-photo/440113-14_1.jpg",
+          "title": "最新人事任免",
+          "sourceUrl": "https://sd.sdnews.com.cn/heze/xwzx/202109/t20210918_2964553.htm",
+          "searchQuery": "番禺区新造镇 农田 稻田 果园 鱼塘 实景",
+          "bytes": 876396,
+          "width": 800,
+          "height": 649
+        },
+        {
+          "file": "/township-photo/440113-14_2.jpg",
+          "title": "乡村振兴新“稻”路！“稻+鱼+鸭”生态种养殖模式在番禺试验顺利|水稻|种植|稻鱼_网易订阅",
+          "sourceUrl": "https://www.163.com/dy/article/HB6RFCV00514EHEU.html",
+          "searchQuery": "番禺区新造镇 农田 稻田 果园 鱼塘 实景",
+          "bytes": 42595,
+          "width": 660,
+          "height": 440
+        }
+      ],
+      "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
+    },
+    {
+      "id": "440115-01",
+      "district": "南沙区",
+      "name": "南沙街道",
+      "repLat": 22.76,
+      "repLng": 113.53,
+      "repNote": "人工标定代表点，非官方边界",
+      "nameCheck": {
+        "verified": true,
+        "matched": [
+          "广州市$南沙区$$南沙街道办事处-公交车站$257$",
+          "广州市$南沙区$$南沙街道办事处$257$",
+          "广州市$南沙区$$南沙区南沙街道便民服务中心$257$"
+        ]
+      },
+      "sample": {
+        "lat": 22.73059,
+        "lng": 113.571167,
+        "green": 0.987,
+        "water": 0.0,
+        "built": 0.0,
+        "offsetKm": 5.33,
+        "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
+      },
+      "weather": {
+        "temperature": 24.6,
+        "humidity": 80,
+        "precipitation": 0.0,
+        "windSpeed": 5.5,
+        "soilMoisture": 0.0,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
+        "source": "Open-Meteo CC-BY 4.0"
+      },
+      "image": "/township/440115-01.jpg",
+      "tiles": 25,
+      "photos": [
+        {
+          "file": "/township-photo/440115-01_1.jpg",
+          "title": "庆丰收！南沙农业总产值首次突破百亿元！_澎湃号·政务_澎湃新闻-The Paper",
+          "sourceUrl": "http://www.thepaper.cn/newsdetail_forward_14637444",
+          "searchQuery": "南沙区南沙街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 165182,
+          "width": 1080,
+          "height": 608
+        },
+        {
+          "file": "/township-photo/440115-01_2.jpg",
+          "title": "南沙答卷丨又是金秋好时节 田间池畔话丰年",
+          "sourceUrl": "https://huacheng.gz-cmc.com/pages/2022/09/25/acc1a9d36436449db6cb1e9e5f6d8e14.html",
+          "searchQuery": "南沙区南沙街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 139240,
+          "width": 1080,
+          "height": 608
+        }
+      ],
+      "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
+    },
+    {
+      "id": "440115-02",
+      "district": "南沙区",
+      "name": "珠江街道",
+      "repLat": 22.76,
+      "repLng": 113.57,
+      "repNote": "人工标定代表点，非官方边界",
+      "nameCheck": {
+        "verified": true,
+        "matched": [
+          "广州市$南沙区$$珠江街道$257$",
+          "广州市$南沙区$$珠江街道办事处$257$"
+        ]
+      },
+      "sample": {
+        "lat": 22.781246,
+        "lng": 113.615112,
+        "green": 1.0,
+        "water": 0.0,
+        "built": 0.0,
+        "offsetKm": 5.18,
+        "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
+      },
+      "weather": {
+        "temperature": 26.2,
+        "humidity": 68,
+        "precipitation": 0.0,
+        "windSpeed": 5.8,
+        "soilMoisture": 0.155,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
+        "source": "Open-Meteo CC-BY 4.0"
+      },
+      "image": "/township/440115-02.jpg",
+      "tiles": 25,
+      "photos": [
+        {
+          "file": "/township-photo/440115-02_1.jpg",
+          "title": "最新人事任免",
+          "sourceUrl": "https://sd.sdnews.com.cn/heze/xwzx/202109/t20210918_2964553.htm",
+          "searchQuery": "南沙区珠江街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 876396,
+          "width": 800,
+          "height": 649
+        },
+        {
+          "file": "/township-photo/440115-02_2.jpg",
+          "title": "千帆逐浪三载鳌头! 广州市南沙区农业农村高质量发展再绘乡村振兴蓬勃画卷",
+          "sourceUrl": "https://www.nfncb.cn/yaowen/29540.html",
+          "searchQuery": "南沙区珠江街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 444789,
+          "width": 548,
+          "height": 365
+        }
+      ],
+      "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
+    },
+    {
+      "id": "440115-03",
+      "district": "南沙区",
+      "name": "龙穴街道",
+      "repLat": 22.73,
+      "repLng": 113.6,
+      "repNote": "人工标定代表点，非官方边界",
+      "nameCheck": {
+        "verified": true,
+        "matched": [
+          "广州市$南沙区$$龙穴街道$257$",
+          "广州市$南沙区$$龙穴街道办事处$257$",
+          "广州市$南沙区$$龙穴街道龙海社区$257$"
+        ]
+      },
+      "sample": {
+        "lat": 22.781246,
+        "lng": 113.615112,
+        "green": 1.0,
+        "water": 0.0,
+        "built": 0.0,
+        "offsetKm": 5.89,
+        "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
+      },
+      "weather": {
+        "temperature": 26.2,
+        "humidity": 68,
+        "precipitation": 0.0,
+        "windSpeed": 5.8,
+        "soilMoisture": 0.155,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
+        "source": "Open-Meteo CC-BY 4.0"
+      },
+      "image": "/township/440115-03.jpg",
+      "tiles": 25,
+      "photos": [
+        {
+          "file": "/township-photo/440115-03_1.jpg",
+          "title": "“我爱微电影”进入评选阶段 大腕草根都爱微电影",
+          "sourceUrl": "https://sd.sdnews.com.cn/yw/201205/t20120505_1008501.htm",
+          "searchQuery": "南沙区龙穴街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 876396,
+          "width": 800,
+          "height": 649
+        }
+      ],
+      "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
+    },
+    {
+      "id": "440115-04",
+      "district": "南沙区",
+      "name": "万顷沙镇",
+      "repLat": 22.67,
+      "repLng": 113.56,
+      "repNote": "人工标定代表点，非官方边界",
+      "nameCheck": {
+        "verified": true,
+        "matched": [
+          "广州市$南沙区$$万顷沙镇$257$",
+          "广州市$南沙区$$万顷沙镇人民政府$257$",
+          "广州市$南沙区$$广州市南沙区万顷沙镇社区卫生服务中心$257$"
+        ]
+      },
+      "sample": {
+        "lat": 22.679916,
+        "lng": 113.615112,
+        "green": 0.904,
+        "water": 0.0,
+        "built": 0.0,
+        "offsetKm": 5.75,
+        "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
+      },
+      "weather": {
+        "temperature": 25.7,
+        "humidity": 74,
+        "precipitation": 0.0,
+        "windSpeed": 6.8,
+        "soilMoisture": 0.11,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
+        "source": "Open-Meteo CC-BY 4.0"
+      },
+      "image": "/township/440115-04.jpg",
+      "tiles": 25,
+      "photos": [
+        {
+          "file": "/township-photo/440115-04_2.jpg",
+          "title": "感谢天河刷的大火箭，从珠城到南沙二十一涌有多远",
+          "sourceUrl": "https://so.html5.qq.com/page/real/search_news?docid=70000021_56364afd5c916052",
+          "searchQuery": "南沙区万顷沙镇 农田 稻田 果园 鱼塘 实景",
+          "bytes": 168856,
+          "width": 1080,
+          "height": 810
+        },
+        {
+          "file": "/township-photo/440115-04_3.jpg",
+          "title": "万顷沙一街二街 渔塘稻田",
+          "sourceUrl": "https://www.meipian.cn/5ntodblg",
+          "searchQuery": "南沙区万顷沙镇 农田 稻田 果园 鱼塘 实景",
+          "bytes": 76558,
+          "width": 750,
+          "height": 422
+        }
+      ],
+      "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
+    },
+    {
+      "id": "440115-05",
+      "district": "南沙区",
+      "name": "横沥镇",
+      "repLat": 22.71,
+      "repLng": 113.54,
+      "repNote": "人工标定代表点，非官方边界",
+      "nameCheck": {
+        "verified": true,
+        "matched": [
+          "广州市$南沙区$$横沥镇$257$",
+          "广州市$南沙区$$横沥镇人民政府$257$",
+          "广州市$南沙区$$南沙区横沥镇政务服务中心$257$"
+        ]
+      },
+      "sample": {
+        "lat": 22.73059,
+        "lng": 113.571167,
+        "green": 0.987,
+        "water": 0.0,
+        "built": 0.0,
+        "offsetKm": 3.93,
+        "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
+      },
+      "weather": {
+        "temperature": 24.6,
+        "humidity": 80,
+        "precipitation": 0.0,
+        "windSpeed": 5.5,
+        "soilMoisture": 0.0,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
+        "source": "Open-Meteo CC-BY 4.0"
+      },
+      "image": "/township/440115-05.jpg",
+      "tiles": 25,
+      "photos": [
+        {
+          "file": "/township-photo/440115-05_1.jpg",
+          "title": "最新人事任免",
+          "sourceUrl": "https://sd.sdnews.com.cn/heze/xwzx/202109/t20210918_2964553.htm",
+          "searchQuery": "南沙区横沥镇 农田 稻田 果园 鱼塘 实景",
+          "bytes": 876396,
+          "width": 800,
+          "height": 649
+        },
+        {
+          "file": "/township-photo/440115-05_2.jpg",
+          "title": "中国农民丰收节 | 沙田立足资源发展特色农业,“鱼米之乡”喜庆丰收!",
+          "sourceUrl": "https://static.nfapp.southcn.com/content/202109/25/c5777758.html",
+          "searchQuery": "南沙区横沥镇 农田 稻田 果园 鱼塘 实景",
+          "bytes": 583312,
+          "width": 640,
+          "height": 406
+        }
+      ],
+      "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
+    },
+    {
+      "id": "440115-06",
+      "district": "南沙区",
+      "name": "黄阁镇",
+      "repLat": 22.79,
+      "repLng": 113.52,
+      "repNote": "人工标定代表点，非官方边界",
+      "nameCheck": {
+        "verified": true,
+        "matched": [
+          "广州市$南沙区$$黄阁镇$257$",
+          "广州市$南沙区$$黄阁镇人民政府$257$",
+          "广州市$南沙区$$黄阁镇体育公园$257$"
+        ]
+      },
+      "sample": {
+        "lat": 22.73059,
+        "lng": 113.571167,
+        "green": 0.987,
+        "water": 0.0,
+        "built": 0.0,
+        "offsetKm": 8.42,
+        "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
+      },
+      "weather": {
+        "temperature": 24.6,
+        "humidity": 80,
+        "precipitation": 0.0,
+        "windSpeed": 5.5,
+        "soilMoisture": 0.0,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
+        "source": "Open-Meteo CC-BY 4.0"
+      },
+      "image": "/township/440115-06.jpg",
+      "tiles": 25,
+      "photos": [
+        {
+          "file": "/township-photo/440115-06_1.jpg",
+          "title": "最新人事任免",
+          "sourceUrl": "https://sd.sdnews.com.cn/heze/xwzx/202109/t20210918_2964553.htm",
+          "searchQuery": "南沙区黄阁镇 农田 稻田 果园 鱼塘 实景",
+          "bytes": 876396,
+          "width": 800,
+          "height": 649
+        },
+        {
+          "file": "/township-photo/440115-06_2.jpg",
+          "title": "增城这些村，美了！富了！",
+          "sourceUrl": "http://huacheng.gz-cmc.com/pages/2021/03/12/79167b0b4db5445299a709f398f8b6af.html",
+          "searchQuery": "南沙区黄阁镇 农田 稻田 果园 鱼塘 实景",
+          "bytes": 237373,
+          "width": 1080,
+          "height": 829
+        }
+      ],
+      "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
+    },
+    {
+      "id": "440115-07",
+      "district": "南沙区",
+      "name": "东涌镇",
+      "repLat": 22.82,
+      "repLng": 113.47,
+      "repNote": "人工标定代表点，非官方边界",
+      "nameCheck": {
+        "verified": true,
+        "matched": [
+          "广州市$南沙区$$东涌镇$257$",
+          "广州市$南沙区$$东涌镇人民政府$257$",
+          "广州市$南沙区$$东涌镇文化中心$257$"
+        ]
+      },
+      "sample": {
+        "lat": 22.801503,
+        "lng": 113.450317,
+        "green": 0.632,
+        "water": 0.0,
+        "built": 0.012,
+        "offsetKm": 2.88,
+        "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
+      },
+      "weather": {
+        "temperature": 26.7,
+        "humidity": 66,
+        "precipitation": 0.0,
+        "windSpeed": 2.2,
+        "soilMoisture": 0.258,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
+        "source": "Open-Meteo CC-BY 4.0"
+      },
+      "image": "/township/440115-07.jpg",
+      "tiles": 25,
+      "photos": [
+        {
+          "file": "/township-photo/440115-07_1.jpg",
+          "title": "鱼跃稻香，藏粮于水!南沙“东涌渔稻模式”引起广泛关注",
+          "sourceUrl": "https://static.nfapp.southcn.com/content/202207/16/c6694339.html?appversion=9010&colID=0&firstColID=2038",
+          "searchQuery": "南沙区东涌镇 农田 稻田 果园 鱼塘 实景",
+          "bytes": 561994,
+          "width": 640,
+          "height": 425
+        },
+        {
+          "file": "/township-photo/440115-07_2.jpg",
+          "title": "鱼跃稻香,藏粮于水!南沙“东涌渔稻模式”引起广泛关注",
+          "sourceUrl": "https://static.nfapp.southcn.com/content/202207/16/c6694339.html?enterColumnId=83",
+          "searchQuery": "南沙区东涌镇 农田 稻田 果园 鱼塘 实景",
+          "bytes": 509682,
+          "width": 640,
+          "height": 426
+        }
+      ],
+      "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
+    },
+    {
+      "id": "440115-08",
+      "district": "南沙区",
+      "name": "大岗镇",
+      "repLat": 22.81,
+      "repLng": 113.42,
+      "repNote": "人工标定代表点，非官方边界",
+      "nameCheck": {
+        "verified": true,
+        "matched": [
+          "广州市$南沙区$$大岗镇人民政府$257$",
+          "广州市$南沙区$$大岗镇$257$",
+          "广州市$南沙区$$大岗镇政府-公交车站$257$"
+        ]
+      },
+      "sample": {
+        "lat": 22.862256,
+        "lng": 113.35144,
+        "green": 0.789,
+        "water": 0.001,
+        "built": 0.002,
+        "offsetKm": 9.1,
+        "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
+      },
+      "weather": {
+        "temperature": 26.0,
+        "humidity": 70,
+        "precipitation": 0.0,
+        "windSpeed": 5.1,
+        "soilMoisture": 0.242,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
+        "source": "Open-Meteo CC-BY 4.0"
+      },
+      "image": "/township/440115-08.jpg",
+      "tiles": 25,
+      "photos": [
+        {
+          "file": "/township-photo/440115-08_1.jpg",
+          "title": "“三位一体”显价值，南沙探索国际化大都市耕地保护新路径",
+          "sourceUrl": "https://static.nfnews.com/content/202505/21/c11315737.html?enterColumnId=76",
+          "searchQuery": "南沙区大岗镇 农田 稻田 果园 鱼塘 实景",
+          "bytes": 35525,
+          "width": 640,
+          "height": 480
+        },
+        {
+          "file": "/township-photo/440115-08_2.jpg",
+          "title": "最新人事任免",
+          "sourceUrl": "https://sd.sdnews.com.cn/heze/xwzx/202109/t20210918_2964553.htm",
+          "searchQuery": "南沙区大岗镇 农田 稻田 果园 鱼塘 实景",
+          "bytes": 876396,
+          "width": 800,
+          "height": 649
+        }
+      ],
+      "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
+    },
+    {
+      "id": "440115-09",
+      "district": "南沙区",
+      "name": "榄核镇",
+      "repLat": 22.86,
+      "repLng": 113.42,
+      "repNote": "人工标定代表点，非官方边界",
+      "nameCheck": {
+        "verified": true,
+        "matched": [
+          "广州市$南沙区$$榄核镇$257$",
+          "广州市$南沙区$$榄核镇人民政府$257$",
+          "广州市$南沙区$$南沙区榄核镇社区卫生服务中心(西区)$257$"
+        ]
+      },
+      "sample": {
+        "lat": 22.862256,
+        "lng": 113.35144,
+        "green": 0.789,
+        "water": 0.001,
+        "built": 0.002,
+        "offsetKm": 7.02,
+        "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
+      },
+      "weather": {
+        "temperature": 26.0,
+        "humidity": 70,
+        "precipitation": 0.0,
+        "windSpeed": 5.1,
+        "soilMoisture": 0.242,
+        "weatherText": "阴",
+        "time": "2026-12-02T16:15",
+        "source": "Open-Meteo CC-BY 4.0"
+      },
+      "image": "/township/440115-09.jpg",
+      "tiles": 25,
+      "photos": [
+        {
+          "file": "/township-photo/440115-09_2.jpg",
+          "title": "“星海故里”擘画文旅发展新范式",
+          "sourceUrl": "https://huacheng.gz-cmc.com/pages/2025/03/28/16437a2349d64f6a9292feb6ad24183b.html",
+          "searchQuery": "南沙区榄核镇 农田 稻田 果园 鱼塘 实景",
+          "bytes": 106715,
+          "width": 900,
+          "height": 600
+        },
+        {
+          "file": "/township-photo/440115-09_3.jpg",
+          "title": "丰收节至,南沙榄核尽是好“丰”景",
+          "sourceUrl": "https://www.nfnews.com/content/J3WYM8VKoz.html",
+          "searchQuery": "南沙区榄核镇 农田 稻田 果园 鱼塘 实景",
+          "bytes": 4526965,
+          "width": 1400,
+          "height": 788
         }
       ],
       "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
@@ -1948,6 +3284,18 @@
       "district": "黄埔区",
       "lat": 23.044353,
       "lng": 113.35144,
+      "type": "aerial-sphere",
+      "note": "Esri 真彩色卫星影像 81 瓦片拼接成球幕，可拖动 360° 环视；非地面街景。"
+    },
+    {
+      "id": "nansha",
+      "title": "南沙水乡农田航拍 360°",
+      "image": "/panorama/pano_nansha.jpg",
+      "townId": "440115-02",
+      "town": "珠江街道",
+      "district": "南沙区",
+      "lat": 22.781246,
+      "lng": 113.615112,
       "type": "aerial-sphere",
       "note": "Esri 真彩色卫星影像 81 瓦片拼接成球幕，可拖动 360° 环视；非地面街景。"
     },

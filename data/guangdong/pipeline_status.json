@@ -1,0 +1,87 @@
+{
+  "startedAt": "2026-12-02T16:14:07+08:00",
+  "finishedAt": "2026-12-02T16:22:06+08:00",
+  "rounds": 1,
+  "success": false,
+  "summary": {
+    "fetchedAt": "2026-12-02T16:14:07+08:00",
+    "scope": "广州市 11 区 + 黄埔/增城/番禺/南沙 50 个镇街代表点 + 学校周边",
+    "townships": 50,
+    "panoramas": 4,
+    "byDistrict": {
+      "黄埔区": 14,
+      "增城区": 13,
+      "番禺区": 14,
+      "南沙区": 9
+    },
+    "stitchCases": 3,
+    "stitch": [
+      {
+        "id": "ground_rice",
+        "inlierRatio": 0.0853,
+        "rmsePx": 2.631
+      },
+      {
+        "id": "satellite_zengcheng",
+        "inlierRatio": 0.9794,
+        "rmsePx": 0.263
+      },
+      {
+        "id": "satellite_nansha",
+        "inlierRatio": 0.8333,
+        "rmsePx": 0.398
+      }
+    ]
+  },
+  "results": [
+    {
+      "round": 1,
+      "startedAt": "2026-12-02T16:14:07+08:00",
+      "ok": false,
+      "steps": [
+        {
+          "step": "抓取四区农田证据",
+          "ok": true,
+          "soft": false,
+          "seconds": 466.1,
+          "error": ""
+        },
+        {
+          "step": "投影拼接验证",
+          "ok": true,
+          "soft": false,
+          "seconds": 8.6,
+          "error": ""
+        },
+        {
+          "step": "灌入本地 MariaDB",
+          "ok": false,
+          "soft": true,
+          "seconds": 2.6,
+          "error": "Traceback (most recent call last):\n  File \"E:\\现代信息\\agri-smart-platform\\data\\guangdong\\seed_township_local.py\", line 80, in <module>\n    main()\n    ~~~~^^\n  File \"E:\\现代信息\\agri-smart-platform\\data\\guangdong\\seed_township_local.py\", line 74, in main\n    execute(stmts)\n    ~~~~~~~^^^^^^^\n  File \"E:\\现代信息\\agri-smart-platform\\data\\guangdong\\seed_township_local.py\", line 26, in execute\n    raise RuntimeError((p.stderr or p.stdout).strip())\nRuntimeError: WARNING: option --ssl-verify-server-cert is disabled, because of an insecure passwordless login.\nERROR 2002 (HY000): Can't connect to server on '127.0"
+        },
+        {
+          "step": "刷新云端 SQLite",
+          "ok": true,
+          "soft": false,
+          "seconds": 0.2,
+          "error": ""
+        },
+        {
+          "step": "同步前端/安装版静态资源",
+          "ok": false,
+          "soft": false,
+          "seconds": 1.7,
+          "error": "[safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {\"count\":99,\"threshold\":50,\"scope\":\"turn\",\"targets\":[\"E:\\\\现代信息\\\\agri-smart-platform\\\\frontend\\\\dist\\\\township-photo\"],\"targetCount\":1}"
+        },
+        {
+          "step": "推送 Gitee",
+          "ok": false,
+          "soft": false,
+          "seconds": 0,
+          "error": "前置步骤失败，未推送"
+        }
+      ]
+    }
+  ]
+}
