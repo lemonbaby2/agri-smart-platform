@@ -19,6 +19,7 @@
 """
 import argparse
 import json
+import os
 import subprocess
 import sys
 import time
@@ -65,23 +66,33 @@ def run(cmd, cwd=ROOT, timeout=7200):
     return True, ""
 
 
-def git_publish(repo, remote, branch, label, soft=False):
-    p = subprocess.run(["git", "status", "--porcelain"], cwd=str(repo),
-                       capture_output=True, text=True, encoding="utf-8", errors="replace")
+def git_publish(repo, remote, branch, label, soft=False, direct=False):
+    """direct=True 时清空代理走直连（GitHub 在本机 7890 坏代理下不可达，直连实测可达）。"""
+    def git(*args):
+        cmd = ["git", "-c", "http.proxy=", "-c", "https.proxy=", *args] if direct else ["git", *args]
+        env = os.environ.copy()
+        if direct:
+            for k in ("HTTP_PROXY", "HTTPS_PROXY", "http_proxy", "https_proxy"):
+                env.pop(k, None)
+        return subprocess.run(cmd, cwd=str(repo), env=env, capture_output=True, text=True,
+                              encoding="utf-8", errors="replace")
+
+    p = git("status", "--porcelain")
     if p.returncode:
         return False, "git status 失败: " + (p.stderr or "")[:300]
     if not p.stdout.strip():
         log(label + "：无变更，跳过提交")
         return True, ""
     msg = "auto: 广州四区农田数据更新 " + datetime.now(CST).strftime("%Y-%m-%d %H:%M:%S")
-    for cmd in (["git", "add", "-A"],
-                ["git", "commit", "-m", msg],
-                ["git", "push", remote, branch]):
-        ok, err = run(cmd, cwd=repo, timeout=900)
-        if not ok:
-            detail = label + " " + cmd[1] + " 失败: " + err[:800]
+    for args in (("add", "-A"), ("commit", "-m", msg), ("push", remote, branch)):
+        p = git(*args)
+        err = (p.stderr or p.stdout or "").strip()
+        if p.returncode:
+            detail = label + " " + args[0] + " 失败: " + err[:800]
             log(("WARN " if soft else "ERROR ") + detail)
             return soft, detail
+        if err:
+            log(err[-1200:])
     log(label + "：已提交并推送 " + remote + "/" + branch)
     return True, ""
 
@@ -168,7 +179,8 @@ def main():
         hard_ok = all(x["ok"] or x["soft"] for x in results)
         if hard_ok:
             ok1, err1 = git_publish(ROOT, "gitee", "main", "主仓库→Gitee", soft=False)
-            ok2, err2 = git_publish(ROOT / "public-entry", "origin", "main", "公网入口→GitHub", soft=True)
+            ok2, err2 = git_publish(ROOT / "public-entry", "origin", "main", "公网入口→GitHub",
+                                    soft=True, direct=True)
             results += [
                 {"step": "推送 Gitee", "ok": ok1, "soft": False, "seconds": 0, "error": err1[:600]},
                 {"step": "推送 GitHub Pages 入口", "ok": ok2, "soft": True, "seconds": 0, "error": err2[:600]},
