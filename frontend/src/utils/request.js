@@ -1,6 +1,7 @@
 import axios from 'axios'
 import router from '@/router'
 import { clearStoredAuth, getStoredUserRaw } from '@/utils/authStorage'
+import { bridgeRequest } from '@/utils/cloudBridge'
 
 function normalizeLocalApiBaseURL(baseURL) {
   if (typeof window === 'undefined' || !baseURL) {
@@ -101,6 +102,22 @@ const request = axios.create({
   timeout: 12000
 })
 
+// 账号 / 好友 / 在线人数走托管云数据库（不随重新发布清空）。
+// 桥接未命中的接口（社区帖子、农田数据等）继续走原来的 axios 通道。
+const baseAdapter = axios.getAdapter(request.defaults.adapter)
+request.defaults.adapter = async config => {
+  try {
+    const bridged = await bridgeRequest(config)
+    if (bridged) {
+      return { data: bridged, status: 200, statusText: 'OK', headers: {}, config }
+    }
+  } catch (e) {
+    const msg = (e && e.message) || '云端服务暂时不可用，请稍后重试'
+    return { data: { code: '500', msg }, status: 200, statusText: 'OK', headers: {}, config }
+  }
+  return baseAdapter(config)
+}
+
 let isRedirectingToLogin = false
 
 // 认证类接口自己返回的业务 401（用户名或密码错误、账号不存在）不能被全局
@@ -160,6 +177,17 @@ request.interceptors.request.use(
         config.headers.Authorization = 'Bearer ' + user.token
         // 不能同时发 token：.host 网关 CORS 白名单不含该头，预检会失败。
         delete config.headers.token
+        // 兜底：.host 网关转发到后端时会摘掉 Authorization，
+        // 后端 token_sub() 因此要能从 query / body 里取到 token。
+        // GET 放 query，其它方法放请求体（FormData 不动）。
+        const method = String(config.method || 'get').toLowerCase()
+        if (method === 'get' || method === 'head' || method === 'delete') {
+          config.params = { ...(config.params || {}), token: user.token }
+        } else if (config.data && typeof config.data === 'object'
+                   && !(config.data instanceof FormData)
+                   && !Array.isArray(config.data)) {
+          config.data = { ...config.data, token: user.token }
+        }
       } else {
         config.headers.token = user.token
       }

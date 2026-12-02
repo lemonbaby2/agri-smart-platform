@@ -181,7 +181,10 @@
             <div class="side-title">农户在线看板</div>
             <div class="oe-sub">实时查看在线农户、好友数与农场动态</div>
           </div>
-          <div class="oe-count">{{ stats.onlineUsers || 0 }}<span>在线</span></div>
+          <div class="oe-count">
+            <em>{{ stats.totalUsers || 0 }}<span>注册</span></em>
+            {{ stats.onlineUsers || 0 }}<span>在线</span>
+          </div>
           <el-icon class="oe-arrow"><ArrowRight /></el-icon>
         </div>
 
@@ -387,6 +390,16 @@ export default {
     }
     this.loadFeed()
     this.loadSide()
+    // 注册人数与好友申请实时刷新：15s 一轮，切回页面立刻刷一次
+    this.sideTimer = setInterval(() => this.loadSide(), 15000)
+    this.onVisible = () => {
+      if (document.visibilityState === 'visible') this.loadSide()
+    }
+    document.addEventListener('visibilitychange', this.onVisible)
+  },
+  beforeUnmount() {
+    if (this.sideTimer) clearInterval(this.sideTimer)
+    if (this.onVisible) document.removeEventListener('visibilitychange', this.onVisible)
   },
   methods: {
     // ---------- 工具 ----------
@@ -486,7 +499,13 @@ export default {
         }
         if (st.code === '200') this.hotTags = (st.data && st.data.hotTags) || []
         if (pres && pres.code === '200') {
-          this.stats = { ...this.stats, onlineUsers: pres.data.onlineUsers }
+          this.stats = {
+            ...this.stats,
+            onlineUsers: pres.data.onlineUsers,
+            totalUsers: pres.data.totalUsers,
+            todayUsers: pres.data.todayUsers,
+            friendPairs: pres.data.friendPairs
+          }
         }
         if (fr.code === '200') {
           this.friends = fr.data || []
@@ -1048,8 +1067,9 @@ export default {
 .online-entry:hover { box-shadow: 0 6px 18px rgba(5,150,105,.12); }
 .oe-left { flex: 1; min-width: 0; }
 .oe-sub { font-size: 11px; color: #94a3b8; margin-top: 4px; }
-.oe-count { font-size: 22px; font-weight: 700; color: #059669; line-height: 1; }
+.oe-count { display: flex; align-items: center; gap: 14px; font-size: 22px; font-weight: 700; color: #059669; line-height: 1; }
 .oe-count span { display: block; font-size: 10px; color: #94a3b8; font-weight: 400; margin-top: 3px; }
+.oe-count em { font-style: normal; color: #0f766e; }
 .oe-arrow { color: #94a3b8; }
 
 /* dialog */

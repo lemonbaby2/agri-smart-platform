@@ -40,8 +40,56 @@ ds.KB_PATH = BASE / "knowledge" / "disease_kb.json"
 
 app = ds.app
 WEBAPP = BASE / "webapp"
-DB_PATH = BASE / "data" / "agri.db"
-DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+
+# ------------------------------------------------------------
+# 数据库位置：必须放在「部署同步范围之外」。
+#
+# 历史故障根因：库文件原来是 cloud/data/agri.db 且被 git 跟踪，而发布时
+# 上传的是整个 cloud/ 目录 —— 于是每次发布都用仓库里那份很旧的库，
+# 把线上库整体覆盖掉，用户新注册的账号全部消失。表现就是
+# 「注册老是失败 / 昨天注册的今天登不上 / 用户名被占用 / 好友突然没了」。
+#
+#   cloud/data/agri.db   随包种子库（只在首次初始化时当模板，之后只读）
+#   ../.cloud-runtime/   线上真正在用的库 —— 位于 cloud/ 之外，
+#                        发布只同步 cloud/，所以永远不会被覆盖
+# ------------------------------------------------------------
+import shutil  # noqa: E402
+
+DATA_DIR = BASE / "data"
+SEED_DB = DATA_DIR / "agri.db"
+
+
+def _pick_runtime_dir():
+    """挑一个「发布时不覆盖、且当前确实可写」的目录存运行期库。
+
+    优先级：环境变量 AGRI_DATA_DIR → cloud/ 的同级 .cloud-runtime → cloud/data/runtime。
+    后两级都做真实写入探测：容器里根目录可能只读，mkdir 成功不代表能写，
+    探测失败就降级，绝不让服务因为挑目录而启动不了。
+    """
+    env_dir = os.environ.get("AGRI_DATA_DIR")
+    cands = [Path(env_dir)] if env_dir else []
+    cands += [BASE.parent / ".cloud-runtime", DATA_DIR / "runtime"]
+    for p in cands:
+        try:
+            p.mkdir(parents=True, exist_ok=True)
+            probe = p / ".writable_probe"
+            probe.write_text("ok", encoding="utf-8")
+            probe.unlink()
+            return p
+        except Exception as e:
+            print(f"[cloud] 运行期目录不可用 {p}: {type(e).__name__}: {e}", flush=True)
+    return DATA_DIR / "runtime"
+
+
+RUNTIME_DIR = _pick_runtime_dir()
+DB_PATH = RUNTIME_DIR / "agri.db"
+if not DB_PATH.is_file() and SEED_DB.is_file():
+    # 只在线上库还不存在时用种子库铺一次底，之后永不覆盖
+    try:
+        shutil.copy2(SEED_DB, DB_PATH)
+        print(f"[cloud] 首次初始化，从种子库复制 {SEED_DB.name} → {RUNTIME_DIR}", flush=True)
+    except Exception as e:
+        print(f"[cloud] 种子库复制失败: {e}", flush=True)
 
 # Flask 自带的 /static 路由在 app 创建时就注册了，且优先于后加的同名路由。
 # 直接把它的目录指向前端构建产物，省得再注册一条抢不到的规则。
@@ -96,6 +144,38 @@ CREATE TABLE IF NOT EXISTS sys_user (
     security_answer   TEXT,
     create_time       TEXT
 );
+
+-- 好友申请：一条记录就是一次「A 想加 B」。
+-- status = pending 待对方处理 / accepted 已同意 / rejected 已拒绝 / canceled 申请方撤回
+CREATE TABLE IF NOT EXISTS friend_request (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    from_id     INTEGER NOT NULL,
+    to_id       INTEGER NOT NULL,
+    message     TEXT,
+    status      TEXT NOT NULL DEFAULT 'pending',
+    create_time TEXT,
+    update_time TEXT,
+    UNIQUE (from_id, to_id)
+);
+
+-- 好友关系：双向各存一条（A→B 与 B→A），查询任意方向都是单表索引
+CREATE TABLE IF NOT EXISTS friendship (
+    id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id     INTEGER NOT NULL,
+    friend_id   INTEGER NOT NULL,
+    create_time TEXT,
+    UNIQUE (user_id, friend_id)
+);
+
+-- 在线状态：前端每 20 秒打一次心跳，60 秒内有心跳即视为在线
+CREATE TABLE IF NOT EXISTS user_presence (
+    user_id   INTEGER PRIMARY KEY,
+    last_seen INTEGER
+);
+
+CREATE INDEX IF NOT EXISTS idx_friend_request_to ON friend_request (to_id, status);
+CREATE INDEX IF NOT EXISTS idx_friend_request_from ON friend_request (from_id, status);
+CREATE INDEX IF NOT EXISTS idx_friendship_user ON friendship (user_id);
 """
 
 FIELD_SCHEMA = """
@@ -171,52 +251,112 @@ def init_db():
         SEED_TOWNSHIP()
     except Exception as _e:
         print(f"[cloud] 乡镇数据初始化失败: {_e}", flush=True)
+    # 兜底：确保 seed_admin 建的账号也进快照
+    save_user_snapshot()
+    with db() as c:
+        n = c.execute("SELECT COUNT(*) FROM sys_user").fetchone()[0]
+    print(f"[cloud] 账号库就绪：{DB_PATH}（共 {n} 个账号）", flush=True)
 
 
 # ------------------------------------------------------------
-#  账号快照：容器重建后保留用户注册的账号
-#  云端沙箱每次发布都会重建 SQLite，只靠 seed_admin() 会丢掉用户账号。
-#  仓库随包携带 cloud/data/user_snapshot.json（含 PBKDF2 哈希，不含明文密码），
-#  启动时若 sys_user 里除了 admin/demo 之外还有账号则补灌回来。
+#  账号快照：账号数据的「第二份保险」
+#
+#  线上库已经是运行期库（data/runtime/agri.db），正常发布不会再覆盖它。
+#  但沙箱若被整体销毁重建，运行期库会跟着消失，此时靠快照自愈。
+#
+#  · ../.cloud-runtime/user_snapshot.json  运行期权威副本（每次注册/改密后立即重写）
+#  · data/user_snapshot.json               随包种子（只读，首次铺底用）
+#
+#  两者都只存 PBKDF2 哈希，不存明文密码。
 # ------------------------------------------------------------
-USER_SNAPSHOT = BASE / "data" / "user_snapshot.json"
+USER_SNAPSHOT = RUNTIME_DIR / "user_snapshot.json"
+USER_SNAPSHOT_SEED = DATA_DIR / "user_snapshot.json"
+
+_USER_EXPORT_COLS = ("id,username,password,nickname,role,avatar_url,"
+                     "security_question,security_answer,create_time")
+
+
+def _snapshot_candidates():
+    """运行期副本优先，其次随包种子。"""
+    for p in (USER_SNAPSHOT, USER_SNAPSHOT_SEED):
+        if p.is_file():
+            yield p
 
 
 def _load_user_snapshot():
-    if not USER_SNAPSHOT.is_file():
-        return []
+    for path in _snapshot_candidates():
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            users = data.get("users") or []
+            if users:
+                return users
+        except Exception as e:
+            print(f"[cloud] 账号快照读取失败 {path.name}: {e}", flush=True)
+    return []
+
+
+def save_user_snapshot():
+    """把当前 sys_user 全量导出成快照。
+
+    注册、改密、密保变更后都必须调用：这样即使运行期库哪天丢了，
+    账号也能从快照原样恢复，用户不会遇到「注册过却登不上」。
+    """
     try:
-        data = json.loads(USER_SNAPSHOT.read_text(encoding="utf-8"))
-        return data.get("users") or []
+        with db() as c:
+            rows = c.execute(f"SELECT {_USER_EXPORT_COLS} FROM sys_user ORDER BY id").fetchall()
+        users = [dict(r) for r in rows]
+        payload = json.dumps({"version": 1, "users": users}, ensure_ascii=False, indent=2)
+        USER_SNAPSHOT.parent.mkdir(parents=True, exist_ok=True)
+        tmp = USER_SNAPSHOT.with_suffix(".tmp")
+        tmp.write_text(payload, encoding="utf-8")
+        os.replace(tmp, USER_SNAPSHOT)   # 原子替换，避免写一半被打断
+        return len(users)
     except Exception as e:
-        print(f"[cloud] 账号快照读取失败: {e}", flush=True)
-        return []
+        print(f"[cloud] 账号快照写入失败: {e}", flush=True)
+        return 0
 
 
 def restore_users_from_snapshot():
+    """启动时把快照里的账号并入运行期库（只增不改，绝不覆盖线上已改的密码）。"""
     users = _load_user_snapshot()
     if not users:
         return
-    default = {os.environ.get("APP_USER", "admin"), os.environ.get("APP_DEMO_USER", "demo")}
     restored = 0
     with db() as c:
         for u in users:
             name = (u.get("username") or "").strip()
-            if not name or name in default:
+            if not name:
                 continue
             if c.execute("SELECT 1 FROM sys_user WHERE username = ?", (name,)).fetchone():
                 continue
-            c.execute(
-                "INSERT OR REPLACE INTO sys_user "
-                "(id,username,password,nickname,role,avatar_url,security_question,security_answer,create_time) "
-                "VALUES (?,?,?,?,?,?,?,?,?)",
-                (u.get("id"), name, u.get("password"), u.get("nickname"),
-                 u.get("role") or "ROLE_USER", u.get("avatar_url"),
-                 u.get("security_question"), u.get("security_answer"), u.get("create_time")),
-            )
+            # 快照里的 id 可能和库里现存 id 撞车（例如都从 1 开始），撞了就交给自增
+            uid = u.get("id")
+            if uid is not None and c.execute(
+                    "SELECT 1 FROM sys_user WHERE id = ?", (uid,)).fetchone():
+                uid = None
+            if uid is None:
+                c.execute(
+                    "INSERT INTO sys_user "
+                    "(username,password,nickname,role,avatar_url,security_question,"
+                    "security_answer,create_time) VALUES (?,?,?,?,?,?,?,?)",
+                    (name, u.get("password"), u.get("nickname"),
+                     u.get("role") or "ROLE_USER", u.get("avatar_url"),
+                     u.get("security_question"), u.get("security_answer"),
+                     u.get("create_time")))
+            else:
+                c.execute(
+                    "INSERT OR REPLACE INTO sys_user "
+                    "(id,username,password,nickname,role,avatar_url,security_question,"
+                    "security_answer,create_time) VALUES (?,?,?,?,?,?,?,?,?)",
+                    (uid, name, u.get("password"), u.get("nickname"),
+                     u.get("role") or "ROLE_USER", u.get("avatar_url"),
+                     u.get("security_question"), u.get("security_answer"),
+                     u.get("create_time")))
             restored += 1
     if restored:
         print(f"[cloud] 已从快照恢复 {restored} 个用户账号", flush=True)
+    # 快照可能比库还旧，顺手把库的全量再写一遍，保证快照始终是最新并集
+    save_user_snapshot()
 
 
 def seed_guangdong():
@@ -353,6 +493,9 @@ JWT_SECRET = os.environ.get("JWT_SECRET", "agri-cloud-demo-secret-2026").encode(
 JWT_TTL = 7 * 86400
 PBKDF2_ROUNDS = 120000
 
+# 版本探针：用来确认线上跑的到底是哪一版代码（排查过「改了没生效」）
+BUILD_TAG = "2026-12-02-2040-friends-final"
+
 
 def _b64url(raw: bytes) -> str:
     return base64.urlsafe_b64encode(raw).decode().rstrip("=")
@@ -393,17 +536,53 @@ def make_token(sub="1"):
 
 
 def token_sub():
-    """从请求头 token / Authorization 里取出用户 id；取不到返回 None。"""
-    t = request.headers.get("token") or request.headers.get("Authorization") or ""
-    if t.lower().startswith("bearer "):
-        t = t[7:]
-    parts = t.strip().split(".")
-    if len(parts) != 3:
-        return None
-    try:
-        return json.loads(_b64url_dec(parts[1])).get("sub")
-    except Exception:
-        return None
+    """取出用户 id；取不到返回 None。
+
+    踩过的坑（实测结论，别再改回去）：
+      · WorkBuddy .host 网关会把 Authorization 头**整个替换成它自己的 JWT**
+        （payload 里 iss=cloudstudio.net，没有 sub），所以拿 header 永远解析不出用户；
+      · query 参数会被网关清空（sharecode 会被搬进 x-wb-share-code 头）。
+    因此 token 走 POST 请求体，这里按「body → query → header」的顺序逐个试，
+    取第一个能解出 sub 的，避免被网关的 JWT 抢先命中。
+    """
+    cands = []
+
+    if request.method not in ("GET", "HEAD", "OPTIONS"):
+        try:
+            body = request.get_json(silent=True) or {}
+        except Exception:
+            body = {}
+        bt = body.get("token") if isinstance(body, dict) else None
+        if bt:
+            cands.append(str(bt))
+
+    qt = request.args.get("token")
+    if qt:
+        cands.append(str(qt))
+
+    ht = request.headers.get("token")
+    if ht:
+        cands.append(str(ht))
+
+    auth = request.headers.get("Authorization")
+    if auth:
+        cands.append(str(auth))
+
+    for t in cands:
+        if t.lower().startswith("bearer "):
+            t = t[7:]
+        parts = t.strip().split(".")
+        if len(parts) != 3:
+            continue
+        try:
+            payload = json.loads(_b64url_dec(parts[1]))
+        except Exception:
+            continue
+        sub = payload.get("sub")
+        # 网关自己的 JWT 没有 sub，靠这一条直接跳过
+        if sub:
+            return sub
+    return None
 
 
 def user_payload(row):
@@ -486,6 +665,7 @@ def user_login():
     row = get_user(u)
     if not row or not verify_password(p, row["password"]):
         return err("用户名或密码错误", "401")
+    _touch_presence(row["id"])   # 登录即在线，看板立刻能统计到
     return ok(user_payload(row))
 
 
@@ -518,6 +698,9 @@ def user_register():
         )
         uid = cur.lastrowid
     print(f"[cloud] 新用户注册 {u} (id={uid})", flush=True)
+    _touch_presence(uid)          # 注册即在线
+    # 注册成功立刻落快照：这是「注册过就永远登得上」的兜底
+    save_user_snapshot()
     return ok(user_payload(get_user_by_id(uid)))
 
 
@@ -541,6 +724,7 @@ def user_password():
         c.execute("UPDATE sys_user SET password = ? WHERE id = ?",
                   (hash_password(new), row["id"]))
     print(f"[cloud] 用户改密 {u}", flush=True)
+    save_user_snapshot()
     return ok(None, "密码已更新")
 
 
@@ -585,6 +769,7 @@ def save_security_question():
             "UPDATE sys_user SET security_question = ?, security_answer = ? WHERE id = ?",
             (q, a, row["id"]),
         )
+    save_user_snapshot()
     return ok("安全问题设置成功")
 
 
@@ -627,7 +812,313 @@ def reset_by_question():
     with db() as c:
         c.execute("UPDATE sys_user SET password = ? WHERE id = ?",
                   (hash_password(np), row["id"]))
+    save_user_snapshot()
     return ok("密码重置成功")
+
+
+# ============================================================
+#  好友系统：申请 → 对方同意 → 成为好友
+#
+#  规则（与用户诉求一致）：
+#    · 不能加自己
+#    · 已是好友不能重复申请
+#    · 对方已向我发过申请时，我直接申请即视为同意（互加）
+#    · 只有 status=accepted 才建立 friendship，pending 永远不算好友
+# ============================================================
+
+ONLINE_WINDOW_SEC = 60   # 心跳 20s，超过 60s 没心跳算离线
+
+
+def current_uid():
+    """取当前登录用户 id；未登录返回 None。"""
+    sub = token_sub()
+    if not sub:
+        return None
+    try:
+        return int(sub)
+    except (TypeError, ValueError):
+        return None
+
+
+def _require_uid():
+    """需要登录的接口统一入口：返回 (uid, None) 或 (None, 错误响应)。"""
+    uid = current_uid()
+    if uid is None or get_user_by_id(uid) is None:
+        return None, err("请先登录", "401")
+    return uid, None
+
+
+def _public_user(uid):
+    """对外暴露的用户名片，不含密码与密保。"""
+    row = get_user_by_id(uid)
+    if not row:
+        return None
+    with db() as c:
+        friend_count = c.execute(
+            "SELECT COUNT(*) FROM friendship WHERE user_id = ?", (uid,)).fetchone()[0]
+        scene_count = c.execute(
+            "SELECT COUNT(*) FROM farm_scene WHERE user_id = ?", (uid,)).fetchone()[0]
+        post_count = c.execute(
+            "SELECT COUNT(*) FROM agri_post WHERE user_id = ?", (uid,)).fetchone()[0]
+    return {
+        "userId": row["id"],
+        "uid": row["id"],
+        "username": row["username"],
+        "nickname": row["nickname"] or row["username"],
+        "avatar": row["avatar_url"],
+        "friendCount": friend_count,
+        "sceneCount": scene_count,
+        "postCount": post_count,
+        "createTime": row["create_time"],
+        "online": is_online(uid),
+    }
+
+
+def is_online(uid):
+    with db() as c:
+        row = c.execute("SELECT last_seen FROM user_presence WHERE user_id = ?",
+                        (uid,)).fetchone()
+    return bool(row and row[0] and (time.time() - row[0]) <= ONLINE_WINDOW_SEC)
+
+
+def are_friends(a, b):
+    with db() as c:
+        return c.execute(
+            "SELECT 1 FROM friendship WHERE user_id = ? AND friend_id = ?", (a, b)
+        ).fetchone() is not None
+
+
+def _touch_presence(uid):
+    with db() as c:
+        c.execute(
+            "INSERT INTO user_presence (user_id, last_seen) VALUES (?,?) "
+            "ON CONFLICT(user_id) DO UPDATE SET last_seen = excluded.last_seen",
+            (uid, int(time.time())))
+
+
+def _relation(me, other):
+    """我和某人的关系：self / friend / pending_out / pending_in / none。"""
+    if me == other:
+        return "self"
+    if are_friends(me, other):
+        return "friend"
+    with db() as c:
+        out = c.execute(
+            "SELECT 1 FROM friend_request WHERE from_id=? AND to_id=? AND status='pending'",
+            (me, other)).fetchone()
+        if out:
+            return "pending_out"
+        inc = c.execute(
+            "SELECT 1 FROM friend_request WHERE from_id=? AND to_id=? AND status='pending'",
+            (other, me)).fetchone()
+        if inc:
+            return "pending_in"
+    return "none"
+
+
+@app.route("/friendship/request", methods=["POST", "OPTIONS"])
+def friendship_request():
+    """发起好友申请。对方同意后才真正成为好友。"""
+    if request.method == "OPTIONS":
+        return ok(None)
+    me, e = _require_uid()
+    if e:
+        return e
+    body = request.get_json(silent=True) or {}
+    try:
+        to_id = int(body.get("toUserId") or body.get("toId") or 0)
+    except (TypeError, ValueError):
+        to_id = 0
+    if not to_id:
+        return err("缺少对方用户 ID", "400")
+    if to_id == me:
+        return err("不能加自己为好友", "400")
+    if get_user_by_id(to_id) is None:
+        return err("对方账号不存在", "404")
+    if are_friends(me, to_id):
+        return err("你们已经是好友了", "400")
+
+    now = time.strftime("%Y-%m-%d %H:%M:%S")
+    msg = (body.get("message") or "").strip()[:100]
+    with db() as c:
+        # 对方已经申请过我 → 视为我同意，直接互加
+        inc = c.execute(
+            "SELECT id FROM friend_request WHERE from_id=? AND to_id=? AND status='pending'",
+            (to_id, me)).fetchone()
+        if inc:
+            c.execute("UPDATE friend_request SET status='accepted', update_time=? WHERE id=?",
+                      (now, inc["id"]))
+            c.execute("INSERT OR IGNORE INTO friendship (user_id,friend_id,create_time) VALUES (?,?,?)",
+                      (me, to_id, now))
+            c.execute("INSERT OR IGNORE INTO friendship (user_id,friend_id,create_time) VALUES (?,?,?)",
+                      (to_id, me, now))
+            return ok({"relation": "friend"}, "对方之前已申请过你，已直接成为好友")
+
+        out = c.execute(
+            "SELECT id,status FROM friend_request WHERE from_id=? AND to_id=?", (me, to_id)
+        ).fetchone()
+        if out and out["status"] == "pending":
+            return err("已发送申请，等待对方同意", "400")
+        c.execute(
+            "INSERT INTO friend_request (from_id,to_id,message,status,create_time,update_time) "
+            "VALUES (?,?,?,'pending',?,?) "
+            "ON CONFLICT(from_id,to_id) DO UPDATE SET "
+            "message=excluded.message, status='pending', update_time=excluded.update_time",
+            (me, to_id, msg, now, now))
+    return ok({"relation": "pending_out"}, "申请已发送，等待对方同意")
+
+
+@app.route("/friendship/requests", methods=["GET", "POST"])
+def friendship_requests():
+    """我收到的待处理好友申请。"""
+    me, e = _require_uid()
+    if e:
+        return e
+    with db() as c:
+        rows = c.execute(
+            "SELECT r.id, r.from_id, r.message, r.create_time, "
+            "u.username, u.nickname, u.avatar_url "
+            "FROM friend_request r JOIN sys_user u ON u.id = r.from_id "
+            "WHERE r.to_id = ? AND r.status = 'pending' ORDER BY r.id DESC", (me,)
+        ).fetchall()
+    return ok([{
+        "requestId": r["id"],
+        "fromId": r["from_id"],
+        "username": r["username"],
+        "nickname": r["nickname"] or r["username"],
+        "avatar": r["avatar_url"],
+        "message": r["message"],
+        "createTime": r["create_time"],
+        "online": is_online(r["from_id"]),
+    } for r in rows])
+
+
+@app.route("/friendship/sent", methods=["GET", "POST"])
+def friendship_sent():
+    """我发出去的、还没被处理的申请。"""
+    me, e = _require_uid()
+    if e:
+        return e
+    with db() as c:
+        rows = c.execute(
+            "SELECT r.id, r.to_id, r.create_time, u.username, u.nickname "
+            "FROM friend_request r JOIN sys_user u ON u.id = r.to_id "
+            "WHERE r.from_id = ? AND r.status = 'pending' ORDER BY r.id DESC", (me,)
+        ).fetchall()
+    return ok([{"requestId": r["id"], "toId": r["to_id"], "username": r["username"],
+                "nickname": r["nickname"] or r["username"],
+                "createTime": r["create_time"]} for r in rows])
+
+
+@app.route("/friendship/accept", methods=["POST", "OPTIONS"])
+def friendship_accept():
+    """同意好友申请 —— 只有走这里才会真正建立好友关系。"""
+    if request.method == "OPTIONS":
+        return ok(None)
+    me, e = _require_uid()
+    if e:
+        return e
+    body = request.get_json(silent=True) or {}
+    try:
+        rid = int(body.get("requestId") or 0)
+    except (TypeError, ValueError):
+        rid = 0
+    with db() as c:
+        row = c.execute("SELECT * FROM friend_request WHERE id=?", (rid,)).fetchone()
+        if not row:
+            return err("申请不存在", "404")
+        if row["to_id"] != me:
+            return err("无权处理该申请", "403")
+        if row["status"] != "pending":
+            return err("该申请已处理过了", "400")
+        now = time.strftime("%Y-%m-%d %H:%M:%S")
+        c.execute("UPDATE friend_request SET status='accepted', update_time=? WHERE id=?",
+                  (now, rid))
+        c.execute("INSERT OR IGNORE INTO friendship (user_id,friend_id,create_time) VALUES (?,?,?)",
+                  (me, row["from_id"], now))
+        c.execute("INSERT OR IGNORE INTO friendship (user_id,friend_id,create_time) VALUES (?,?,?)",
+                  (row["from_id"], me, now))
+    return ok({"friend": _public_user(row["from_id"])}, "已同意，你们现在是好友了")
+
+
+@app.route("/friendship/reject", methods=["POST", "OPTIONS"])
+def friendship_reject():
+    if request.method == "OPTIONS":
+        return ok(None)
+    me, e = _require_uid()
+    if e:
+        return e
+    body = request.get_json(silent=True) or {}
+    try:
+        rid = int(body.get("requestId") or 0)
+    except (TypeError, ValueError):
+        rid = 0
+    with db() as c:
+        row = c.execute("SELECT * FROM friend_request WHERE id=?", (rid,)).fetchone()
+        if not row:
+            return err("申请不存在", "404")
+        # 申请方也可以用它撤回自己的申请
+        if row["to_id"] != me and row["from_id"] != me:
+            return err("无权处理该申请", "403")
+        if row["status"] != "pending":
+            return err("该申请已处理过了", "400")
+        status = "rejected" if row["to_id"] == me else "canceled"
+        c.execute("UPDATE friend_request SET status=?, update_time=? WHERE id=?",
+                  (status, time.strftime("%Y-%m-%d %H:%M:%S"), rid))
+    return ok(None, "已拒绝" if status == "rejected" else "已撤回")
+
+
+@app.route("/friendship/friends", methods=["GET", "POST"])
+def friendship_friends():
+    """我的好友列表（只有对方同意过的才会出现在这里）。"""
+    me, e = _require_uid()
+    if e:
+        return e
+    with db() as c:
+        rows = c.execute(
+            "SELECT f.friend_id AS uid, u.username, u.nickname, u.avatar_url, f.create_time "
+            "FROM friendship f JOIN sys_user u ON u.id = f.friend_id "
+            "WHERE f.user_id = ? ORDER BY f.id DESC", (me,)
+        ).fetchall()
+    out = []
+    for r in rows:
+        item = _public_user(r["uid"]) or {}
+        item["createTime"] = r["create_time"]
+        out.append(item)
+    return ok(out)
+
+
+@app.route("/friendship/remove", methods=["POST", "OPTIONS"])
+def friendship_remove():
+    if request.method == "OPTIONS":
+        return ok(None)
+    me, e = _require_uid()
+    if e:
+        return e
+    body = request.get_json(silent=True) or {}
+    try:
+        fid = int(body.get("friendId") or body.get("userId") or 0)
+    except (TypeError, ValueError):
+        fid = 0
+    with db() as c:
+        c.execute("DELETE FROM friendship WHERE (user_id=? AND friend_id=?) "
+                  "OR (user_id=? AND friend_id=?)", (me, fid, fid, me))
+        c.execute("DELETE FROM friend_request WHERE (from_id=? AND to_id=? AND status='accepted') "
+                  "OR (from_id=? AND to_id=? AND status='accepted')", (me, fid, fid, me))
+    return ok(None, "已删除好友")
+
+
+@app.route("/friendship/relation", methods=["GET", "POST"])
+def friendship_relation():
+    """查我和某个用户的关系，前端据此决定按钮显示。"""
+    me, e = _require_uid()
+    if e:
+        return e
+    try:
+        other = int(request.args.get("userId") or 0)
+    except (TypeError, ValueError):
+        other = 0
+    return ok({"relation": _relation(me, other)})
 
 
 # ============================================================
@@ -1292,27 +1783,72 @@ def cloud_community_stats():
         post_count = conn.execute("SELECT COUNT(*) FROM agri_post").fetchone()[0]
         user_count = conn.execute("SELECT COUNT(*) FROM sys_user").fetchone()[0]
         city_count = conn.execute("SELECT COUNT(*) FROM field_evidence").fetchone()[0]
+        today = time.strftime("%Y-%m-%d")
+        today_users = conn.execute(
+            "SELECT COUNT(*) FROM sys_user WHERE create_time LIKE ?", (today + "%",)
+        ).fetchone()[0]
+        since = int(time.time()) - ONLINE_WINDOW_SEC
+        online = conn.execute(
+            "SELECT COUNT(*) FROM user_presence WHERE last_seen >= ?", (since,)
+        ).fetchone()[0]
+        pairs = conn.execute(
+            "SELECT COUNT(DISTINCT MIN(user_id, friend_id) || '-' || MAX(user_id, friend_id)) "
+            "FROM friendship").fetchone()[0]
+        pending = conn.execute(
+            "SELECT COUNT(*) FROM friend_request WHERE status='pending'").fetchone()[0]
     finally:
         conn.close()
     return ok({"scenes": scene_count, "posts": post_count,
-               "users": user_count, "cities": city_count})
+               "users": user_count, "cities": city_count,
+               "todayUsers": today_users, "onlineUsers": online,
+               "friendPairs": pairs, "pendingRequests": pending,
+               "build": BUILD_TAG})
 
 
 @app.route("/community/presence/farmers", methods=["GET"])
 def cloud_farmers():
+    """农户在线看板：真实在线状态 + 真实好友数 + 我与每个人的关系。"""
+    me = current_uid()
+    keyword = (request.args.get("keyword") or "").strip()
     conn = db()
     try:
-        rows = conn.execute(
-            "SELECT u.id AS userId, u.username, u.nickname, u.avatar_url AS avatar, "
-            "(SELECT COUNT(*) FROM farm_scene s WHERE s.user_id=u.id) AS sceneCount, "
-            "(SELECT COUNT(*) FROM agri_post p WHERE p.user_id=u.id) AS postCount "
-            "FROM sys_user u ORDER BY u.id").fetchall()
+        sql = ("SELECT u.id AS userId, u.username, u.nickname, u.avatar_url AS avatar, "
+               "u.create_time AS createTime, p.last_seen AS lastSeen, "
+               "(SELECT COUNT(*) FROM farm_scene s WHERE s.user_id=u.id) AS sceneCount, "
+               "(SELECT COUNT(*) FROM agri_post a WHERE a.user_id=u.id) AS postCount, "
+               "(SELECT COUNT(*) FROM friendship f WHERE f.user_id=u.id) AS friendCount "
+               "FROM sys_user u LEFT JOIN user_presence p ON p.user_id = u.id ")
+        params = []
+        if keyword:
+            sql += "WHERE u.username LIKE ? OR u.nickname LIKE ? "
+            params += [f"%{keyword}%", f"%{keyword}%"]
+        sql += "ORDER BY (p.last_seen IS NULL), p.last_seen DESC, u.id"
+        rows = conn.execute(sql, params).fetchall()
     finally:
         conn.close()
-    out = [{"userId": r["userId"], "username": r["username"],
-            "nickname": r["nickname"] or r["username"], "avatar": r["avatar"],
-            "sceneCount": r["sceneCount"], "postCount": r["postCount"],
-            "online": False, "isFriend": False, "friendCount": 0} for r in rows]
+
+    now = time.time()
+    out = []
+    for r in rows:
+        online = bool(r["lastSeen"] and (now - r["lastSeen"]) <= ONLINE_WINDOW_SEC)
+        last_seen = r["lastSeen"]
+        out.append({
+            "userId": r["userId"],
+            "username": r["username"],
+            "nickname": r["nickname"] or r["username"],
+            "avatar": r["avatar"],
+            "uid": r["userId"],
+            "sceneCount": r["sceneCount"],
+            "postCount": r["postCount"],
+            "friendCount": r["friendCount"],
+            "online": online,
+            "lastSeen": (time.strftime("%m-%d %H:%M", time.localtime(last_seen))
+                         if last_seen else "暂无记录"),
+            "isFriend": are_friends(me, r["userId"]) if me else False,
+            "relation": _relation(me, r["userId"]) if me else "none",
+            "isMe": me == r["userId"],
+            "createTime": r["createTime"],
+        })
     return ok(out)
 
 
@@ -1327,7 +1863,17 @@ def internal_user_snapshot(token=None):
     """
     token = token or request.args.get("sharecode") or request.headers.get("X-Snapshot-Token")
     expected = os.environ.get("SNAPSHOT_TOKEN", "QQTKP5VRM6")
-    if token != expected:
+    authorized = token == expected
+    if not authorized:
+        # .host 网关会把 sharecode 从 query 里吃掉，页面里拿不到；
+        # 因此管理员登录态也放行，方便随时把线上账号导出回本地做种子。
+        try:
+            who = current_uid()
+            row = get_user_by_id(who) if who else None
+            authorized = bool(row and (row["role"] or "").startswith("ROLE_ADMIN"))
+        except Exception:
+            authorized = False
+    if not authorized:
         return err("无权限", "403")
     if request.method == "POST":
         body = request.get_json(silent=True) or {}
@@ -1349,20 +1895,61 @@ def internal_user_snapshot(token=None):
 
 @app.route("/community/presence/public", methods=["GET"])
 def cloud_presence_public():
+    """公开看板数据：注册总数 / 今日新增 / 在线人数 / 好友对。"""
+    me = current_uid()
+    now = int(time.time())
+    since = now - ONLINE_WINDOW_SEC
     conn = db()
     try:
         users = conn.execute("SELECT COUNT(*) FROM sys_user").fetchone()[0]
+        today = time.strftime("%Y-%m-%d")
+        today_users = conn.execute(
+            "SELECT COUNT(*) FROM sys_user WHERE create_time LIKE ?", (today + "%",)
+        ).fetchone()[0]
+        online = conn.execute(
+            "SELECT COUNT(*) FROM user_presence WHERE last_seen >= ?", (since,)
+        ).fetchone()[0]
+        pairs = conn.execute(
+            "SELECT COUNT(DISTINCT MIN(user_id, friend_id) || '-' || MAX(user_id, friend_id)) "
+            "FROM friendship").fetchone()[0]
+        online_friends = 0
+        pending_in = 0
+        if me:
+            online_friends = conn.execute(
+                "SELECT COUNT(*) FROM friendship f JOIN user_presence p ON p.user_id = f.friend_id "
+                "WHERE f.user_id = ? AND p.last_seen >= ?", (me, since)).fetchone()[0]
+            pending_in = conn.execute(
+                "SELECT COUNT(*) FROM friend_request WHERE to_id=? AND status='pending'",
+                (me,)).fetchone()[0]
+        farmers = []
+        for r in conn.execute(
+                "SELECT u.id, u.username, u.nickname, p.last_seen FROM sys_user u "
+                "LEFT JOIN user_presence p ON p.user_id = u.id "
+                "ORDER BY (p.last_seen IS NULL), p.last_seen DESC LIMIT 12").fetchall():
+            farmers.append({
+                "userId": r["id"],
+                "nickname": r["nickname"] or r["username"],
+                "online": bool(r["last_seen"] and (now - r["last_seen"]) <= ONLINE_WINDOW_SEC),
+            })
     finally:
         conn.close()
-    return ok({"totalUsers": users, "onlineUsers": 1, "onlineFriends": 0,
-               "friendPairs": 0, "farmers": [], "source": "cloud-demo"})
+    return ok({"totalUsers": users, "todayUsers": today_users,
+               "onlineUsers": online, "onlineFriends": online_friends,
+               "friendPairs": pairs, "pendingRequests": pending_in,
+               "farmers": farmers, "source": "cloud-sqlite",
+               "serverTime": time.strftime("%Y-%m-%d %H:%M:%S")})
 
 
 @app.route("/community/presence/heartbeat", methods=["POST", "OPTIONS"])
 def cloud_heartbeat():
+    """前端每 20 秒打一次，用来算「当前在线」。"""
     if request.method == "OPTIONS":
         return ok(None)
-    return ok({"online": True, "mode": "cloud-demo"})
+    uid = current_uid()
+    if uid is None:
+        return ok({"online": False, "reason": "not-logged-in"})
+    _touch_presence(uid)
+    return ok({"online": True, "serverTime": time.strftime("%Y-%m-%d %H:%M:%S")})
 
 
 # ============================================================

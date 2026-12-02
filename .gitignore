@@ -63,8 +63,15 @@ local.properties
 *.db
 *.sqlite
 *.sqlite3
-# 云端 SQLite 是账号/农友圈的唯一持久化载体，必须随仓库走，否则每次重新发布都会清空用户
+# cloud/data/agri.db 只是「首次初始化模板」，不进部署包也无所谓；
+# 真正在用的账号库放在 cloud/ 之外的 .cloud-runtime/（见下一段）。
 !cloud/data/agri.db
+
+# ---------- 运行期数据：绝对不进仓库、不进部署包 ----------
+# 发布时同步的是 cloud/ 目录，这里在 cloud/ 之外，所以线上库永远不会被
+# 本地旧库覆盖 —— 这是「注册过的账号不丢」的关键。
+.cloud-runtime/
+cloud/data/runtime/
 .env.local
 **/.env.local
 

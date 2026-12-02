@@ -3,6 +3,7 @@ import { useAppStore } from '@/store'
 import {
   clearStoredAuth,
   getStoredMenusRaw,
+  getStoredUser,
   getStoredUserRaw,
   purgeLegacyAuth,
   setCurrentPathName
@@ -24,15 +25,20 @@ function hasUsableToken(user) {
   if (!user || !user.token || typeof user.token !== 'string') {
     return false
   }
-  if (user.token.split('.').length !== 3) {
-    return false
+  const parts = user.token.split('.')
+  if (parts.length === 3) {
+    // 旧版 JWT：本地校验过期时间
+    try {
+      const payload = decodeJwtPayload(user.token)
+      return !payload.exp || payload.exp * 1000 > Date.now()
+    } catch (e) {
+      return false
+    }
   }
-  try {
-    const payload = decodeJwtPayload(user.token)
-    return !payload.exp || payload.exp * 1000 > Date.now()
-  } catch (e) {
-    return false
-  }
+  // 云端会话令牌是服务端签发的不透明字符串（不含 JWT 结构）。
+  // 它的有效性由云数据库每次 RPC 校验，本地只做长度下限检查，
+  // 否则登录成功后会被这里判定为「无 token」直接踢回登录页。
+  return user.token.length >= 16
 }
 
 // SPA 挂载基址。
@@ -255,12 +261,11 @@ router.beforeEach((to, from, next) => {
   const publicPages = ['/login', '/register', '/404', '/reset-auth']
   const isPublic = publicPages.includes(to.path)
 
-  // 检查 token 是否存在
+  // 检查 token 是否存在（getStoredUser 会从本地镜像还原，刷新/新标签页不掉登录）
   let hasToken = false
   try {
-    const userStr = getStoredUserRaw()
-    if (userStr) {
-      const user = JSON.parse(userStr)
+    const user = getStoredUser()
+    if (user) {
       hasToken = hasUsableToken(user)
     }
   } catch (e) {

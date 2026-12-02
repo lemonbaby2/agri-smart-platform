@@ -28,6 +28,7 @@
     "@capacitor/core": "^7.6.11",
     "@capacitor/filesystem": "^7.1.9",
     "@capacitor/status-bar": "^7.0.6",
+    "@tencent-ai/workbuddy-cloud-sdk": "^0.1.4-dev.71e5d1e.202611161655",
     "axios": "^1.7.0",
     "echarts": "^5.6.0",
     "echarts-gl": "^2.0.9",

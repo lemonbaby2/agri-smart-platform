@@ -82,6 +82,30 @@
 > - **农场实景孪生**：手机绕地块拍 8~12 张环拍，Three.js 球面分片生成 360° 可旋转场景，支持热点标注与分享码。
 > - **内测修复**：修掉 `friendship` 表缺失、WebGL 纹理 CORS 黑屏、登录返回丢 UID、重复 WebSocket 连接误踢新会话、不存在用户可加好友、心得 XSS、分享链接 hash 路由错误共 7 个问题。
 
+> **v1.0.15 根治（2026-12-02：账号/好友迁入托管云数据库，重新发布不再丢账号）**
+> 1. **病根**：账号原本存在 WorkBuddy 沙箱容器内的 SQLite，容器每次重新发布都会重建，
+>    `sys_user` 被清空 —— 所以「注册完过一会儿就登不上」。任何存在容器里的方案都治不了根。
+> 2. **迁移**：开通本应用的云服务（`applicationId=wbapp_u37I2e1T8DWaKlHaTzz11y`），
+>    在托管 PostgreSQL 建 4 张表：`app_user`、`app_session`、`app_friend_request`、`app_friendship`。
+> 3. **安全边界**：4 张表全部 `enable row level security` 且**不建任何策略** —— 客户端无法直接读写；
+>    唯一入口是 `SECURITY DEFINER` 函数 `app_api()` / `app_social()`（`data/guangdong/sql/cloud_app_api.sql`）。
+>    密码在浏览器用 PBKDF2-SHA256(120000) 派生后才出网，库里只存派生值与盐，且无任何读取路径能取回。
+> 4. **前端桥接**：`frontend/src/utils/cloudBridge.js` 在 axios adapter 层接管
+>    `/user/*`、`/friendship/*`、`/community/presence/*`，页面代码零改动；
+>    本机安装版（localhost）仍走原后端，工厂断网不受影响。
+> 5. **登录态**：token 存 `localStorage`（`agri_cloud_token`）+ 用户信息镜像 `user_persist`，
+>    刷新/新标签页自动还原；路由守卫 `hasUsableToken()` 允许不透明云令牌（原先只认 JWT，
+>    登录成功也会被判定「无 token」踢回登录页）。
+> 6. **好友必须对方通过**：申请写 `app_friend_request`（pending），只有对方 `respond accept`
+>    才写 `app_friendship` 双向两条；未通过前好友数为 0（已实测）。
+> 7. **注册人数实时**：`app_api('stats')` 返回 `totalUsers / todayUsers / onlineUsers / friendPairs`，
+>    农友圈 15s 轮询、在线农户 5s 轮询 + 心跳 20s。
+> 8. **发布侧两个坑（已固化进 `sync_frontend_build.py`）**：`<script crossorigin>` 的模块请求不带网关凭证
+>    会被「链接不完整」403 拦成白屏；静态资源需带 `?v=<时间戳>` 绕开已被缓存的 403。
+> 9. **实测**：浏览器注册 → 云库落库（id=5）→ 登录进 `/app/home`；SQL 全链路
+>    注册→登录→申请→对方收件箱→通过→互为好友→统计 `friendPairs=1`。
+> 10. 初始账号：`admin / admin123`、`demo / demo123456`（可直接登录验证）。
+
 > **v1.0.14 修复（2026-12-02：登录「接口未授权」误报）**
 > 1. **报错根因**：登录接口本身返回 `{"code":"401","msg":"用户名或密码错误"}`，但前端全局响应拦截器
 >    `frontend/src/utils/request.js` 把所有 401 一律当成「登录态过期」，强行弹 `接口未授权(401)`
