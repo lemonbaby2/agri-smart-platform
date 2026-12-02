@@ -78,10 +78,17 @@
           <button :class="{ on: viewMode === 'raw' }" @click="viewMode = 'raw'">原图</button>
           <button :class="{ on: viewMode === 'sr' }" @click="viewMode = 'sr'">CNN 超分 4×</button>
           <button :class="{ on: viewMode === 'slider' }" @click="viewMode = 'slider'">左右对比</button>
+          <button v-if="active.enhance?.compareUrl" :class="{ on: viewMode === 'cmp' }"
+                  @click="viewMode = 'cmp'">三联对比</button>
         </div>
       </div>
 
-      <div v-if="viewMode !== 'slider'" class="sl-view-img">
+      <div v-if="viewMode === 'cmp'" class="sl-view-img">
+        <img :src="res(active.enhance.compareUrl)" alt="原图 / 双三次 / CNN 超分 三联对比"/>
+        <p class="sl-view-cap">左：原始 1×（{{ active.imagery.mPerPx }} m/px）｜中：双三次 4×（纯插值）｜右：CNN 超分 4×。右图细节来自模型推理，不是插值放大。</p>
+      </div>
+
+      <div v-else-if="viewMode !== 'slider'" class="sl-view-img">
         <img :src="res(viewMode === 'sr' ? active.enhance?.url : active.imagery.url)" :alt="active.title"/>
       </div>
 
@@ -106,7 +113,7 @@
       <ul class="sl-notes">
         <li v-for="(n, i) in doc.notes || []" :key="i">{{ n }}</li>
         <li>Sentinel-2 由 ESA / Copernicus 提供，经 AWS Element84 STAC 检索；ESRI 影像 © Esri, Maxar, Earthstar Geographics。</li>
-        <li>超分模型：全图走 FSRCNN x4，精品 ROI 走 EDSR（NTIRE2017 超分冠军结构）x4，均为 CNN 推理而非插值；亮度/色度联合重建后再做轻度 CLAHE 与非锐化掩膜。</li>
+        <li>超分模型：全图走 FSRCNN x4（CNN 推理，非插值）；离线评估另用 EDSR（NTIRE2017 超分冠军结构）x4 做精品区对比，未随站点分发。重建后再做轻度 CLAHE 与非锐化掩膜，避免过锐。</li>
         <li>“实时”的真实含义：光学卫星存在重访周期与云量限制，本站展示的是最近一次可用过境，不是当日即时画面。</li>
       </ul>
     </el-dialog>
@@ -325,6 +332,7 @@ onBeforeUnmount(() => { if (map) { map.remove(); map = null } })
 .sl-slider-tag.left { left: 8px; }
 .sl-slider-tag.right { right: 8px; }
 .sl-view-foot { display: flex; flex-wrap: wrap; gap: 16px; font-size: 11px; color: #7c8f84; margin-top: 8px; }
+.sl-view-cap { margin: 8px 2px 0; font-size: 12px; color: #6b7f71; line-height: 1.7; }
 .sl-notes { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.9; color: #3f5a4a; }
 @media (max-width: 1100px) {
   .sl-body { grid-template-columns: 1fr; }

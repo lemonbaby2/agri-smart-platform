@@ -120,3 +120,7 @@ data/*
 
 # WorkBuddy 发布标记文件
 *.genie
+
+# 本机截图与临时探针产物
+shot_*.png
+data/guangdong/_explore/
