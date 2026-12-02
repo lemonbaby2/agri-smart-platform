@@ -35,6 +35,10 @@ def main():
             shutil.copyfile(val, root / "panorama" / "stitch_validation.json")
         # 安装版前端从 /guangdong 取清单，这里再放一份便于核对
         shutil.copyfile(manifest, root / "township-evidence.json")
+        # 卫星实景（最近过境 + 超分增强）整包同步
+        sat_src = ROOT / "backend" / "src" / "main" / "resources" / "static" / "satellite"
+        if sat_src.is_dir() and (root / "satellite").resolve() != sat_src.resolve():
+            shutil.copytree(sat_src, root / "satellite", dirs_exist_ok=True)
         print("synced", root)
 
 

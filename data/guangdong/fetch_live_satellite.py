@@ -182,15 +182,23 @@ def main():
         "campus": CAMPUS,
         "samples": samples,
         "basemaps": [
-            {"id": "esri", "name": "Esri 高清卫星（0.27–0.55 m）", "maxZoom": 19,
-             "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
-             "attribution": "Esri, Maxar, Earthstar Geographics"},
+            # 顺序即回退顺序。实测（headless Chromium 与国内直连两种环境）：
+            #   Esri 画质最好但会被 ORB/CORS 拦成灰底；高德瓦片对未授权 referer 返回占位图；
+            #   EOX 的 Sentinel-2 无云合成与 OSM 都能直连。
+            # 因此默认用 Sentinel-2 合成做"看得见整片田"的底图，
+            # 真正的 0.27 m 细节由下面 samples 里的本地 ImageOverlay 叠加显示（不依赖外网）。
             {"id": "s2cloudless", "name": "Sentinel-2 无云合成（10 m）", "maxZoom": 14,
              "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/{z}/{y}/{x}.jpg",
              "attribution": "Sentinel-2 cloudless by EOX / ESA"},
+            {"id": "osm", "name": "OpenStreetMap", "maxZoom": 19,
+             "url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+             "attribution": "© OpenStreetMap contributors"},
+            {"id": "esri", "name": "Esri 高清卫星（0.27–0.55 m）", "maxZoom": 19,
+             "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+             "attribution": "Esri, Maxar, Earthstar Geographics"},
             {"id": "gaode_sat", "name": "高德卫星（国内备源）", "maxZoom": 18,
              "url": "https://webst0{s}.is.autonavi.com/appmaptile?style=6&x={x}&y={y}&z={z}",
-             "subdomains": "1234", "attribution": "AutoNavi"},
+             "subdomains": "1234", "attribution": "AutoNavi 高德地图"},
         ],
         "notes": [
             "「最近的卫星」取 Sentinel-2 L2A 最新过境，重访周期 5 天、10 m 分辨率，"

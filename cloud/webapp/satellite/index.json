@@ -1,0 +1,411 @@
+{
+  "generatedAt": "2026-12-03 00:07:02",
+  "campus": {
+    "name": "广州现代信息工程职业技术学院",
+    "address": "广州市天河区珠吉路660号",
+    "lat": 23.142046,
+    "lon": 113.440032
+  },
+  "samples": [
+    {
+      "id": "paddy_zhucun",
+      "title": "朱村丝苗米水稻田",
+      "crop": "水稻（晚稻收割后稻茬）",
+      "note": "增城朱村街，广州丝苗米核心产区；12 月为晚稻收割后，田面呈黄褐稻茬、田埂清晰。",
+      "lat": 23.3032,
+      "lon": 113.7013,
+      "distanceKm": 32.15,
+      "zoom": 17,
+      "imagery": {
+        "provider": "Esri World Imagery",
+        "z": 18,
+        "mPerPx": 0.548,
+        "groundWidthM": 842.4,
+        "bbox": {
+          "north": 23.308207355392693,
+          "west": 113.69613647460938,
+          "south": 23.300639842070353,
+          "east": 113.70437622070312
+        },
+        "tilesOk": 36,
+        "tilesBlank": 0,
+        "url": "/satellite/paddy_zhucun/esri_z18.jpg"
+      },
+      "sentinel2": {
+        "sceneId": "S2B_49QGF_20261129_0_L2A",
+        "datetime": "2026-11-29",
+        "datetimeUtc": "2026-11-29T03:11:36.622000Z",
+        "platform": "SENTINEL-2B",
+        "cloudCover": 0.23,
+        "resolutionM": 10,
+        "collection": "Sentinel-2 L2A (Copernicus)",
+        "ageDays": 4.00339935205325
+      },
+      "enhance": {
+        "engine": "FSRCNN x4 (CNN super-resolution)",
+        "scale": 4,
+        "gain": {
+          "laplacianVsBicubic": 9.69,
+          "tenengradVsBicubic": 2.28,
+          "highFreqRatioVsBicubic": 1.96
+        },
+        "metrics": {
+          "source": {
+            "laplacianVar": 941.24,
+            "tenengrad": 12694.92,
+            "highFreqRatio": 0.6288,
+            "size": [
+              512,
+              512
+            ]
+          },
+          "bicubic": {
+            "laplacianVar": 8.71,
+            "tenengrad": 1727.22,
+            "highFreqRatio": 0.1881,
+            "size": [
+              2048,
+              2048
+            ]
+          },
+          "cnn": {
+            "laplacianVar": 84.41,
+            "tenengrad": 3932.22,
+            "highFreqRatio": 0.3681,
+            "size": [
+              2048,
+              2048
+            ]
+          }
+        },
+        "inputSize": [
+          512,
+          512
+        ],
+        "url": "/satellite/paddy_zhucun/esri_z18_sr4x.jpg",
+        "bicubicUrl": "/satellite/paddy_zhucun/esri_z18_bicubic4x.jpg",
+        "compareUrl": "/satellite/paddy_zhucun/compare.jpg",
+        "roi": {
+          "engine": "EDSR x4 (CNN, ROI 256px)",
+          "roiPx": 256,
+          "gain": {
+            "laplacianVsBicubic": 4.7,
+            "tenengradVsBicubic": 2.71,
+            "highFreqRatioVsBicubic": 1.23
+          },
+          "url": "/satellite/paddy_zhucun/esri_z18_roi4x.jpg",
+          "bicubicUrl": "/satellite/paddy_zhucun/esri_z18_roi_bicubic4x.jpg"
+        }
+      }
+    },
+    {
+      "id": "orchard_zhucun",
+      "title": "珠村苗圃·果树苗木",
+      "crop": "果树苗木（成排栽植）",
+      "note": "天河区珠吉街珠村东北，校园东南约 0.8 km；图下方为成排栽植的果树苗木行，行距可分辨。",
+      "lat": 23.139,
+      "lon": 113.4468,
+      "distanceKm": 0.77,
+      "zoom": 18,
+      "imagery": {
+        "provider": "Esri World Imagery",
+        "z": 19,
+        "mPerPx": 0.275,
+        "groundWidthM": 421.7,
+        "bbox": {
+          "north": 23.14099138777485,
+          "west": 113.44413757324219,
+          "south": 23.137202943838744,
+          "east": 113.44825744628906
+        },
+        "tilesOk": 36,
+        "tilesBlank": 0,
+        "url": "/satellite/orchard_zhucun/esri_z19.jpg"
+      },
+      "sentinel2": {
+        "sceneId": "S2B_49QGF_20261129_0_L2A",
+        "datetime": "2026-11-29",
+        "datetimeUtc": "2026-11-29T03:11:36.622000Z",
+        "platform": "SENTINEL-2B",
+        "cloudCover": 0.23,
+        "resolutionM": 10,
+        "collection": "Sentinel-2 L2A (Copernicus)",
+        "ageDays": 4.003821903652063
+      },
+      "enhance": {
+        "engine": "FSRCNN x4 (CNN super-resolution)",
+        "scale": 4,
+        "gain": {
+          "laplacianVsBicubic": 8.0,
+          "tenengradVsBicubic": 2.25,
+          "highFreqRatioVsBicubic": 2.01
+        },
+        "metrics": {
+          "source": {
+            "laplacianVar": 2836.32,
+            "tenengrad": 13371.47,
+            "highFreqRatio": 0.7053,
+            "size": [
+              512,
+              512
+            ]
+          },
+          "bicubic": {
+            "laplacianVar": 21.26,
+            "tenengrad": 2917.56,
+            "highFreqRatio": 0.2088,
+            "size": [
+              2048,
+              2048
+            ]
+          },
+          "cnn": {
+            "laplacianVar": 169.99,
+            "tenengrad": 6574.77,
+            "highFreqRatio": 0.4192,
+            "size": [
+              2048,
+              2048
+            ]
+          }
+        },
+        "inputSize": [
+          512,
+          512
+        ],
+        "url": "/satellite/orchard_zhucun/esri_z19_sr4x.jpg",
+        "bicubicUrl": "/satellite/orchard_zhucun/esri_z19_bicubic4x.jpg",
+        "compareUrl": "/satellite/orchard_zhucun/compare.jpg",
+        "roi": {
+          "engine": "EDSR x4 (CNN, ROI 256px)",
+          "roiPx": 256,
+          "gain": {
+            "laplacianVsBicubic": 3.74,
+            "tenengradVsBicubic": 2.38,
+            "highFreqRatioVsBicubic": 1.2
+          },
+          "url": "/satellite/orchard_zhucun/esri_z19_roi4x.jpg",
+          "bicubicUrl": "/satellite/orchard_zhucun/esri_z19_roi_bicubic4x.jpg"
+        }
+      }
+    },
+    {
+      "id": "veg_zhucun",
+      "title": "珠村蔬菜基地",
+      "crop": "蔬菜（细密畦垄）",
+      "note": "天河区珠吉街，校园东侧约 0.6 km；畦垄条纹最密集、最规整，是离学校最近的连片农地。",
+      "lat": 23.1395,
+      "lon": 113.445,
+      "distanceKm": 0.58,
+      "zoom": 18,
+      "imagery": {
+        "provider": "Esri World Imagery",
+        "z": 19,
+        "mPerPx": 0.275,
+        "groundWidthM": 421.7,
+        "bbox": {
+          "north": 23.141622784689872,
+          "west": 113.44276428222656,
+          "south": 23.137834358595168,
+          "east": 113.44688415527344
+        },
+        "tilesOk": 36,
+        "tilesBlank": 0,
+        "url": "/satellite/veg_zhucun/esri_z19.jpg"
+      },
+      "sentinel2": {
+        "sceneId": "S2B_49QGF_20261129_0_L2A",
+        "datetime": "2026-11-29",
+        "datetimeUtc": "2026-11-29T03:11:36.622000Z",
+        "platform": "SENTINEL-2B",
+        "cloudCover": 0.23,
+        "resolutionM": 10,
+        "collection": "Sentinel-2 L2A (Copernicus)",
+        "ageDays": 4.004250012890056
+      },
+      "enhance": {
+        "engine": "FSRCNN x4 (CNN super-resolution)",
+        "scale": 4,
+        "gain": {
+          "laplacianVsBicubic": 8.28,
+          "tenengradVsBicubic": 2.24,
+          "highFreqRatioVsBicubic": 2.07
+        },
+        "metrics": {
+          "source": {
+            "laplacianVar": 2810.15,
+            "tenengrad": 13368.26,
+            "highFreqRatio": 0.7042,
+            "size": [
+              512,
+              512
+            ]
+          },
+          "bicubic": {
+            "laplacianVar": 21.33,
+            "tenengrad": 2948.42,
+            "highFreqRatio": 0.2079,
+            "size": [
+              2048,
+              2048
+            ]
+          },
+          "cnn": {
+            "laplacianVar": 176.54,
+            "tenengrad": 6602.42,
+            "highFreqRatio": 0.4302,
+            "size": [
+              2048,
+              2048
+            ]
+          }
+        },
+        "inputSize": [
+          512,
+          512
+        ],
+        "url": "/satellite/veg_zhucun/esri_z19_sr4x.jpg",
+        "bicubicUrl": "/satellite/veg_zhucun/esri_z19_bicubic4x.jpg",
+        "compareUrl": "/satellite/veg_zhucun/compare.jpg",
+        "roi": {
+          "engine": "EDSR x4 (CNN, ROI 256px)",
+          "roiPx": 256,
+          "gain": {
+            "laplacianVsBicubic": 3.79,
+            "tenengradVsBicubic": 2.65,
+            "highFreqRatioVsBicubic": 1.18
+          },
+          "url": "/satellite/veg_zhucun/esri_z19_roi4x.jpg",
+          "bicubicUrl": "/satellite/veg_zhucun/esri_z19_roi_bicubic4x.jpg"
+        }
+      }
+    },
+    {
+      "id": "campus",
+      "title": "学校校园（参照）",
+      "crop": "建设用地",
+      "note": "广州现代信息工程职业技术学院主校区，作为距离与方位参照。",
+      "lat": 23.142046,
+      "lon": 113.440032,
+      "distanceKm": 0.0,
+      "zoom": 16,
+      "imagery": {
+        "provider": "Esri World Imagery",
+        "z": 18,
+        "mPerPx": 0.549,
+        "groundWidthM": 843.4,
+        "bbox": {
+          "north": 23.146673852948457,
+          "west": 113.43521118164062,
+          "south": 23.139097179187704,
+          "east": 113.44345092773438
+        },
+        "tilesOk": 36,
+        "tilesBlank": 0,
+        "url": "/satellite/campus/esri_z18.jpg"
+      },
+      "sentinel2": {
+        "sceneId": "S2B_49QGF_20261129_0_L2A",
+        "datetime": "2026-11-29",
+        "datetimeUtc": "2026-11-29T03:11:36.622000Z",
+        "platform": "SENTINEL-2B",
+        "cloudCover": 0.23,
+        "resolutionM": 10,
+        "collection": "Sentinel-2 L2A (Copernicus)",
+        "ageDays": 4.004666021998834
+      },
+      "enhance": {
+        "engine": "FSRCNN x4 (CNN super-resolution)",
+        "scale": 4,
+        "gain": {
+          "laplacianVsBicubic": 7.13,
+          "tenengradVsBicubic": 1.89,
+          "highFreqRatioVsBicubic": 2.05
+        },
+        "metrics": {
+          "source": {
+            "laplacianVar": 2101.57,
+            "tenengrad": 17828.96,
+            "highFreqRatio": 0.6552,
+            "size": [
+              512,
+              512
+            ]
+          },
+          "bicubic": {
+            "laplacianVar": 17.15,
+            "tenengrad": 2932.38,
+            "highFreqRatio": 0.186,
+            "size": [
+              2048,
+              2048
+            ]
+          },
+          "cnn": {
+            "laplacianVar": 122.25,
+            "tenengrad": 5536.11,
+            "highFreqRatio": 0.3812,
+            "size": [
+              2048,
+              2048
+            ]
+          }
+        },
+        "inputSize": [
+          512,
+          512
+        ],
+        "url": "/satellite/campus/esri_z18_sr4x.jpg",
+        "bicubicUrl": "/satellite/campus/esri_z18_bicubic4x.jpg",
+        "compareUrl": "/satellite/campus/compare.jpg",
+        "roi": {
+          "engine": "EDSR x4 (CNN, ROI 256px)",
+          "roiPx": 256,
+          "gain": {
+            "laplacianVsBicubic": 7.25,
+            "tenengradVsBicubic": 2.07,
+            "highFreqRatioVsBicubic": 1.85
+          },
+          "url": "/satellite/campus/esri_z18_roi4x.jpg",
+          "bicubicUrl": "/satellite/campus/esri_z18_roi_bicubic4x.jpg"
+        }
+      }
+    }
+  ],
+  "basemaps": [
+    {
+      "id": "s2cloudless",
+      "name": "Sentinel-2 无云合成（10 m）",
+      "maxZoom": 14,
+      "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/{z}/{y}/{x}.jpg",
+      "attribution": "Sentinel-2 cloudless by EOX / ESA"
+    },
+    {
+      "id": "osm",
+      "name": "OpenStreetMap",
+      "maxZoom": 19,
+      "url": "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+      "attribution": "© OpenStreetMap contributors"
+    },
+    {
+      "id": "esri",
+      "name": "Esri 高清卫星（0.27–0.55 m）",
+      "maxZoom": 19,
+      "url": "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+      "attribution": "Esri, Maxar, Earthstar Geographics"
+    },
+    {
+      "id": "gaode_sat",
+      "name": "高德卫星（国内备源）",
+      "maxZoom": 18,
+      "url": "https://webst0{s}.is.autonavi.com/appmaptile?style=6&x={x}&y={y}&z={z}",
+      "subdomains": "1234",
+      "attribution": "AutoNavi 高德地图"
+    }
+  ],
+  "notes": [
+    "「最近的卫星」取 Sentinel-2 L2A 最新过境，重访周期 5 天、10 m 分辨率，用于长势与墒情研判，不适合看单株。",
+    "看清田块纹理靠 Esri World Imagery（0.27–0.55 m），成图日期由供应商决定、并非当日；细节靠 EDSR x4 深度超分补齐。",
+    "所有瓦片均带来源署名，仅用于教学与科研演示，转发须保留署名。"
+  ]
+}

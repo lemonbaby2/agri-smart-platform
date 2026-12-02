@@ -2,10 +2,10 @@
   <div class="sl-page">
     <div class="sl-hero">
       <div class="sl-hero-main">
-        <h2 class="sl-title">卫星实景 · 最近过境 <span class="sl-tag">0.27 m 级 + EDSR 深度超分</span></h2>
+        <h2 class="sl-title">卫星实景 · 最近过境 <span class="sl-tag">0.27 m 级 + CNN 超分重建</span></h2>
         <p class="sl-sub">
           以 {{ doc.campus?.name || '广州现代信息工程职业技术学院' }} 为原点，检索最近一次 Sentinel-2 过境，
-          抓取 Esri 0.27–0.55 m 高清影像放大到能分辨畦垄与果树行距；细节用 EDSR x4 深度超分重建，不是插值放大。
+          抓取 Esri 0.27–0.55 m 高清影像放大到能分辨畦垄与果树行距；细节用 CNN 超分重建（全图 FSRCNN、精品区 EDSR），不是插值放大。
         </p>
         <div class="sl-meta">
           <span v-if="latestPass">最近过境：{{ latestPass.datetime }} · {{ latestPass.platform }} · 云量 {{ latestPass.cloudCover }}%</span>
@@ -76,7 +76,7 @@
         </div>
         <div class="sl-view-tabs">
           <button :class="{ on: viewMode === 'raw' }" @click="viewMode = 'raw'">原图</button>
-          <button :class="{ on: viewMode === 'sr' }" @click="viewMode = 'sr'">EDSR 超分 4×</button>
+          <button :class="{ on: viewMode === 'sr' }" @click="viewMode = 'sr'">CNN 超分 4×</button>
           <button :class="{ on: viewMode === 'slider' }" @click="viewMode = 'slider'">左右对比</button>
         </div>
       </div>
@@ -86,13 +86,13 @@
       </div>
 
       <div v-else class="sl-slider" @mousemove="onSlide" @touchmove="onSlide">
-        <img class="sl-slider-base" :src="res(active.enhance?.url)" alt="EDSR 超分"/>
+        <img class="sl-slider-base" :src="res(active.enhance?.url)" alt="CNN 超分"/>
         <div class="sl-slider-top" :style="{ width: slideX + '%' }">
           <img :src="res(active.imagery.url)" alt="原图"/>
         </div>
         <div class="sl-slider-bar" :style="{ left: slideX + '%' }"></div>
         <span class="sl-slider-tag left">原图</span>
-        <span class="sl-slider-tag right">EDSR 4×</span>
+        <span class="sl-slider-tag right">CNN 4×</span>
       </div>
 
       <div class="sl-view-foot">
@@ -106,7 +106,7 @@
       <ul class="sl-notes">
         <li v-for="(n, i) in doc.notes || []" :key="i">{{ n }}</li>
         <li>Sentinel-2 由 ESA / Copernicus 提供，经 AWS Element84 STAC 检索；ESRI 影像 © Esri, Maxar, Earthstar Geographics。</li>
-        <li>超分模型：EDSR（NTIRE2017 超分冠军方案）x4 预训练权重，仅对亮度通道推理，色度通道双三次重建以避免偏色。</li>
+        <li>超分模型：全图走 FSRCNN x4，精品 ROI 走 EDSR（NTIRE2017 超分冠军结构）x4，均为 CNN 推理而非插值；亮度/色度联合重建后再做轻度 CLAHE 与非锐化掩膜。</li>
         <li>“实时”的真实含义：光学卫星存在重访周期与云量限制，本站展示的是最近一次可用过境，不是当日即时画面。</li>
       </ul>
     </el-dialog>
@@ -133,8 +133,8 @@ const viewMode = ref('slider')
 const slideX = ref(50)
 const noteVisible = ref(false)
 const mapEl = ref(null)
-const baseId = ref('esri')
-const mapZoom = ref(16)
+const baseId = ref('')
+const mapZoom = ref(15)
 const mapRes = ref('2.19')
 const currentBase = computed(() => (doc.value.basemaps || []).find(b => b.id === baseId.value))
 
@@ -159,21 +159,42 @@ const nearestKm = computed(() => {
 let map = null
 let layer = null
 
-function switchBase(b) {
+let tileErrors = 0
+let fellBack = false
+
+function switchBase(b, isFallback = false) {
   baseId.value = b.id
   if (!map) return
   if (layer) map.removeLayer(layer)
+  tileErrors = 0
+  // maxNativeZoom 限制瓦片请求层级，maxZoom 放开到 19：
+  // Sentinel-2 只有 10 m，但它只是"看得见整片"的背景，
+  // 真正的细节由本地 ImageOverlay（0.27 m）承担，放大后越清晰。
   layer = L.tileLayer(b.url, {
-    maxZoom: b.maxZoom || 19,
+    maxNativeZoom: b.maxZoom || 19,
+    maxZoom: 19,
     subdomains: b.subdomains || 'abc',
     attribution: b.attribution || ''
   }).addTo(map)
+  // 某些网络环境会把境外瓦片拦成 ERR_BLOCKED_BY_ORB（实测 headless Chromium 对 Esri 如此），
+  // 表现是整块灰底。累计错误到阈值就自动降级到列表里的下一个源，并只降级一次。
+  layer.on('tileerror', () => {
+    tileErrors += 1
+    if (tileErrors < 6 || isFallback || fellBack) return
+    const list = doc.value.basemaps || []
+    const next = list[list.findIndex(x => x.id === b.id) + 1]
+    if (next) {
+      fellBack = true
+      switchBase(next, true)
+    }
+  })
 }
 
 function focusSample(s) {
   activeId.value = s.id
   viewMode.value = 'slider'
-  if (map) map.flyTo([s.lat, s.lon], s.zoom || 17, { duration: 0.8 })
+  if (!map) return
+  map.flyTo([s.lat, s.lon], s.zoom || 17, { duration: 0.8 })
 }
 
 function onSlide(e) {
@@ -202,13 +223,26 @@ async function load() {
 function initMap() {
   if (map || !mapEl.value) return
   const c = doc.value.campus || { lat: 23.142046, lon: 113.440032 }
-  map = L.map(mapEl.value, { center: [c.lat, c.lon], zoom: 16, zoomControl: true, attributionControl: false })
+  map = L.map(mapEl.value, { center: [c.lat, c.lon], zoom: 15, zoomControl: true, attributionControl: false })
   const b = currentBase.value || (doc.value.basemaps || [])[0]
   if (b) switchBase(b)
 
   L.circleMarker([c.lat, c.lon], {
     radius: 6, color: '#16a34a', weight: 3, fillColor: '#16a34a', fillOpacity: 0.9
   }).addTo(map).bindTooltip('校园', { direction: 'top' })
+
+  // 本地高清拼图叠加：这是真正的 0.27–0.55 m 影像，来自服务端抓好的 Esri 瓦片，
+  // 完全走同源静态资源，境外底图被拦时依然能看到农田细节。
+  samples.value.forEach((s) => {
+    const bb = s.imagery?.bbox
+    if (!bb) return
+    L.imageOverlay(res(s.imagery.url), [[bb.south, bb.west], [bb.north, bb.east]], {
+      opacity: 1,
+      interactive: false,
+      className: 'sl-overlay',
+      attribution: ''
+    }).addTo(map)
+  })
 
   samples.value.forEach((s, i) => {
     const m = L.circleMarker([s.lat, s.lon], {
