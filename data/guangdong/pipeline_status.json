@@ -1,8 +1,8 @@
 {
-  "startedAt": "2026-12-02T16:14:07+08:00",
-  "finishedAt": "2026-12-02T16:22:06+08:00",
+  "startedAt": "2026-12-02T16:23:00+08:00",
+  "finishedAt": "2026-12-02T16:23:47+08:00",
   "rounds": 1,
-  "success": false,
+  "success": true,
   "summary": {
     "fetchedAt": "2026-12-02T16:14:07+08:00",
     "scope": "广州市 11 区 + 黄埔/增城/番禺/南沙 50 个镇街代表点 + 学校周边",
@@ -36,29 +36,15 @@
   "results": [
     {
       "round": 1,
-      "startedAt": "2026-12-02T16:14:07+08:00",
-      "ok": false,
+      "startedAt": "2026-12-02T16:23:00+08:00",
+      "ok": true,
       "steps": [
         {
-          "step": "抓取四区农田证据",
-          "ok": true,
-          "soft": false,
-          "seconds": 466.1,
-          "error": ""
-        },
-        {
-          "step": "投影拼接验证",
-          "ok": true,
-          "soft": false,
-          "seconds": 8.6,
-          "error": ""
-        },
-        {
           "step": "灌入本地 MariaDB",
-          "ok": false,
+          "ok": true,
           "soft": true,
-          "seconds": 2.6,
-          "error": "Traceback (most recent call last):\n  File \"E:\\现代信息\\agri-smart-platform\\data\\guangdong\\seed_township_local.py\", line 80, in <module>\n    main()\n    ~~~~^^\n  File \"E:\\现代信息\\agri-smart-platform\\data\\guangdong\\seed_township_local.py\", line 74, in main\n    execute(stmts)\n    ~~~~~~~^^^^^^^\n  File \"E:\\现代信息\\agri-smart-platform\\data\\guangdong\\seed_township_local.py\", line 26, in execute\n    raise RuntimeError((p.stderr or p.stdout).strip())\nRuntimeError: WARNING: option --ssl-verify-server-cert is disabled, because of an insecure passwordless login.\nERROR 2002 (HY000): Can't connect to server on '127.0"
+          "seconds": 0.6,
+          "error": ""
         },
         {
           "step": "刷新云端 SQLite",
@@ -68,18 +54,39 @@
           "error": ""
         },
         {
-          "step": "同步前端/安装版静态资源",
+          "step": "重建前端并同步云端 webapp",
           "ok": false,
+          "soft": true,
+          "seconds": 24.6,
+          "error": "> bangbangagro@0.2.9 build\n> vite build\n\n\u001b[36mvite v6.4.2 \u001b[32mbuilding for production...\u001b[36m\u001b[39m\ntransforming...\n\u001b[32m✓\u001b[39m 2397 modules transformed.\nWARN 前端构建失败：pp.asar.unpacked\\cli\\vendor\\sandbox-center-runtime-kit\\shim\\node-safe-delete-shim.cjs:604:5)\n    at tryRm (E:\\workbuddy\\resources\\app.asar.unpacked\\cli\\vendor\\sandbox-center-runtime-kit\\shim\\node-safe-delete-shim.cjs:815:5)\n    at Object.wrappedRmSync [as rmSync] (E:\\workbuddy\\resources\\app.asar.unpacked\\cli\\vendor\\sandbox-center-runtime-kit\\shim\\node-safe-delete-shim.cjs:821:15)\n    at emptyDir (file:///E:/%E7%8E%B0%E4%BB%A3%E4%B"
+        },
+        {
+          "step": "同步前端/安装版静态资源",
+          "ok": true,
           "soft": false,
-          "seconds": 1.7,
-          "error": "[safe-delete][SAFE_DELETE_BULK_CONFIRM_REQUIRED] {\"count\":99,\"threshold\":50,\"scope\":\"turn\",\"targets\":[\"E:\\\\现代信息\\\\agri-smart-platform\\\\frontend\\\\dist\\\\township-photo\"],\"targetCount\":1}"
+          "seconds": 1.9,
+          "error": ""
+        },
+        {
+          "step": "同步公网入口静态资源",
+          "ok": true,
+          "soft": false,
+          "seconds": 4.2,
+          "error": ""
         },
         {
           "step": "推送 Gitee",
-          "ok": false,
+          "ok": true,
           "soft": false,
           "seconds": 0,
-          "error": "前置步骤失败，未推送"
+          "error": ""
+        },
+        {
+          "step": "推送 GitHub Pages 入口",
+          "ok": true,
+          "soft": true,
+          "seconds": 0,
+          "error": "公网入口→GitHub push 失败: fatal: unable to access 'https://github.com/lemonbaby2/agri-entry.git/': Failed to connect to github.com:443 over proxy 127.0.0.1 after 2102 ms: Could not connect to server"
         }
       ]
     }
