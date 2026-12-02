@@ -1,0 +1,29 @@
+{
+  "source": "esri",
+  "z": 19,
+  "center": {
+    "lat": 23.147,
+    "lon": 113.4435
+  },
+  "tileRange": {
+    "x0": 427355,
+    "y0": 227474,
+    "nx": 6,
+    "ny": 6
+  },
+  "bbox": {
+    "north": 23.14919931569686,
+    "west": 113.44139099121094,
+    "south": 23.14541110372828,
+    "east": 113.44551086425781
+  },
+  "size": [
+    1536,
+    1536
+  ],
+  "mPerPx": 0.275,
+  "groundWidthM": 421.7,
+  "tilesOk": 36,
+  "tilesFail": 0,
+  "attribution": "Esri World Imagery (Maxar, Earthstar Geographics)"
+}

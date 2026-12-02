@@ -160,6 +160,8 @@ def main():
         if not args.skip_fetch:
             steps.append(("抓取四区农田证据", [PY, str(GD / "fetch_township_evidence.py")], False, 7200))
             steps.append(("投影拼接验证", [PY, str(GD / "validate_projection_stitch.py")], False, 3600))
+            # 卫星实景：查最近 Sentinel-2 过境 + 抓 Esri 高清瓦片 + CNN 超分增强
+            steps.append(("卫星实景·最近过境", [PY, str(GD / "fetch_live_satellite.py")], True, 1800))
         steps += [
             ("灌入本地 MariaDB", [PY, str(GD / "seed_township_local.py")], True, 600),
             ("刷新云端 SQLite", [PY, str(GD / "seed_cloud_township.py")], False, 300),

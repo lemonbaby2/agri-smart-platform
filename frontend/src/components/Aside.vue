@@ -101,6 +101,7 @@ const mainMenus = [
   { path: '/alert-center', icon: DataAnalysis, title: '预警研判中心' },
   { path: '/farmmap3d', icon: OfficeBuilding, title: '3D 数字孪生' },
   { path: '/guangdong-data', icon: MapLocation, title: '广东农田实景' },
+  { path: '/satellite-live', icon: LocationInformation, title: '卫星实景·最近过境' },
   { path: '/township-farm', icon: MapLocation, title: '乡镇农田实景' },
   { path: '/community', icon: ChatLineSquare, title: '农友圈' },
   { path: '/online-farmers', icon: Connection, title: '农户在线看板' },
