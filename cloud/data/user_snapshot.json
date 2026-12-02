@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "users": [
+    {
+      "id": 1,
+      "username": "admin",
+      "password": "pbkdf2$120000$e5169ba817a45421$36cbc68a757225cb5d407fa191f1bd5821ebad41d0221f24fc6e7cbbc3a9b797",
+      "nickname": "admin",
+      "role": "ROLE_ADMIN",
+      "avatar_url": null,
+      "security_question": null,
+      "security_answer": null,
+      "create_time": "2026-11-27 11:21:54"
+    },
+    {
+      "id": 3,
+      "username": "demo",
+      "password": "pbkdf2$120000$eadfba9a51c0b57e$07e24e77e925b5d41394555a89ce46e285d1a937ecaa7723cf0d02ff32e2c2bf",
+      "nickname": "演示用户",
+      "role": "ROLE_USER",
+      "avatar_url": null,
+      "security_question": null,
+      "security_answer": null,
+      "create_time": "2026-12-01 13:43:34"
+    }
+  ]
+}

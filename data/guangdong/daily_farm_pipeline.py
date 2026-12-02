@@ -163,6 +163,7 @@ def main():
         steps += [
             ("灌入本地 MariaDB", [PY, str(GD / "seed_township_local.py")], True, 600),
             ("刷新云端 SQLite", [PY, str(GD / "seed_cloud_township.py")], False, 300),
+            ("同步云端账号快照", [PY, str(GD / "sync_user_snapshot.py")], True, 120),
             ("重建前端并同步云端 webapp", [PY, str(GD / "sync_frontend_build.py")], True, 1800),
             ("同步前端/安装版静态资源", [PY, str(GD / "sync_township_static.py")], False, 600),
             ("同步公网入口静态资源", [PY, str(ROOT / "public-entry" / "sync_assets.py")], False, 600),

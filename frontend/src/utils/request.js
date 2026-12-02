@@ -103,6 +103,16 @@ const request = axios.create({
 
 let isRedirectingToLogin = false
 
+// 认证类接口自己返回的业务 401（用户名或密码错误、账号不存在）不能被全局
+// 「登录态过期」拦截器吃掉，否则用户看到的是「接口未授权(401)」而不是后端
+// 的「用户名或密码错误」，也无法判断到底是密码错还是账号丢了。
+const AUTH_ENDPOINTS = /\/user\/(login|register)(\?|$)/i
+
+function isAuthEndpoint(config) {
+  const url = String((config && config.url) || '')
+  return AUTH_ENDPOINTS.test(url)
+}
+
 function clearAuthAndGoLogin() {
   if (isRedirectingToLogin) return
   isRedirectingToLogin = true
@@ -177,8 +187,12 @@ request.interceptors.response.use(
     }
 
     if (res && String(res.code) === '401') {
+      // 认证接口的业务 401 保留后端 msg（如「用户名或密码错误」），不清登录态、不跳转
+      if (isAuthEndpoint(response.config)) {
+        return Promise.reject(new Error(res.msg || res.message || '用户名或密码错误'))
+      }
       handle401(response.config)
-      return Promise.reject(new Error('接口未授权(401)'))
+      return Promise.reject(new Error(res.msg || res.message || '接口未授权(401)'))
     }
 
     return res
@@ -195,7 +209,8 @@ request.interceptors.response.use(
     }
 
     if (status === 401) {
-      handle401(config)
+      // 网关层 401（如带错 sharecode）也走正常提示；认证接口不误伤
+      if (!isAuthEndpoint(config)) handle401(config)
     }
 
     return Promise.reject(error)

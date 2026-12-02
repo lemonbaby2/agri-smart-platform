@@ -163,6 +163,7 @@ def init_db():
         c.executescript(SCHEMA)
         c.executescript(USERS_SCHEMA)
         c.executescript(FIELD_SCHEMA)
+    restore_users_from_snapshot()
     seed_admin()
     seed_beacons()
     seed_guangdong()
@@ -170,6 +171,52 @@ def init_db():
         SEED_TOWNSHIP()
     except Exception as _e:
         print(f"[cloud] 乡镇数据初始化失败: {_e}", flush=True)
+
+
+# ------------------------------------------------------------
+#  账号快照：容器重建后保留用户注册的账号
+#  云端沙箱每次发布都会重建 SQLite，只靠 seed_admin() 会丢掉用户账号。
+#  仓库随包携带 cloud/data/user_snapshot.json（含 PBKDF2 哈希，不含明文密码），
+#  启动时若 sys_user 里除了 admin/demo 之外还有账号则补灌回来。
+# ------------------------------------------------------------
+USER_SNAPSHOT = BASE / "data" / "user_snapshot.json"
+
+
+def _load_user_snapshot():
+    if not USER_SNAPSHOT.is_file():
+        return []
+    try:
+        data = json.loads(USER_SNAPSHOT.read_text(encoding="utf-8"))
+        return data.get("users") or []
+    except Exception as e:
+        print(f"[cloud] 账号快照读取失败: {e}", flush=True)
+        return []
+
+
+def restore_users_from_snapshot():
+    users = _load_user_snapshot()
+    if not users:
+        return
+    default = {os.environ.get("APP_USER", "admin"), os.environ.get("APP_DEMO_USER", "demo")}
+    restored = 0
+    with db() as c:
+        for u in users:
+            name = (u.get("username") or "").strip()
+            if not name or name in default:
+                continue
+            if c.execute("SELECT 1 FROM sys_user WHERE username = ?", (name,)).fetchone():
+                continue
+            c.execute(
+                "INSERT OR REPLACE INTO sys_user "
+                "(id,username,password,nickname,role,avatar_url,security_question,security_answer,create_time) "
+                "VALUES (?,?,?,?,?,?,?,?,?)",
+                (u.get("id"), name, u.get("password"), u.get("nickname"),
+                 u.get("role") or "ROLE_USER", u.get("avatar_url"),
+                 u.get("security_question"), u.get("security_answer"), u.get("create_time")),
+            )
+            restored += 1
+    if restored:
+        print(f"[cloud] 已从快照恢复 {restored} 个用户账号", flush=True)
 
 
 def seed_guangdong():
@@ -1267,6 +1314,37 @@ def cloud_farmers():
             "sceneCount": r["sceneCount"], "postCount": r["postCount"],
             "online": False, "isFriend": False, "friendCount": 0} for r in rows]
     return ok(out)
+
+
+@app.route("/community/user-snapshot/<token>", methods=["GET", "POST"])
+@app.route("/community/user-snapshot", methods=["GET", "POST"])
+@app.route("/internal/user-snapshot", methods=["GET", "POST"])
+def internal_user_snapshot(token=None):
+    """账号快照导出：仅用于把线上注册账号同步回仓库，避免容器重建后丢失。
+
+    访问必须带 sharecode 且等于部署时的 SNAPSHOT_TOKEN（默认与 sharecode 一致）。
+    GET 返回快照 JSON；POST 把请求体里的 users 写进随包快照文件（本地开发用）。
+    """
+    token = token or request.args.get("sharecode") or request.headers.get("X-Snapshot-Token")
+    expected = os.environ.get("SNAPSHOT_TOKEN", "QQTKP5VRM6")
+    if token != expected:
+        return err("无权限", "403")
+    if request.method == "POST":
+        body = request.get_json(silent=True) or {}
+        users = body.get("users")
+        if not isinstance(users, list):
+            return err("users 必须是数组", "400")
+        USER_SNAPSHOT.parent.mkdir(parents=True, exist_ok=True)
+        USER_SNAPSHOT.write_text(
+            json.dumps({"version": 1, "users": users}, ensure_ascii=False, indent=2),
+            encoding="utf-8")
+        return ok({"saved": len(users)})
+    with db() as c:
+        rows = c.execute(
+            "SELECT id,username,password,nickname,role,avatar_url,security_question,"
+            "security_answer,create_time FROM sys_user ORDER BY id").fetchall()
+    users = [dict(r) for r in rows]
+    return ok({"version": 1, "users": users})
 
 
 @app.route("/community/presence/public", methods=["GET"])

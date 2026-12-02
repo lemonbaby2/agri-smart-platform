@@ -174,7 +174,16 @@ export default {
             this.$message.error(res.msg || res.message || "用户名或密码错误")
           }
         }).catch(error => {
-          this.$message.error(error.message || "登录失败，请检查后端服务")
+          const msg = (error && error.message) || ''
+          // 认证接口 401 已是真实原因（用户名或密码错误），直接展示；
+          // 其余情况补充可操作提示，避免用户误以为账号丢失。
+          if (msg.indexOf('用户名或密码错误') >= 0) {
+            this.$message.error('用户名或密码错误，请确认后重试（若忘记密码可在下方「找回密码」重置）')
+          } else if (msg.indexOf('接口未授权') >= 0 || msg.indexOf('401') >= 0) {
+            this.$message.error('登录验证失败，请确认使用完整链接（带 sharecode）后重试')
+          } else {
+            this.$message.error(msg || "登录失败，请检查后端服务")
+          }
         }).finally(() => {
           this.logging = false
         })
