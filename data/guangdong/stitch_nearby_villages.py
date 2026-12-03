@@ -21,7 +21,38 @@ BASE = Path(__file__).resolve().parent
 OUT = BASE.parent.parent / "backend" / "src" / "main" / "resources" / "static" / "satellite" / "villages"
 OUT.mkdir(parents=True, exist_ok=True)
 CAMPUS = (23.142046, 113.440032)
+
+# 实测校验过"画面里真有明水"的河道锚点（2026-12-03 逐张看图确认）。
+# 为什么不用 OSM 的 waterway 线：珠村/吉山/黄村一带的涌绝大多数已被盖板或压进厂区，
+# 按 OSM 线取点拍出来是一条绿化带，页面上标"河涌"就是骗人。
+# 这里的点是下游还没被盖住、且岸边还有菜地/鱼塘的河段。
+RIVER_ANCHORS = [
+    (23.0960, 113.4680, "乌涌下游水道（岸边菜地与鱼塘）"),
+    (23.0820, 113.4780, "珠江航道（庙头段）"),
+]
 OVERPASS = "https://overpass-api.de/api/interpreter"
+# 主站经常 502（限流/过载），日更流水线里必须自带镜像回退
+OVERPASS_MIRRORS = [
+    "https://overpass-api.de/api/interpreter",
+    "https://overpass.kumi.systems/api/interpreter",
+    "https://overpass.private.coffee/api/interpreter",
+    "https://overpass.osm.ch/api/interpreter",
+]
+
+
+def overpass_json(q, timeout=180):
+    last = None
+    for url in OVERPASS_MIRRORS:
+        for attempt in (1, 2):
+            try:
+                req = urllib.request.Request(url, data=q.encode("utf-8"),
+                                             headers={"User-Agent": "agri-smart-platform/1.0"})
+                return json.load(urllib.request.urlopen(req, timeout=timeout))
+            except Exception as e:
+                last = "%s#%d %s" % (url.split("/")[2], attempt, str(e)[:80])
+                print("  WARN overpass", last, flush=True)
+                time.sleep(3 * attempt)
+    raise RuntimeError("Overpass 全部镜像失败: %s" % last)
 
 
 def haversine(a, b, c, d):
@@ -38,30 +69,67 @@ def osm_features(radius=12000):
          'nwr["landuse"="orchard"](around:%d,%s,%s);'
          'nwr["natural"="water"](around:%d,%s,%s);'
          'nwr["waterway"~"river|stream|canal"](around:%d,%s,%s);'
-         ');out center tags;' % (radius, CAMPUS[0], CAMPUS[1],
+         ');out geom tags;' % (radius, CAMPUS[0], CAMPUS[1],
                                  radius, CAMPUS[0], CAMPUS[1],
                                  radius, CAMPUS[0], CAMPUS[1],
                                  radius, CAMPUS[0], CAMPUS[1]))
-    req = urllib.request.Request(OVERPASS, data=q.encode("utf-8"),
-                                 headers={"User-Agent": "agri-smart-platform/1.0"})
-    els = json.load(urllib.request.urlopen(req, timeout=180)).get("elements", [])
-    feats = []
+    els = overpass_json(q).get("elements", [])
+
+    # 第一遍：把每条地物归一成 (kind, 顶点序列)，同时收集农地顶点，
+    # 后面给河道选"靠近农田的那一段"用。
+    items = []
+    farm_pts = []
     for e in els:
-        c = e.get("center") or {"lat": e.get("lat"), "lon": e.get("lon")}
-        if not c.get("lat") or not c.get("lon"):
-            continue
         t = e.get("tags", {})
         kind = t.get("landuse") or t.get("natural")
         if not kind and t.get("waterway"):
             # 河道/涌单独归类：水体面（池塘）与线状河道在图上观感差别很大，
             # 用户要的是"农田果园内部的河流"，所以把 waterway 单独选点。
             kind = "river"
+        geo = e.get("geometry") or []
+        pts = [(g["lat"], g["lon"]) for g in geo if g.get("lat") and g.get("lon")]
+        items.append((e, t, kind, pts))
+        if kind in ("farmland", "orchard"):
+            farm_pts.extend(pts[::4])  # 稀疏取样即可，够算最近距离
+
+    def nearest_farm_deg2(lat, lon):
+        if not farm_pts:
+            return 1e9
+        return min((p[0] - lat) ** 2 + (p[1] - lon) ** 2 for p in farm_pts)
+
+    feats = []
+    for e, t, kind, pts in items:
+        if kind == "river" and pts:
+            # 河道是长条折线，bbox 中心会落进厂房/操场（实测「风水涌」就是这样）。
+            # 广州很多涌穿过工业区甚至已被盖板，所以不取中点，
+            # 而是取"离农田最近的那个顶点"，让画面里同时有水面和菜地。
+            best = min(pts, key=lambda p: nearest_farm_deg2(*p))
+            c = {"lat": best[0], "lon": best[1]}
+        elif pts:
+            c = {"lat": sum(p[0] for p in pts) / len(pts),
+                 "lon": sum(p[1] for p in pts) / len(pts)}
+        else:
+            c = e.get("center") or {"lat": e.get("lat"), "lon": e.get("lon")}
+        if not c.get("lat") or not c.get("lon"):
+            continue
         feats.append({
             "osmId": "%s/%s" % (e["type"], e["id"]),
             "kind": kind,
             "name": t.get("name") or "",
+            "nodes": len(pts),
             "lat": round(c["lat"], 6), "lon": round(c["lon"], 6),
             "distanceKm": haversine(*CAMPUS, c["lat"], c["lon"]),
+        })
+    # 注入人工校验过的河道锚点，作为 river 组的唯一来源
+    for lat, lon, nm in RIVER_ANCHORS:
+        feats.append({
+            "osmId": "anchor/%s" % nm,
+            "kind": "river",
+            "name": nm,
+            "nodes": 99,
+            "curated": True,
+            "lat": round(lat, 6), "lon": round(lon, 6),
+            "distanceKm": haversine(*CAMPUS, lat, lon),
         })
     feats.sort(key=lambda x: x["distanceKm"])
     return feats
@@ -70,8 +138,10 @@ def osm_features(radius=12000):
 def pick(feats, per_kind=4, max_km=12):
     """每种地物取最近的若干处，且互相间隔 >=0.5 km，避免重复拍同一块地。
 
-    河道（river）优先于面状水体（water）：用户要能看见"田边那条涌"，
-    面状池塘只补两处，避免整屏都是城中村的鱼塘。
+    河道的选取额外收两条约束，都是实测踩出来的：
+    - 离校园 2 km 内的涌（风水涌、吉山大岭涌等）基本已被盖板/厂房压住，
+      在卫星图上就是一条绿化带，拍出来看不到水面；
+    - 节点数 <5 的是 OSM 里的短桩，走向不可靠，直接跳过。
     """
     picked = []
     for kind in ("farmland", "orchard", "river", "water"):
@@ -80,6 +150,10 @@ def pick(feats, per_kind=4, max_km=12):
         for f in feats:
             if f["kind"] != kind or f["distanceKm"] > max_km:
                 continue
+            if kind == "river":
+                # 只认人工看图确认过有明水的锚点，OSM 河道线在珠村一带多为暗渠
+                if not f.get("curated"):
+                    continue
             if any(haversine(f["lat"], f["lon"], p["lat"], p["lon"]) < 0.5
                    for p in picked):
                 continue
