@@ -15,7 +15,14 @@
 import { getCloud } from './cloud'
 
 const TOKEN_KEY = 'agri_cloud_token'
-const isLocalHost = () => /^(localhost|127\.0\.0\.1)$/i.test(window.location.hostname)
+// 只有 WorkBuddy 发布域名（*.workbuddy.host）才走托管云数据库。
+// 判断依据从"是不是 localhost"改成"是不是 workbuddy.host"，原因：
+//   - 本机安装版（localhost）要能断网用自有后端；
+//   - 第二条公网地址（Tailscale Funnel 的 *.ts.net）同样是自有后端在跑，
+//     走云库会跨域 401，本该直接打本地 /user/*；
+//   - .host 网关只放行 /app/* 与 /.cloud/*，根路径 API 会被 403，
+//     所以在 .host 上必须走云库。
+const useCloudBridge = () => /\.workbuddy\.host$/i.test(window.location.hostname)
 
 export function getCloudToken() {
   try {
@@ -206,7 +213,7 @@ function paramsOf(config) {
  * 只在云端发布域名下接管：本机安装版仍走自有后端，避免工厂断网时不可用。
  */
 export async function bridgeRequest(config) {
-  if (isLocalHost()) return null
+  if (!useCloudBridge()) return null
   const { path, query } = parsePath(config && config.url)
   const method = String((config && config.method) || 'get').toLowerCase()
   const body = bodyOf(config)
