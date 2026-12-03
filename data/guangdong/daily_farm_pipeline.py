@@ -162,6 +162,8 @@ def main():
             steps.append(("投影拼接验证", [PY, str(GD / "validate_projection_stitch.py")], False, 3600))
             # 卫星实景：查最近 Sentinel-2 过境 + 抓 Esri 高清瓦片 + CNN 超分增强
             steps.append(("卫星实景·最近过境", [PY, str(GD / "fetch_live_satellite.py")], True, 1800))
+            # 近村实景拼接：OSM 定位校园 12 km 内 farmland/orchard/water，逐块抓 z19 拼图
+            steps.append(("近村实景拼接", [PY, str(GD / "stitch_nearby_villages.py")], True, 1800))
         steps += [
             ("灌入本地 MariaDB", [PY, str(GD / "seed_township_local.py")], True, 600),
             ("刷新云端 SQLite", [PY, str(GD / "seed_cloud_township.py")], False, 300),
@@ -170,6 +172,8 @@ def main():
             ("重建前端并同步云端 webapp", [PY, str(GD / "sync_frontend_build.py")], True, 1800),
             ("同步前端/安装版静态资源", [PY, str(GD / "sync_township_static.py")], False, 600),
             ("同步公网入口静态资源", [PY, str(ROOT / "public-entry" / "sync_assets.py")], False, 600),
+            # 安装包：版本号自增 + 源码 zip（+ 有 ISCC 时编译 exe），产物落 installer/
+            ("重建安装包", [PY, str(GD / "build_installer.py")], True, 3600),
         ]
         for name, cmd, soft, timeout in steps:
             t0 = time.time()

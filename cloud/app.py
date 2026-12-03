@@ -20,10 +20,12 @@ import sys
 import time
 import uuid
 import hmac
+import math
 import base64
 import hashlib
 import sqlite3
 import traceback
+import urllib.request
 from pathlib import Path
 
 from flask import request, send_from_directory, redirect, jsonify, Response
@@ -1969,6 +1971,57 @@ def _redirect_to_app():
     if qs:
         target += "?" + qs
     return redirect(target)
+
+
+@app.route("/satellite/tile/<int:z>/<int:x>/<int:y>", methods=["GET"])
+@app.route("/app/satellite/tile/<int:z>/<int:x>/<int:y>", methods=["GET"])
+def satellite_tile_proxy(z, x, y):
+    """同源卫星瓦片中转（解决境外 Esri 瓦片在浏览器里被 ORB/CORS 拦成灰底）。
+
+    只代理学校 30 km 圈内、z<=17 的 Esri 瓦片；缓存落 RUNTIME_DIR，
+    不在发布目录里，避免每次重新发布都把瓦片缓存清掉。
+    30 km 圈内 z17 = 1.14 m/px，z16 = 2.19 m/px，均达到「地面 4 m 以下」要求。
+    """
+    if not (0 <= z <= 19 and 0 <= x < (1 << z) and 0 <= y < (1 << z)):
+        return Response("bad tile", status=400)
+
+    n = 1 << z
+    lon = x / n * 360.0 - 180.0
+    lat = math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * y / n))))
+
+    def haversine(a, b, c, d):
+        r = 6371.0
+        p1, p2 = math.radians(a), math.radians(c)
+        dp, dl = p2 - p1, math.radians(d - b)
+        v = math.sin(dp / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(dl / 2) ** 2
+        return 2 * r * math.asin(math.sqrt(v))
+
+    if haversine(23.142046, 113.440032, lat, lon) > 32:
+        return Response("outside 30km campus area", status=403)
+
+    # 只缓存 z<=17（30 km 全覆盖的量级）；z18/z19 是"凑近看"的层级，
+    # 全量缓存会吃掉数 GB 磁盘，因此按需中转、不落盘，靠浏览器缓存复用。
+    cache = RUNTIME_DIR / "satellite_tiles" / str(z) / str(x) / ("%d.jpg" % y)
+    if z <= 17 and cache.is_file() and cache.stat().st_size > 1000:
+        return Response(cache.read_bytes(), mimetype="image/jpeg",
+                        headers={"Cache-Control": "public, max-age=86400"})
+
+    url = ("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/"
+           "MapServer/tile/%d/%d/%d" % (z, y, x))
+    try:
+        # 强制直连：本机历史坏代理 7891 会让所有境外瓦片 000
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        data = opener.open(req, timeout=20).read()
+        if len(data) < 1000:
+            return Response("empty tile", status=502)
+        if z <= 17:
+            cache.parent.mkdir(parents=True, exist_ok=True)
+            cache.write_bytes(data)
+        return Response(data, mimetype="image/jpeg",
+                        headers={"Cache-Control": "public, max-age=86400"})
+    except Exception as e:
+        return Response("tile upstream failed: %s" % type(e).__name__, status=502)
 
 
 @app.route("/")

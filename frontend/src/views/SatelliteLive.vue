@@ -25,6 +25,7 @@
       <div class="sl-kpi"><div class="n">{{ bestRes }}<small>m</small></div><div class="l">最高原始分辨率</div></div>
       <div class="sl-kpi"><div class="n">{{ srGain }}<small>×</small></div><div class="l">超分清晰度增益</div></div>
       <div class="sl-kpi"><div class="n">{{ nearestKm }}<small>km</small></div><div class="l">最近农地距校园</div></div>
+      <div class="sl-kpi"><div class="n">30<small>km</small></div><div class="l">同源瓦片覆盖圈</div></div>
     </div>
 
     <div class="sl-body">
@@ -80,10 +81,28 @@
           <button :class="{ on: viewMode === 'slider' }" @click="viewMode = 'slider'">左右对比</button>
           <button v-if="active.enhance?.compareUrl" :class="{ on: viewMode === 'cmp' }"
                   @click="viewMode = 'cmp'">三联对比</button>
+          <button v-if="active.s2?.classesUrl" :class="{ on: viewMode === 's2' }"
+                  @click="viewMode = 's2'">作物/水体分类</button>
+          <button v-if="active.s2?.falseColorUrl" :class="{ on: viewMode === 's2raw' }"
+                  @click="viewMode = 's2raw'">S2 假彩色</button>
         </div>
       </div>
 
-      <div v-if="viewMode === 'cmp'" class="sl-view-img">
+      <div v-if="viewMode === 's2'" class="sl-view-img">
+        <img :src="res(active.s2.classesUrl)" alt="Sentinel-2 地物分类"/>
+        <p class="sl-view-cap">Sentinel-2 L2A 波段分类（10 m）：蓝=水体，绿=植被/作物，黄褐=裸土/稻茬，灰=建成区。
+          本样点占比：<b v-for="(pct, name) in active.s2.classPercent" :key="name">{{ name }} {{ pct }}% &nbsp;</b>
+          <span v-if="active.s2.sceneId">｜{{ active.s2.sceneId }} {{ active.s2.datetime }} 云 {{ active.s2.cloudCover }}%</span>
+        </p>
+      </div>
+
+      <div v-else-if="viewMode === 's2raw'" class="sl-view-img">
+        <img :src="res(active.s2.falseColorUrl)" alt="Sentinel-2 假彩色"/>
+        <p class="sl-view-cap">假彩色合成：R=近红外、G=红光、B=绿光。植被越鲜活越红，水体近黑蓝，裸土偏青灰。
+          来自 AWS Element84 STAC 检索到的 {{ active.s2.platform }} L2A 原始波段。</p>
+      </div>
+
+      <div v-else-if="viewMode === 'cmp'" class="sl-view-img">
         <img :src="res(active.enhance.compareUrl)" alt="原图 / 双三次 / CNN 超分 三联对比"/>
         <p class="sl-view-cap">左：原始 1×（{{ active.imagery.mPerPx }} m/px）｜中：双三次 4×（纯插值）｜右：CNN 超分 4×。右图细节来自模型推理，不是插值放大。</p>
       </div>
@@ -109,6 +128,23 @@
       </div>
     </div>
 
+    <section v-if="villages.length" class="sl-villages">
+      <div class="sl-v-head">
+        <h3>近村实景拼接 · {{ villages.length }} 处</h3>
+        <span class="sl-v-sub">OSM 定位 farmland / orchard / water，校园 12 km 内、同类相距 ≥0.5 km，逐块抓 Esri z19（0.27 m/px）拼接</span>
+      </div>
+      <div class="sl-v-grid">
+        <figure v-for="v in villages" :key="v.osmId" class="sl-v-card">
+          <img :src="res(v.mosaic)" :alt="v.name || v.kind" loading="lazy" @click="openLightbox(v)"/>
+          <figcaption>
+            <b>{{ kindLabel(v.kind) }}</b>
+            <span v-if="v.name">· {{ v.name }}</span>
+            <span class="sl-v-meta">{{ v.distanceKm }} km · {{ v.groundWidthM }} m 幅宽 · {{ v.mPerPx }} m/px</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
     <el-dialog v-model="noteVisible" title="数据说明" width="680px">
       <ul class="sl-notes">
         <li v-for="(n, i) in doc.notes || []" :key="i">{{ n }}</li>
@@ -116,6 +152,10 @@
         <li>超分模型：全图走 FSRCNN x4（CNN 推理，非插值）；离线评估另用 EDSR（NTIRE2017 超分冠军结构）x4 做精品区对比，未随站点分发。重建后再做轻度 CLAHE 与非锐化掩膜，避免过锐。</li>
         <li>“实时”的真实含义：光学卫星存在重访周期与云量限制，本站展示的是最近一次可用过境，不是当日即时画面。</li>
       </ul>
+    </el-dialog>
+
+    <el-dialog v-model="lightbox.visible" :title="lightbox.title" width="76%">
+      <img class="sl-lightbox-img" :src="res(lightbox.src)" alt="近村拼接大图"/>
     </el-dialog>
   </div>
 </template>
@@ -139,6 +179,13 @@ const active = computed(() => samples.value.find(s => s.id === activeId.value))
 const viewMode = ref('slider')
 const slideX = ref(50)
 const noteVisible = ref(false)
+const villages = ref([])
+const lightbox = ref({ visible: false, src: '', title: '' })
+const KIND_CN = { farmland: '农田', orchard: '果园', water: '水体/河涌' }
+const kindLabel = (k) => KIND_CN[k] || k
+function openLightbox(v) {
+  lightbox.value = { visible: true, src: v.mosaic, title: `${kindLabel(v.kind)}${v.name ? ' · ' + v.name : ''}（${v.distanceKm} km）` }
+}
 const mapEl = ref(null)
 const baseId = ref('')
 const mapZoom = ref(15)
@@ -174,12 +221,12 @@ function switchBase(b, isFallback = false) {
   if (!map) return
   if (layer) map.removeLayer(layer)
   tileErrors = 0
-  // maxNativeZoom 限制瓦片请求层级，maxZoom 放开到 19：
-  // Sentinel-2 只有 10 m，但它只是"看得见整片"的背景，
-  // 真正的细节由本地 ImageOverlay（0.27 m）承担，放大后越清晰。
+  // maxNativeZoom 限制真实瓦片层级，maxZoom 放开到 21：
+  // 同源中转的 Esri 瓦片最细到 z19（0.27 m/px，约等于地面 4 m 高度俯瞰），
+  // 再往上是像素级放大，看田垄/树冠/水面纹理已经足够，不会变模糊块。
   layer = L.tileLayer(b.url, {
     maxNativeZoom: b.maxZoom || 19,
-    maxZoom: 19,
+    maxZoom: 21,
     subdomains: b.subdomains || 'abc',
     attribution: b.attribution || ''
   }).addTo(map)
@@ -223,6 +270,16 @@ async function load() {
     } catch (e) { /* 试下一个路径 */ }
   }
   if (!activeId.value && samples.value.length) activeId.value = samples.value[0].id
+  for (const u of [`${SPA_BASE}satellite/villages/index.json`, '/satellite/villages/index.json']) {
+    try {
+      const r = await fetch(u, { cache: 'no-store' })
+      if (r.ok) {
+        const j = await r.json()
+        villages.value = j.sites || []
+        break
+      }
+    } catch (e) { /* 忽略：老版本没有拼接产物 */ }
+  }
   await nextTick()
   initMap()
 }
@@ -230,7 +287,7 @@ async function load() {
 function initMap() {
   if (map || !mapEl.value) return
   const c = doc.value.campus || { lat: 23.142046, lon: 113.440032 }
-  map = L.map(mapEl.value, { center: [c.lat, c.lon], zoom: 15, zoomControl: true, attributionControl: false })
+  map = L.map(mapEl.value, { center: [c.lat, c.lon], zoom: 15, minZoom: 11, maxZoom: 21, zoomControl: true, attributionControl: false })
   const b = currentBase.value || (doc.value.basemaps || [])[0]
   if (b) switchBase(b)
 
@@ -290,7 +347,7 @@ onBeforeUnmount(() => { if (map) { map.remove(); map = null } })
 .sl-sub { margin: 0; font-size: 13px; line-height: 1.7; color: #4b5f53; max-width: 900px; }
 .sl-meta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; font-size: 12px; color: #6b7f71; }
 .sl-hero-side { display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
-.sl-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 12px 0; }
+.sl-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 12px 0; }
 .sl-kpi { background: #fff; border-radius: 10px; padding: 12px 16px; box-shadow: 0 1px 3px rgba(16, 40, 24, .05); }
 .sl-kpi .n { font-size: 24px; font-weight: 700; color: #166534; }
 .sl-kpi .n small { font-size: 12px; color: #6b7f71; margin-left: 2px; }
@@ -334,6 +391,19 @@ onBeforeUnmount(() => { if (map) { map.remove(); map = null } })
 .sl-view-foot { display: flex; flex-wrap: wrap; gap: 16px; font-size: 11px; color: #7c8f84; margin-top: 8px; }
 .sl-view-cap { margin: 8px 2px 0; font-size: 12px; color: #6b7f71; line-height: 1.7; }
 .sl-notes { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.9; color: #3f5a4a; }
+
+.sl-villages { margin-top: 22px; }
+.sl-v-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.sl-v-head h3 { margin: 0; font-size: 16px; color: #1f3d2b; }
+.sl-v-sub { font-size: 12px; color: #7c8f84; }
+.sl-v-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.sl-v-card { margin: 0; border: 1px solid #e3ece6; border-radius: 10px; overflow: hidden; background: #fff; }
+.sl-v-card img { width: 100%; height: 148px; object-fit: cover; display: block; cursor: zoom-in; }
+.sl-v-card figcaption { padding: 8px 10px 10px; font-size: 12px; color: #3f5a4a; line-height: 1.6; }
+.sl-v-card b { color: #166534; }
+.sl-v-meta { display: block; color: #8aa093; font-size: 11px; }
+.sl-lightbox-img { width: 100%; display: block; }
+
 @media (max-width: 1100px) {
   .sl-body { grid-template-columns: 1fr; }
   .sl-kpis { grid-template-columns: repeat(2, 1fr); }

@@ -1,0 +1,277 @@
+{
+  "generatedAt": "2026-12-03 09:20:24",
+  "center": {
+    "lat": 23.142046,
+    "lon": 113.440032,
+    "name": "广州现代信息工程职业技术学院"
+  },
+  "criteria": "OSM landuse=farmland/orchard、natural=water；离校园 12 km 内；同类相距 >=0.5 km",
+  "count": 12,
+  "sites": [
+    {
+      "osmId": "way/972636825",
+      "kind": "farmland",
+      "name": "",
+      "lat": 23.14126,
+      "lon": 113.443605,
+      "distanceKm": 0.38,
+      "mosaic": "/satellite/villages/01_farmland.jpg",
+      "z": 19,
+      "mPerPx": 0.275,
+      "groundWidthM": 351.4,
+      "tilesOk": 25,
+      "tilesBlank": 0,
+      "bbox": {
+        "north": 23.142885569598487,
+        "west": 113.44207763671875,
+        "south": 23.139728585023708,
+        "east": 113.44551086425781
+      },
+      "capturedAt": "2026-12-03 09:17:47",
+      "source": "Esri World Imagery（OSM 地物定位 + 瓦片拼接）"
+    },
+    {
+      "osmId": "way/306265875",
+      "kind": "farmland",
+      "name": "",
+      "lat": 23.156197,
+      "lon": 113.460123,
+      "distanceKm": 2.59,
+      "mosaic": "/satellite/villages/02_farmland.jpg",
+      "z": 19,
+      "mPerPx": 0.275,
+      "groundWidthM": 351.4,
+      "tilesOk": 25,
+      "tilesBlank": 0,
+      "bbox": {
+        "north": 23.1580380604982,
+        "west": 113.45855712890625,
+        "south": 23.1548814328642,
+        "east": 113.46199035644531
+      },
+      "capturedAt": "2026-12-03 09:18:06",
+      "source": "Esri World Imagery（OSM 地物定位 + 瓦片拼接）"
+    },
+    {
+      "osmId": "way/1338042418",
+      "kind": "farmland",
+      "name": "",
+      "lat": 23.11632,
+      "lon": 113.454641,
+      "distanceKm": 3.23,
+      "mosaic": "/satellite/villages/03_farmland.jpg",
+      "z": 19,
+      "mPerPx": 0.275,
+      "groundWidthM": 351.5,
+      "tilesOk": 25,
+      "tilesBlank": 0,
+      "bbox": {
+        "north": 23.11762761192055,
+        "west": 113.45306396484375,
+        "south": 23.11447003284563,
+        "east": 113.45649719238281
+      },
+      "capturedAt": "2026-12-03 09:18:23",
+      "source": "Esri World Imagery（OSM 地物定位 + 瓦片拼接）"
+    },
+    {
+      "osmId": "way/539801808",
+      "kind": "farmland",
+      "name": "",
+      "lat": 23.112346,
+      "lon": 113.414927,
+      "distanceKm": 4.18,
+      "mosaic": "/satellite/villages/04_farmland.jpg",
+      "z": 19,
+      "mPerPx": 0.275,
+      "groundWidthM": 351.5,
+      "tilesOk": 25,
+      "tilesBlank": 0,
+      "bbox": {
+        "north": 23.113838508117123,
+        "west": 113.41323852539062,
+        "south": 23.110680839910458,
+        "east": 113.41667175292969
+      },
+      "capturedAt": "2026-12-03 09:18:35",
+      "source": "Esri World Imagery（OSM 地物定位 + 瓦片拼接）"
+    },
+    {
+      "osmId": "way/1300954682",
+      "kind": "orchard",
+      "name": "",
+      "lat": 23.197743,
+      "lon": 113.429448,
+      "distanceKm": 6.29,
+      "mosaic": "/satellite/villages/05_orchard.jpg",
+      "z": 19,
+      "mPerPx": 0.274,
+      "groundWidthM": 351.3,
+      "tilesOk": 25,
+      "tilesBlank": 0,
+      "bbox": {
+        "north": 23.199067447823463,
+        "west": 113.42765808105469,
+        "south": 23.195911787809496,
+        "east": 113.43109130859375
+      },
+      "capturedAt": "2026-12-03 09:18:44",
+      "source": "Esri World Imagery（OSM 地物定位 + 瓦片拼接）"
+    },
+    {
+      "osmId": "way/313036260",
+      "kind": "orchard",
+      "name": "",
+      "lat": 23.079015,
+      "lon": 113.426957,
+      "distanceKm": 7.14,
+      "mosaic": "/satellite/villages/06_orchard.jpg",
+      "z": 19,
+      "mPerPx": 0.275,
+      "groundWidthM": 351.6,
+      "tilesOk": 25,
+      "tilesBlank": 0,
+      "bbox": {
+        "north": 23.080363447523997,
+        "west": 113.42491149902344,
+        "south": 23.077204992477686,
+        "east": 113.4283447265625
+      },
+      "capturedAt": "2026-12-03 09:18:57",
+      "source": "Esri World Imagery（OSM 地物定位 + 瓦片拼接）"
+    },
+    {
+      "osmId": "way/972550921",
+      "kind": "orchard",
+      "name": "火村果园场",
+      "lat": 23.149072,
+      "lon": 113.515656,
+      "distanceKm": 7.77,
+      "mosaic": "/satellite/villages/07_orchard.jpg",
+      "z": 19,
+      "mPerPx": 0.275,
+      "groundWidthM": 351.4,
+      "tilesOk": 25,
+      "tilesBlank": 0,
+      "bbox": {
+        "north": 23.150462029224087,
+        "west": 113.51417541503906,
+        "south": 23.147305223097145,
+        "east": 113.51760864257812
+      },
+      "capturedAt": "2026-12-03 09:19:05",
+      "source": "Esri World Imagery（OSM 地物定位 + 瓦片拼接）"
+    },
+    {
+      "osmId": "way/501785592",
+      "kind": "orchard",
+      "name": "",
+      "lat": 23.088968,
+      "lon": 113.379755,
+      "distanceKm": 8.53,
+      "mosaic": "/satellite/villages/08_orchard.jpg",
+      "z": 19,
+      "mPerPx": 0.275,
+      "groundWidthM": 351.6,
+      "tilesOk": 25,
+      "tilesBlank": 0,
+      "bbox": {
+        "north": 23.090470005060098,
+        "west": 113.37821960449219,
+        "south": 23.087311787457338,
+        "east": 113.38165283203125
+      },
+      "capturedAt": "2026-12-03 09:19:24",
+      "source": "Esri World Imagery（OSM 地物定位 + 瓦片拼接）"
+    },
+    {
+      "osmId": "way/991680178",
+      "kind": "water",
+      "name": "",
+      "lat": 23.138861,
+      "lon": 113.437952,
+      "distanceKm": 0.41,
+      "mosaic": "/satellite/villages/09_water.jpg",
+      "z": 19,
+      "mPerPx": 0.275,
+      "groundWidthM": 351.4,
+      "tilesOk": 25,
+      "tilesBlank": 0,
+      "bbox": {
+        "north": 23.14035998788611,
+        "west": 113.43589782714844,
+        "south": 23.137202943838744,
+        "east": 113.4393310546875
+      },
+      "capturedAt": "2026-12-03 09:19:33",
+      "source": "Esri World Imagery（OSM 地物定位 + 瓦片拼接）"
+    },
+    {
+      "osmId": "way/1158074746",
+      "kind": "water",
+      "name": "",
+      "lat": 23.132622,
+      "lon": 113.441988,
+      "distanceKm": 1.07,
+      "mosaic": "/satellite/villages/10_water.jpg",
+      "z": 19,
+      "mPerPx": 0.275,
+      "groundWidthM": 351.5,
+      "tilesOk": 25,
+      "tilesBlank": 0,
+      "bbox": {
+        "north": 23.134045825457708,
+        "west": 113.44001770019531,
+        "south": 23.130888632750814,
+        "east": 113.44345092773438
+      },
+      "capturedAt": "2026-12-03 09:19:50",
+      "source": "Esri World Imagery（OSM 地物定位 + 瓦片拼接）"
+    },
+    {
+      "osmId": "way/751233138",
+      "kind": "water",
+      "name": "",
+      "lat": 23.13727,
+      "lon": 113.454009,
+      "distanceKm": 1.52,
+      "mosaic": "/satellite/villages/11_water.jpg",
+      "z": 19,
+      "mPerPx": 0.275,
+      "groundWidthM": 351.4,
+      "tilesOk": 25,
+      "tilesBlank": 0,
+      "bbox": {
+        "north": 23.139097179187704,
+        "west": 113.45237731933594,
+        "south": 23.135940105405933,
+        "east": 113.455810546875
+      },
+      "capturedAt": "2026-12-03 09:20:08",
+      "source": "Esri World Imagery（OSM 地物定位 + 瓦片拼接）"
+    },
+    {
+      "osmId": "way/1363465732",
+      "kind": "water",
+      "name": "",
+      "lat": 23.126999,
+      "lon": 113.439659,
+      "distanceKm": 1.67,
+      "mosaic": "/satellite/villages/12_water.jpg",
+      "z": 19,
+      "mPerPx": 0.275,
+      "groundWidthM": 351.5,
+      "tilesOk": 25,
+      "tilesBlank": 0,
+      "bbox": {
+        "north": 23.128362825075964,
+        "west": 113.43795776367188,
+        "south": 23.12520549860231,
+        "east": 113.44139099121094
+      },
+      "capturedAt": "2026-12-03 09:20:24",
+      "source": "Esri World Imagery（OSM 地物定位 + 瓦片拼接）"
+    }
+  ],
+  "note": "拼接图是卫星真彩色瓦片，不是地面全景相机；地面实景照片仍见 township-photo / panoramas。"
+}

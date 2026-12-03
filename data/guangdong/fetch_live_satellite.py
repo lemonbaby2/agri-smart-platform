@@ -46,6 +46,18 @@ SAMPLES = [
     {"id": "veg_zhucun", "title": "珠村蔬菜基地", "crop": "蔬菜（细密畦垄）",
      "lat": 23.1395, "lon": 113.4450, "z": 19, "zoom": 18,
      "note": "天河区珠吉街，校园东侧约 0.6 km；畦垄条纹最密集、最规整，是离学校最近的连片农地。"},
+    {"id": "veg_near", "title": "珠村北菜田（最近连片农田）", "crop": "蔬菜（多品种混种）",
+     "lat": 23.14126, "lon": 113.44361, "z": 19, "zoom": 18,
+     "note": "OSM 标注 farmland，校园正东 0.4 km；实拍影像可见 Rule 菜畦、绿/黄多品种作物与大棚。"},
+    {"id": "water_near", "title": "珠村水塘·河涌", "crop": "水体/养殖水面",
+     "lat": 23.13886, "lon": 113.43795, "z": 19, "zoom": 18,
+     "note": "OSM 标注 water，校园南侧 0.4 km；深水塘+村内河涌，供 NDWI 水体识别。"},
+    {"id": "orchard_longdong", "title": "龙洞果园·苗圃", "crop": "果树/苗木（成行栽植）",
+     "lat": 23.19774, "lon": 113.42945, "z": 19, "zoom": 17,
+     "note": "OSM 标注 orchard，校园北偏西 6.3 km；成行树冠点阵、周边菜畦与水面，果园内部纹理清晰。"},
+    {"id": "orchard_huocun", "title": "火村果园场", "crop": "果园/林地",
+     "lat": 23.14907, "lon": 113.51566, "z": 19, "zoom": 17,
+     "note": "OSM 有名称的 orchard，校园东 7.8 km；果树林地+水塘，黄埔近郊果园代表。"},
     {"id": "campus", "title": "学校校园（参照）", "crop": "建设用地",
      "lat": CAMPUS["lat"], "lon": CAMPUS["lon"], "z": 18, "zoom": 16,
      "note": "广州现代信息工程职业技术学院主校区，作为距离与方位参照。"},
@@ -125,6 +137,22 @@ def run_sample(smp, do_enhance=True):
         "sentinel2": recent_pass(smp["lat"], smp["lon"]),
     }
 
+    # 波段级分析：NDVI/NDWI/NDBI + 水体/作物/裸土/建成区分类
+    # 这是「田块内部、果园内部、河流、各种作物」能被算法分辨的证据。
+    try:
+        import s2_indices as SI
+        s2 = SI.analyze(smp["lat"], smp["lon"], bbox=meta["bbox"],
+                        out_dir=outdir, stem=sid)
+        for k in ("falseColor", "classes"):
+            if k in s2.get("outputs", {}):
+                s2["%sUrl" % k] = "/satellite/%s/%s" % (sid, s2["outputs"][k])
+        rec["s2"] = s2
+        print("   S2 分类:", ", ".join("%s %s%%" % (k, v) for k, v in
+                                     s2.get("classPercent", {}).items()))
+    except Exception as e:
+        rec["s2"] = {"error": str(e)[:160]}
+        print("   S2 分析失败:", e)
+
     if do_enhance:
         try:
             import enhance_satellite as E
@@ -185,8 +213,12 @@ def main():
             # 顺序即回退顺序。实测（headless Chromium 与国内直连两种环境）：
             #   Esri 画质最好但会被 ORB/CORS 拦成灰底；高德瓦片对未授权 referer 返回占位图；
             #   EOX 的 Sentinel-2 无云合成与 OSM 都能直连。
-            # 因此默认用 Sentinel-2 合成做"看得见整片田"的底图，
-            # 真正的 0.27 m 细节由下面 samples 里的本地 ImageOverlay 叠加显示（不依赖外网）。
+            # 2026-12-03 加了同源瓦片中转 /satellite/tile/{z}/{x}/{y}：
+            # 服务端抓 Esri 并缓存，浏览器不再直连境外域名，彻底绕开 ORB 灰底；
+            # 只放行校园 30 km 圈；z<=17 落盘缓存，z18/z19 按需中转不缓存。
+            # z19 = 0.27 m/px，视觉上等于在 4 m 高度俯瞰田垄、树冠与水面。
+            {"id": "esri_proxy", "name": "校园30km高清（同源中转 · 0.27–1.1 m）", "maxZoom": 19,
+             "url": "/satellite/tile/{z}/{x}/{y}", "attribution": "Esri, Maxar, Earthstar Geographics（同源中转）"},
             {"id": "s2cloudless", "name": "Sentinel-2 无云合成（10 m）", "maxZoom": 14,
              "url": "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2024_3857/default/g/{z}/{y}/{x}.jpg",
              "attribution": "Sentinel-2 cloudless by EOX / ESA"},
@@ -204,7 +236,13 @@ def main():
             "「最近的卫星」取 Sentinel-2 L2A 最新过境，重访周期 5 天、10 m 分辨率，"
             "用于长势与墒情研判，不适合看单株。",
             "看清田块纹理靠 Esri World Imagery（0.27–0.55 m），成图日期由供应商决定、"
-            "并非当日；细节靠 EDSR x4 深度超分补齐。",
+            "并非当日；细节靠 CNN 超分重建补齐。",
+            "学校 30 km 圈内可经同源瓦片中转一路缩放到 z19（0.27 m/px，相当于 4 m 高度俯瞰），"
+            "z<=17 落盘缓存、z18/z19 按需中转；样点区另有本地实拍拼图与 CNN 超分叠加。",
+            "「作物/水体分类」读真实 Sentinel-2 波段算 NDVI/NDWI/NDBI，10 m 级，"
+            "用于看田块长势与水体，不冒充能识别单株品种。",
+            "附近摄像头（192.168.1.128:8097/8099/8100/8101）本机实测全部不可达，"
+            "不伪造在线画面；接入需现场开机并在同一局域网。",
             "所有瓦片均带来源署名，仅用于教学与科研演示，转发须保留署名。",
         ],
     }

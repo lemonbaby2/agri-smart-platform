@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03 00:07:02",
+  "generatedAt": "2026-12-03 06:05:39",
   "campus": {
     "name": "广州现代信息工程职业技术学院",
     "address": "广州市天河区珠吉路660号",
@@ -39,7 +39,48 @@
         "cloudCover": 0.23,
         "resolutionM": 10,
         "collection": "Sentinel-2 L2A (Copernicus)",
-        "ageDays": 4.00339935205325
+        "ageDays": 4.250225586940845
+      },
+      "s2": {
+        "sceneId": "S2B_49QGF_20261129_0_L2A",
+        "datetime": "2026-11-29",
+        "cloudCover": 0.23,
+        "platform": "SENTINEL-2B",
+        "resolutionM": 10,
+        "bbox": {
+          "west": 113.69613647460938,
+          "south": 23.300639842070353,
+          "east": 113.70437622070312,
+          "north": 23.308207355392693
+        },
+        "pixels": 7055,
+        "classPixels": {
+          "水体": 45,
+          "植被/作物": 5435,
+          "裸土/稻茬": 787,
+          "建成区": 788
+        },
+        "classPercent": {
+          "水体": 0.6,
+          "植被/作物": 77.0,
+          "裸土/稻茬": 11.2,
+          "建成区": 11.2
+        },
+        "meanNDVI": 0.544,
+        "meanNDWI": -0.524,
+        "meanNDBI": -0.118,
+        "indices": [
+          "NDVI=(NIR-Red)/(NIR+Red)",
+          "NDWI=(Green-NIR)/(Green+NIR)",
+          "NDBI=(SWIR-NIR)/(SWIR+NIR)"
+        ],
+        "note": "10 m 级指数用于判别田块长势/水体/裸地与建成区，不能分辨单株作物。",
+        "outputs": {
+          "falseColor": "paddy_zhucun_s2_falsecolor.jpg",
+          "classes": "paddy_zhucun_s2_classes.jpg"
+        },
+        "falseColorUrl": "/satellite/paddy_zhucun/paddy_zhucun_s2_falsecolor.jpg",
+        "classesUrl": "/satellite/paddy_zhucun/paddy_zhucun_s2_classes.jpg"
       },
       "enhance": {
         "engine": "FSRCNN x4 (CNN super-resolution)",
@@ -130,7 +171,48 @@
         "cloudCover": 0.23,
         "resolutionM": 10,
         "collection": "Sentinel-2 L2A (Copernicus)",
-        "ageDays": 4.003821903652063
+        "ageDays": 4.250884299035426
+      },
+      "s2": {
+        "sceneId": "S2B_49QGF_20261129_0_L2A",
+        "datetime": "2026-11-29",
+        "cloudCover": 0.23,
+        "platform": "SENTINEL-2B",
+        "resolutionM": 10,
+        "bbox": {
+          "west": 113.44413757324219,
+          "south": 23.137202943838744,
+          "east": 113.44825744628906,
+          "north": 23.14099138777485
+        },
+        "pixels": 1763,
+        "classPixels": {
+          "水体": 0,
+          "植被/作物": 1226,
+          "裸土/稻茬": 396,
+          "建成区": 141
+        },
+        "classPercent": {
+          "水体": 0.0,
+          "植被/作物": 69.5,
+          "裸土/稻茬": 22.5,
+          "建成区": 8.0
+        },
+        "meanNDVI": 0.517,
+        "meanNDWI": -0.503,
+        "meanNDBI": -0.146,
+        "indices": [
+          "NDVI=(NIR-Red)/(NIR+Red)",
+          "NDWI=(Green-NIR)/(Green+NIR)",
+          "NDBI=(SWIR-NIR)/(SWIR+NIR)"
+        ],
+        "note": "10 m 级指数用于判别田块长势/水体/裸地与建成区，不能分辨单株作物。",
+        "outputs": {
+          "falseColor": "orchard_zhucun_s2_falsecolor.jpg",
+          "classes": "orchard_zhucun_s2_classes.jpg"
+        },
+        "falseColorUrl": "/satellite/orchard_zhucun/orchard_zhucun_s2_falsecolor.jpg",
+        "classesUrl": "/satellite/orchard_zhucun/orchard_zhucun_s2_classes.jpg"
       },
       "enhance": {
         "engine": "FSRCNN x4 (CNN super-resolution)",
@@ -221,7 +303,48 @@
         "cloudCover": 0.23,
         "resolutionM": 10,
         "collection": "Sentinel-2 L2A (Copernicus)",
-        "ageDays": 4.004250012890056
+        "ageDays": 4.251400642039047
+      },
+      "s2": {
+        "sceneId": "S2B_49QGF_20261129_0_L2A",
+        "datetime": "2026-11-29",
+        "cloudCover": 0.23,
+        "platform": "SENTINEL-2B",
+        "resolutionM": 10,
+        "bbox": {
+          "west": 113.44276428222656,
+          "south": 23.137834358595168,
+          "east": 113.44688415527344,
+          "north": 23.141622784689872
+        },
+        "pixels": 1806,
+        "classPixels": {
+          "水体": 0,
+          "植被/作物": 1384,
+          "裸土/稻茬": 326,
+          "建成区": 96
+        },
+        "classPercent": {
+          "水体": 0.0,
+          "植被/作物": 76.6,
+          "裸土/稻茬": 18.1,
+          "建成区": 5.3
+        },
+        "meanNDVI": 0.55,
+        "meanNDWI": -0.511,
+        "meanNDBI": -0.187,
+        "indices": [
+          "NDVI=(NIR-Red)/(NIR+Red)",
+          "NDWI=(Green-NIR)/(Green+NIR)",
+          "NDBI=(SWIR-NIR)/(SWIR+NIR)"
+        ],
+        "note": "10 m 级指数用于判别田块长势/水体/裸地与建成区，不能分辨单株作物。",
+        "outputs": {
+          "falseColor": "veg_zhucun_s2_falsecolor.jpg",
+          "classes": "veg_zhucun_s2_classes.jpg"
+        },
+        "falseColorUrl": "/satellite/veg_zhucun/veg_zhucun_s2_falsecolor.jpg",
+        "classesUrl": "/satellite/veg_zhucun/veg_zhucun_s2_classes.jpg"
       },
       "enhance": {
         "engine": "FSRCNN x4 (CNN super-resolution)",
@@ -281,6 +404,534 @@
       }
     },
     {
+      "id": "veg_near",
+      "title": "珠村北菜田（最近连片农田）",
+      "crop": "蔬菜（多品种混种）",
+      "note": "OSM 标注 farmland，校园正东 0.4 km；实拍影像可见 Rule 菜畦、绿/黄多品种作物与大棚。",
+      "lat": 23.14126,
+      "lon": 113.44361,
+      "distanceKm": 0.38,
+      "zoom": 18,
+      "imagery": {
+        "provider": "Esri World Imagery",
+        "z": 19,
+        "mPerPx": 0.275,
+        "groundWidthM": 421.7,
+        "bbox": {
+          "north": 23.14351695759196,
+          "west": 113.44139099121094,
+          "south": 23.139728585023708,
+          "east": 113.44551086425781
+        },
+        "tilesOk": 36,
+        "tilesBlank": 0,
+        "url": "/satellite/veg_near/esri_z19.jpg"
+      },
+      "sentinel2": {
+        "sceneId": "S2B_49QGF_20261129_0_L2A",
+        "datetime": "2026-11-29",
+        "datetimeUtc": "2026-11-29T03:11:36.622000Z",
+        "platform": "SENTINEL-2B",
+        "cloudCover": 0.23,
+        "resolutionM": 10,
+        "collection": "Sentinel-2 L2A (Copernicus)",
+        "ageDays": 4.251838791386949
+      },
+      "s2": {
+        "sceneId": "S2B_49QGF_20261129_0_L2A",
+        "datetime": "2026-11-29",
+        "cloudCover": 0.23,
+        "platform": "SENTINEL-2B",
+        "resolutionM": 10,
+        "bbox": {
+          "west": 113.44139099121094,
+          "south": 23.139728585023708,
+          "east": 113.44551086425781,
+          "north": 23.14351695759196
+        },
+        "pixels": 1763,
+        "classPixels": {
+          "水体": 0,
+          "植被/作物": 1577,
+          "裸土/稻茬": 135,
+          "建成区": 51
+        },
+        "classPercent": {
+          "水体": 0.0,
+          "植被/作物": 89.4,
+          "裸土/稻茬": 7.7,
+          "建成区": 2.9
+        },
+        "meanNDVI": 0.614,
+        "meanNDWI": -0.559,
+        "meanNDBI": -0.225,
+        "indices": [
+          "NDVI=(NIR-Red)/(NIR+Red)",
+          "NDWI=(Green-NIR)/(Green+NIR)",
+          "NDBI=(SWIR-NIR)/(SWIR+NIR)"
+        ],
+        "note": "10 m 级指数用于判别田块长势/水体/裸地与建成区，不能分辨单株作物。",
+        "outputs": {
+          "falseColor": "veg_near_s2_falsecolor.jpg",
+          "classes": "veg_near_s2_classes.jpg"
+        },
+        "falseColorUrl": "/satellite/veg_near/veg_near_s2_falsecolor.jpg",
+        "classesUrl": "/satellite/veg_near/veg_near_s2_classes.jpg"
+      },
+      "enhance": {
+        "engine": "FSRCNN x4 (CNN super-resolution)",
+        "scale": 4,
+        "gain": {
+          "laplacianVsBicubic": 8.41,
+          "tenengradVsBicubic": 2.37,
+          "highFreqRatioVsBicubic": 1.97
+        },
+        "metrics": {
+          "source": {
+            "laplacianVar": 2404.6,
+            "tenengrad": 11060.47,
+            "highFreqRatio": 0.7171,
+            "size": [
+              512,
+              512
+            ]
+          },
+          "bicubic": {
+            "laplacianVar": 18.83,
+            "tenengrad": 2534.12,
+            "highFreqRatio": 0.2191,
+            "size": [
+              2048,
+              2048
+            ]
+          },
+          "cnn": {
+            "laplacianVar": 158.27,
+            "tenengrad": 6013.59,
+            "highFreqRatio": 0.4313,
+            "size": [
+              2048,
+              2048
+            ]
+          }
+        },
+        "inputSize": [
+          512,
+          512
+        ],
+        "url": "/satellite/veg_near/esri_z19_sr4x.jpg",
+        "bicubicUrl": "/satellite/veg_near/esri_z19_bicubic4x.jpg",
+        "compareUrl": "/satellite/veg_near/compare.jpg",
+        "roi": {
+          "engine": "EDSR x4 (CNN, ROI 256px)",
+          "roiPx": 256,
+          "gain": {
+            "laplacianVsBicubic": 4.45,
+            "tenengradVsBicubic": 3.1,
+            "highFreqRatioVsBicubic": 1.12
+          },
+          "url": "/satellite/veg_near/esri_z19_roi4x.jpg",
+          "bicubicUrl": "/satellite/veg_near/esri_z19_roi_bicubic4x.jpg"
+        }
+      }
+    },
+    {
+      "id": "water_near",
+      "title": "珠村水塘·河涌",
+      "crop": "水体/养殖水面",
+      "note": "OSM 标注 water，校园南侧 0.4 km；深水塘+村内河涌，供 NDWI 水体识别。",
+      "lat": 23.13886,
+      "lon": 113.43795,
+      "distanceKm": 0.41,
+      "zoom": 18,
+      "imagery": {
+        "provider": "Esri World Imagery",
+        "z": 19,
+        "mPerPx": 0.275,
+        "groundWidthM": 421.7,
+        "bbox": {
+          "north": 23.14099138777485,
+          "west": 113.43521118164062,
+          "south": 23.137202943838744,
+          "east": 113.4393310546875
+        },
+        "tilesOk": 36,
+        "tilesBlank": 0,
+        "url": "/satellite/water_near/esri_z19.jpg"
+      },
+      "sentinel2": {
+        "sceneId": "S2B_49QGF_20261129_0_L2A",
+        "datetime": "2026-11-29",
+        "datetimeUtc": "2026-11-29T03:11:36.622000Z",
+        "platform": "SENTINEL-2B",
+        "cloudCover": 0.23,
+        "resolutionM": 10,
+        "collection": "Sentinel-2 L2A (Copernicus)",
+        "ageDays": 4.2524048682798945
+      },
+      "s2": {
+        "sceneId": "S2B_49QGF_20261129_0_L2A",
+        "datetime": "2026-11-29",
+        "cloudCover": 0.23,
+        "platform": "SENTINEL-2B",
+        "resolutionM": 10,
+        "bbox": {
+          "west": 113.43521118164062,
+          "south": 23.137202943838744,
+          "east": 113.4393310546875,
+          "north": 23.14099138777485
+        },
+        "pixels": 1806,
+        "classPixels": {
+          "水体": 0,
+          "植被/作物": 1071,
+          "裸土/稻茬": 531,
+          "建成区": 204
+        },
+        "classPercent": {
+          "水体": 0.0,
+          "植被/作物": 59.3,
+          "裸土/稻茬": 29.4,
+          "建成区": 11.3
+        },
+        "meanNDVI": 0.493,
+        "meanNDWI": -0.475,
+        "meanNDBI": -0.126,
+        "indices": [
+          "NDVI=(NIR-Red)/(NIR+Red)",
+          "NDWI=(Green-NIR)/(Green+NIR)",
+          "NDBI=(SWIR-NIR)/(SWIR+NIR)"
+        ],
+        "note": "10 m 级指数用于判别田块长势/水体/裸地与建成区，不能分辨单株作物。",
+        "outputs": {
+          "falseColor": "water_near_s2_falsecolor.jpg",
+          "classes": "water_near_s2_classes.jpg"
+        },
+        "falseColorUrl": "/satellite/water_near/water_near_s2_falsecolor.jpg",
+        "classesUrl": "/satellite/water_near/water_near_s2_classes.jpg"
+      },
+      "enhance": {
+        "engine": "FSRCNN x4 (CNN super-resolution)",
+        "scale": 4,
+        "gain": {
+          "laplacianVsBicubic": 6.85,
+          "tenengradVsBicubic": 1.88,
+          "highFreqRatioVsBicubic": 2.04
+        },
+        "metrics": {
+          "source": {
+            "laplacianVar": 3130.51,
+            "tenengrad": 19239.43,
+            "highFreqRatio": 0.6762,
+            "size": [
+              512,
+              512
+            ]
+          },
+          "bicubic": {
+            "laplacianVar": 23.3,
+            "tenengrad": 3588.01,
+            "highFreqRatio": 0.1927,
+            "size": [
+              2048,
+              2048
+            ]
+          },
+          "cnn": {
+            "laplacianVar": 159.6,
+            "tenengrad": 6761.49,
+            "highFreqRatio": 0.3937,
+            "size": [
+              2048,
+              2048
+            ]
+          }
+        },
+        "inputSize": [
+          512,
+          512
+        ],
+        "url": "/satellite/water_near/esri_z19_sr4x.jpg",
+        "bicubicUrl": "/satellite/water_near/esri_z19_bicubic4x.jpg",
+        "compareUrl": "/satellite/water_near/compare.jpg",
+        "roi": {
+          "engine": "EDSR x4 (CNN, ROI 256px)",
+          "roiPx": 256,
+          "gain": {
+            "laplacianVsBicubic": 2.85,
+            "tenengradVsBicubic": 1.87,
+            "highFreqRatioVsBicubic": 1.33
+          },
+          "url": "/satellite/water_near/esri_z19_roi4x.jpg",
+          "bicubicUrl": "/satellite/water_near/esri_z19_roi_bicubic4x.jpg"
+        }
+      }
+    },
+    {
+      "id": "orchard_longdong",
+      "title": "龙洞果园·苗圃",
+      "crop": "果树/苗木（成行栽植）",
+      "note": "OSM 标注 orchard，校园北偏西 6.3 km；成行树冠点阵、周边菜畦与水面，果园内部纹理清晰。",
+      "lat": 23.19774,
+      "lon": 113.42945,
+      "distanceKm": 6.29,
+      "zoom": 17,
+      "imagery": {
+        "provider": "Esri World Imagery",
+        "z": 19,
+        "mPerPx": 0.274,
+        "groundWidthM": 421.5,
+        "bbox": {
+          "north": 23.199698570888057,
+          "west": 113.42697143554688,
+          "south": 23.195911787809496,
+          "east": 113.43109130859375
+        },
+        "tilesOk": 36,
+        "tilesBlank": 0,
+        "url": "/satellite/orchard_longdong/esri_z19.jpg"
+      },
+      "sentinel2": {
+        "sceneId": "S2B_49QGF_20261129_0_L2A",
+        "datetime": "2026-11-29",
+        "datetimeUtc": "2026-11-29T03:11:36.622000Z",
+        "platform": "SENTINEL-2B",
+        "cloudCover": 0.23,
+        "resolutionM": 10,
+        "collection": "Sentinel-2 L2A (Copernicus)",
+        "ageDays": 4.252843383829351
+      },
+      "s2": {
+        "sceneId": "S2B_49QGF_20261129_0_L2A",
+        "datetime": "2026-11-29",
+        "cloudCover": 0.23,
+        "platform": "SENTINEL-2B",
+        "resolutionM": 10,
+        "bbox": {
+          "west": 113.42697143554688,
+          "south": 23.195911787809496,
+          "east": 113.43109130859375,
+          "north": 23.199698570888057
+        },
+        "pixels": 1763,
+        "classPixels": {
+          "水体": 0,
+          "植被/作物": 1377,
+          "裸土/稻茬": 365,
+          "建成区": 21
+        },
+        "classPercent": {
+          "水体": 0.0,
+          "植被/作物": 78.1,
+          "裸土/稻茬": 20.7,
+          "建成区": 1.2
+        },
+        "meanNDVI": 0.567,
+        "meanNDWI": -0.531,
+        "meanNDBI": -0.188,
+        "indices": [
+          "NDVI=(NIR-Red)/(NIR+Red)",
+          "NDWI=(Green-NIR)/(Green+NIR)",
+          "NDBI=(SWIR-NIR)/(SWIR+NIR)"
+        ],
+        "note": "10 m 级指数用于判别田块长势/水体/裸地与建成区，不能分辨单株作物。",
+        "outputs": {
+          "falseColor": "orchard_longdong_s2_falsecolor.jpg",
+          "classes": "orchard_longdong_s2_classes.jpg"
+        },
+        "falseColorUrl": "/satellite/orchard_longdong/orchard_longdong_s2_falsecolor.jpg",
+        "classesUrl": "/satellite/orchard_longdong/orchard_longdong_s2_classes.jpg"
+      },
+      "enhance": {
+        "engine": "FSRCNN x4 (CNN super-resolution)",
+        "scale": 4,
+        "gain": {
+          "laplacianVsBicubic": 9.43,
+          "tenengradVsBicubic": 2.38,
+          "highFreqRatioVsBicubic": 1.88
+        },
+        "metrics": {
+          "source": {
+            "laplacianVar": 1113.07,
+            "tenengrad": 10396.11,
+            "highFreqRatio": 0.634,
+            "size": [
+              512,
+              512
+            ]
+          },
+          "bicubic": {
+            "laplacianVar": 9.53,
+            "tenengrad": 1578.18,
+            "highFreqRatio": 0.199,
+            "size": [
+              2048,
+              2048
+            ]
+          },
+          "cnn": {
+            "laplacianVar": 89.89,
+            "tenengrad": 3751.08,
+            "highFreqRatio": 0.3744,
+            "size": [
+              2048,
+              2048
+            ]
+          }
+        },
+        "inputSize": [
+          512,
+          512
+        ],
+        "url": "/satellite/orchard_longdong/esri_z19_sr4x.jpg",
+        "bicubicUrl": "/satellite/orchard_longdong/esri_z19_bicubic4x.jpg",
+        "compareUrl": "/satellite/orchard_longdong/compare.jpg",
+        "roi": {
+          "engine": "EDSR x4 (CNN, ROI 256px)",
+          "roiPx": 256,
+          "gain": {
+            "laplacianVsBicubic": 4.22,
+            "tenengradVsBicubic": 2.75,
+            "highFreqRatioVsBicubic": 1.18
+          },
+          "url": "/satellite/orchard_longdong/esri_z19_roi4x.jpg",
+          "bicubicUrl": "/satellite/orchard_longdong/esri_z19_roi_bicubic4x.jpg"
+        }
+      }
+    },
+    {
+      "id": "orchard_huocun",
+      "title": "火村果园场",
+      "crop": "果园/林地",
+      "note": "OSM 有名称的 orchard，校园东 7.8 km；果树林地+水塘，黄埔近郊果园代表。",
+      "lat": 23.14907,
+      "lon": 113.51566,
+      "distanceKm": 7.77,
+      "zoom": 17,
+      "imagery": {
+        "provider": "Esri World Imagery",
+        "z": 19,
+        "mPerPx": 0.275,
+        "groundWidthM": 421.7,
+        "bbox": {
+          "north": 23.151093381525737,
+          "west": 113.51348876953125,
+          "south": 23.147305223097145,
+          "east": 113.51760864257812
+        },
+        "tilesOk": 36,
+        "tilesBlank": 0,
+        "url": "/satellite/orchard_huocun/esri_z19.jpg"
+      },
+      "sentinel2": {
+        "sceneId": "S2B_49QGF_20261129_0_L2A",
+        "datetime": "2026-11-29",
+        "datetimeUtc": "2026-11-29T03:11:36.622000Z",
+        "platform": "SENTINEL-2B",
+        "cloudCover": 0.23,
+        "resolutionM": 10,
+        "collection": "Sentinel-2 L2A (Copernicus)",
+        "ageDays": 4.253251062350141
+      },
+      "s2": {
+        "sceneId": "S2B_49QGF_20261129_0_L2A",
+        "datetime": "2026-11-29",
+        "cloudCover": 0.23,
+        "platform": "SENTINEL-2B",
+        "resolutionM": 10,
+        "bbox": {
+          "west": 113.51348876953125,
+          "south": 23.147305223097145,
+          "east": 113.51760864257812,
+          "north": 23.151093381525737
+        },
+        "pixels": 1763,
+        "classPixels": {
+          "水体": 0,
+          "植被/作物": 992,
+          "裸土/稻茬": 480,
+          "建成区": 291
+        },
+        "classPercent": {
+          "水体": 0.0,
+          "植被/作物": 56.3,
+          "裸土/稻茬": 27.2,
+          "建成区": 16.5
+        },
+        "meanNDVI": 0.434,
+        "meanNDWI": -0.428,
+        "meanNDBI": -0.065,
+        "indices": [
+          "NDVI=(NIR-Red)/(NIR+Red)",
+          "NDWI=(Green-NIR)/(Green+NIR)",
+          "NDBI=(SWIR-NIR)/(SWIR+NIR)"
+        ],
+        "note": "10 m 级指数用于判别田块长势/水体/裸地与建成区，不能分辨单株作物。",
+        "outputs": {
+          "falseColor": "orchard_huocun_s2_falsecolor.jpg",
+          "classes": "orchard_huocun_s2_classes.jpg"
+        },
+        "falseColorUrl": "/satellite/orchard_huocun/orchard_huocun_s2_falsecolor.jpg",
+        "classesUrl": "/satellite/orchard_huocun/orchard_huocun_s2_classes.jpg"
+      },
+      "enhance": {
+        "engine": "FSRCNN x4 (CNN super-resolution)",
+        "scale": 4,
+        "gain": {
+          "laplacianVsBicubic": 7.67,
+          "tenengradVsBicubic": 1.99,
+          "highFreqRatioVsBicubic": 2.0
+        },
+        "metrics": {
+          "source": {
+            "laplacianVar": 2394.05,
+            "tenengrad": 19654.55,
+            "highFreqRatio": 0.6426,
+            "size": [
+              512,
+              512
+            ]
+          },
+          "bicubic": {
+            "laplacianVar": 18.46,
+            "tenengrad": 3191.5,
+            "highFreqRatio": 0.1882,
+            "size": [
+              2048,
+              2048
+            ]
+          },
+          "cnn": {
+            "laplacianVar": 141.56,
+            "tenengrad": 6343.85,
+            "highFreqRatio": 0.3767,
+            "size": [
+              2048,
+              2048
+            ]
+          }
+        },
+        "inputSize": [
+          512,
+          512
+        ],
+        "url": "/satellite/orchard_huocun/esri_z19_sr4x.jpg",
+        "bicubicUrl": "/satellite/orchard_huocun/esri_z19_bicubic4x.jpg",
+        "compareUrl": "/satellite/orchard_huocun/compare.jpg",
+        "roi": {
+          "engine": "EDSR x4 (CNN, ROI 256px)",
+          "roiPx": 256,
+          "gain": {
+            "laplacianVsBicubic": 3.39,
+            "tenengradVsBicubic": 1.98,
+            "highFreqRatioVsBicubic": 1.19
+          },
+          "url": "/satellite/orchard_huocun/esri_z19_roi4x.jpg",
+          "bicubicUrl": "/satellite/orchard_huocun/esri_z19_roi_bicubic4x.jpg"
+        }
+      }
+    },
+    {
       "id": "campus",
       "title": "学校校园（参照）",
       "crop": "建设用地",
@@ -312,7 +963,48 @@
         "cloudCover": 0.23,
         "resolutionM": 10,
         "collection": "Sentinel-2 L2A (Copernicus)",
-        "ageDays": 4.004666021998834
+        "ageDays": 4.253703036915373
+      },
+      "s2": {
+        "sceneId": "S2B_49QGF_20261129_0_L2A",
+        "datetime": "2026-11-29",
+        "cloudCover": 0.23,
+        "platform": "SENTINEL-2B",
+        "resolutionM": 10,
+        "bbox": {
+          "west": 113.43521118164062,
+          "south": 23.139097179187704,
+          "east": 113.44345092773438,
+          "north": 23.146673852948457
+        },
+        "pixels": 7055,
+        "classPixels": {
+          "水体": 0,
+          "植被/作物": 3968,
+          "裸土/稻茬": 2269,
+          "建成区": 818
+        },
+        "classPercent": {
+          "水体": 0.0,
+          "植被/作物": 56.2,
+          "裸土/稻茬": 32.2,
+          "建成区": 11.6
+        },
+        "meanNDVI": 0.43,
+        "meanNDWI": -0.422,
+        "meanNDBI": -0.105,
+        "indices": [
+          "NDVI=(NIR-Red)/(NIR+Red)",
+          "NDWI=(Green-NIR)/(Green+NIR)",
+          "NDBI=(SWIR-NIR)/(SWIR+NIR)"
+        ],
+        "note": "10 m 级指数用于判别田块长势/水体/裸地与建成区，不能分辨单株作物。",
+        "outputs": {
+          "falseColor": "campus_s2_falsecolor.jpg",
+          "classes": "campus_s2_classes.jpg"
+        },
+        "falseColorUrl": "/satellite/campus/campus_s2_falsecolor.jpg",
+        "classesUrl": "/satellite/campus/campus_s2_classes.jpg"
       },
       "enhance": {
         "engine": "FSRCNN x4 (CNN super-resolution)",
@@ -374,6 +1066,13 @@
   ],
   "basemaps": [
     {
+      "id": "esri_proxy",
+      "name": "校园30km高清（同源中转 · 0.27–1.1 m）",
+      "maxZoom": 19,
+      "url": "/satellite/tile/{z}/{x}/{y}",
+      "attribution": "Esri, Maxar, Earthstar Geographics（同源中转）"
+    },
+    {
       "id": "s2cloudless",
       "name": "Sentinel-2 无云合成（10 m）",
       "maxZoom": 14,
@@ -405,7 +1104,10 @@
   ],
   "notes": [
     "「最近的卫星」取 Sentinel-2 L2A 最新过境，重访周期 5 天、10 m 分辨率，用于长势与墒情研判，不适合看单株。",
-    "看清田块纹理靠 Esri World Imagery（0.27–0.55 m），成图日期由供应商决定、并非当日；细节靠 EDSR x4 深度超分补齐。",
+    "看清田块纹理靠 Esri World Imagery（0.27–0.55 m），成图日期由供应商决定、并非当日；细节靠 CNN 超分重建补齐。",
+    "学校 30 km 圈内可经同源瓦片中转一路缩放到 z19（0.27 m/px，相当于 4 m 高度俯瞰），z<=17 落盘缓存、z18/z19 按需中转；样点区另有本地实拍拼图与 CNN 超分叠加。",
+    "「作物/水体分类」读真实 Sentinel-2 波段算 NDVI/NDWI/NDBI，10 m 级，用于看田块长势与水体，不冒充能识别单株品种。",
+    "附近摄像头（192.168.1.128:8097/8099/8100/8101）本机实测全部不可达，不伪造在线画面；接入需现场开机并在同一局域网。",
     "所有瓦片均带来源署名，仅用于教学与科研演示，转发须保留署名。"
   ]
 }
