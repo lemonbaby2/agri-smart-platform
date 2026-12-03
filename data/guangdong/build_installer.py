@@ -30,10 +30,11 @@ MANIFEST = INSTALLER_DIR / "latest.json"
 STAGING = ROOT / "dist_build"
 
 ISCC_CANDIDATES = [
+    # C:\InnoSetup 是本机最早那份带中文语言包的便携安装，优先用
+    Path(r"C:\InnoSetup\ISCC.exe"),
     Path(r"C:\Users\Administrator\AppData\Local\Programs\Inno Setup 6\ISCC.exe"),
     Path(r"C:\Program Files (x86)\Inno Setup 6\ISCC.exe"),
     Path(r"C:\Program Files\Inno Setup 6\ISCC.exe"),
-    Path(r"C:\InnoSetup\ISCC.exe"),
 ]
 
 

@@ -37,7 +37,9 @@ def osm_features(radius=12000):
          'nwr["landuse"="farmland"](around:%d,%s,%s);'
          'nwr["landuse"="orchard"](around:%d,%s,%s);'
          'nwr["natural"="water"](around:%d,%s,%s);'
+         'nwr["waterway"~"river|stream|canal"](around:%d,%s,%s);'
          ');out center tags;' % (radius, CAMPUS[0], CAMPUS[1],
+                                 radius, CAMPUS[0], CAMPUS[1],
                                  radius, CAMPUS[0], CAMPUS[1],
                                  radius, CAMPUS[0], CAMPUS[1]))
     req = urllib.request.Request(OVERPASS, data=q.encode("utf-8"),
@@ -49,9 +51,14 @@ def osm_features(radius=12000):
         if not c.get("lat") or not c.get("lon"):
             continue
         t = e.get("tags", {})
+        kind = t.get("landuse") or t.get("natural")
+        if not kind and t.get("waterway"):
+            # 河道/涌单独归类：水体面（池塘）与线状河道在图上观感差别很大，
+            # 用户要的是"农田果园内部的河流"，所以把 waterway 单独选点。
+            kind = "river"
         feats.append({
             "osmId": "%s/%s" % (e["type"], e["id"]),
-            "kind": t.get("landuse") or t.get("natural"),
+            "kind": kind,
             "name": t.get("name") or "",
             "lat": round(c["lat"], 6), "lon": round(c["lon"], 6),
             "distanceKm": haversine(*CAMPUS, c["lat"], c["lon"]),
@@ -61,10 +68,15 @@ def osm_features(radius=12000):
 
 
 def pick(feats, per_kind=4, max_km=12):
-    """每种地物取最近的若干处，且互相间隔 >=0.5 km，避免重复拍同一块地。"""
+    """每种地物取最近的若干处，且互相间隔 >=0.5 km，避免重复拍同一块地。
+
+    河道（river）优先于面状水体（water）：用户要能看见"田边那条涌"，
+    面状池塘只补两处，避免整屏都是城中村的鱼塘。
+    """
     picked = []
-    for kind in ("farmland", "orchard", "water"):
+    for kind in ("farmland", "orchard", "river", "water"):
         n = 0
+        limit = per_kind if kind != "water" else 2
         for f in feats:
             if f["kind"] != kind or f["distanceKm"] > max_km:
                 continue
@@ -73,7 +85,7 @@ def pick(feats, per_kind=4, max_km=12):
                 continue
             picked.append(dict(f))
             n += 1
-            if n >= per_kind:
+            if n >= limit:
                 break
     return picked
 
@@ -106,7 +118,7 @@ def main():
     doc = {
         "generatedAt": time.strftime("%Y-%m-%d %H:%M:%S"),
         "center": {"lat": CAMPUS[0], "lon": CAMPUS[1], "name": "广州现代信息工程职业技术学院"},
-        "criteria": "OSM landuse=farmland/orchard、natural=water；离校园 12 km 内；同类相距 >=0.5 km",
+        "criteria": "OSM landuse=farmland/orchard、natural=water、waterway=river/stream/canal；离校园 12 km 内；同类相距 >=0.5 km",
         "count": len(recs),
         "sites": recs,
         "note": "拼接图是卫星真彩色瓦片，不是地面全景相机；地面实景照片仍见 township-photo / panoramas。",

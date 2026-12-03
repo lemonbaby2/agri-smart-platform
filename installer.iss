@@ -4,7 +4,7 @@
 ; ============================================================
 
 #define MyAppName "帮帮农智慧农业平台"
-#define MyAppVersion "1.0.14"
+#define MyAppVersion "1.0.16"
 #define MyAppPublisher "帮帮农智慧农业平台"
 #define MyAppDesc "作物生长状态与病虫害智能诊断系统"
 
@@ -52,8 +52,18 @@ CloseApplications=yes
 CloseApplicationsFilter=pythonw.exe,python.exe,java.exe,mysqld.exe,QtWebEngineProcess.exe,*.dll,*.pyd,*.jar
 RestartApplications=no
 
+; 中文语言包是 Inno 的"非官方翻译"，官方安装程序默认不带。
+; 本机曾因重装 Inno Setup 丢掉这个文件导致编译失败，所以这里做回退：
+; 仓库内 assets\inno\ChineseSimplified.isl 存在就用中文，
+; 否则退回官方 Default.isl（英文界面），保证每日安装包一定能编出来。
+#if FileExists(AddBackslash(SourcePath) + "assets\inno\ChineseSimplified.isl")
+#define LangFile "assets\inno\ChineseSimplified.isl"
+#else
+#define LangFile "compiler:Default.isl"
+#endif
+
 [Languages]
-Name: "chs"; MessagesFile: "compiler:Languages\ChineseSimplified.isl"
+Name: "chs"; MessagesFile: "{#LangFile}"
 
 [Tasks]
 Name: "desktopicon"; Description: "创建桌面快捷方式"; GroupDescription: "附加任务："

@@ -181,7 +181,7 @@ const slideX = ref(50)
 const noteVisible = ref(false)
 const villages = ref([])
 const lightbox = ref({ visible: false, src: '', title: '' })
-const KIND_CN = { farmland: '农田', orchard: '果园', water: '水体/河涌' }
+const KIND_CN = { farmland: '农田', orchard: '果园', water: '水体/鱼塘', river: '河道/涌' }
 const kindLabel = (k) => KIND_CN[k] || k
 function openLightbox(v) {
   lightbox.value = { visible: true, src: v.mosaic, title: `${kindLabel(v.kind)}${v.name ? ' · ' + v.name : ''}（${v.distanceKm} km）` }

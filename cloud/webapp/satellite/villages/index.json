@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-03 09:20:24",
+  "generatedAt": "2026-12-03 09:43:15",
   "center": {
     "lat": 23.142046,
     "lon": 113.440032,
     "name": "广州现代信息工程职业技术学院"
   },
-  "criteria": "OSM landuse=farmland/orchard、natural=water；离校园 12 km 内；同类相距 >=0.5 km",
-  "count": 12,
+  "criteria": "OSM landuse=farmland/orchard、natural=water、waterway=river/stream/canal；离校园 12 km 内；同类相距 >=0.5 km",
+  "count": 14,
   "sites": [
     {
       "osmId": "way/972636825",
@@ -27,7 +27,7 @@
         "south": 23.139728585023708,
         "east": 113.44551086425781
       },
-      "capturedAt": "2026-12-03 09:17:47",
+      "capturedAt": "2026-12-03 09:40:36",
       "source": "Esri World Imagery（OSM 地物定位 + 瓦片拼接）"
     },
     {
@@ -49,7 +49,7 @@
         "south": 23.1548814328642,
         "east": 113.46199035644531
       },
-      "capturedAt": "2026-12-03 09:18:06",
+      "capturedAt": "2026-12-03 09:40:45",
       "source": "Esri World Imagery（OSM 地物定位 + 瓦片拼接）"
     },
     {
@@ -71,7 +71,7 @@
         "south": 23.11447003284563,
         "east": 113.45649719238281
       },
-      "capturedAt": "2026-12-03 09:18:23",
+      "capturedAt": "2026-12-03 09:40:55",
       "source": "Esri World Imagery（OSM 地物定位 + 瓦片拼接）"
     },
     {
@@ -93,7 +93,7 @@
         "south": 23.110680839910458,
         "east": 113.41667175292969
       },
-      "capturedAt": "2026-12-03 09:18:35",
+      "capturedAt": "2026-12-03 09:41:05",
       "source": "Esri World Imagery（OSM 地物定位 + 瓦片拼接）"
     },
     {
@@ -115,7 +115,7 @@
         "south": 23.195911787809496,
         "east": 113.43109130859375
       },
-      "capturedAt": "2026-12-03 09:18:44",
+      "capturedAt": "2026-12-03 09:41:15",
       "source": "Esri World Imagery（OSM 地物定位 + 瓦片拼接）"
     },
     {
@@ -137,7 +137,7 @@
         "south": 23.077204992477686,
         "east": 113.4283447265625
       },
-      "capturedAt": "2026-12-03 09:18:57",
+      "capturedAt": "2026-12-03 09:41:25",
       "source": "Esri World Imagery（OSM 地物定位 + 瓦片拼接）"
     },
     {
@@ -159,7 +159,7 @@
         "south": 23.147305223097145,
         "east": 113.51760864257812
       },
-      "capturedAt": "2026-12-03 09:19:05",
+      "capturedAt": "2026-12-03 09:41:34",
       "source": "Esri World Imagery（OSM 地物定位 + 瓦片拼接）"
     },
     {
@@ -181,7 +181,95 @@
         "south": 23.087311787457338,
         "east": 113.38165283203125
       },
-      "capturedAt": "2026-12-03 09:19:24",
+      "capturedAt": "2026-12-03 09:41:43",
+      "source": "Esri World Imagery（OSM 地物定位 + 瓦片拼接）"
+    },
+    {
+      "osmId": "way/971380804",
+      "kind": "river",
+      "name": "风水涌",
+      "lat": 23.144541,
+      "lon": 113.43686,
+      "distanceKm": 0.43,
+      "mosaic": "/satellite/villages/09_river.jpg",
+      "z": 19,
+      "mPerPx": 0.275,
+      "groundWidthM": 351.4,
+      "tilesOk": 25,
+      "tilesBlank": 0,
+      "bbox": {
+        "north": 23.14604247982548,
+        "west": 113.43521118164062,
+        "south": 23.142885569598487,
+        "east": 113.43864440917969
+      },
+      "capturedAt": "2026-12-03 09:42:00",
+      "source": "Esri World Imagery（OSM 地物定位 + 瓦片拼接）"
+    },
+    {
+      "osmId": "way/1040973387",
+      "kind": "river",
+      "name": "风水涌",
+      "lat": 23.142055,
+      "lon": 113.430151,
+      "distanceKm": 1.01,
+      "mosaic": "/satellite/villages/10_river.jpg",
+      "z": 19,
+      "mPerPx": 0.275,
+      "groundWidthM": 351.4,
+      "tilesOk": 25,
+      "tilesBlank": 0,
+      "bbox": {
+        "north": 23.14351695759196,
+        "west": 113.4283447265625,
+        "south": 23.14035998788611,
+        "east": 113.43177795410156
+      },
+      "capturedAt": "2026-12-03 09:42:18",
+      "source": "Esri World Imagery（OSM 地物定位 + 瓦片拼接）"
+    },
+    {
+      "osmId": "way/753457361",
+      "kind": "river",
+      "name": "乌涌左支涌",
+      "lat": 23.139869,
+      "lon": 113.452568,
+      "distanceKm": 1.3,
+      "mosaic": "/satellite/villages/11_river.jpg",
+      "z": 19,
+      "mPerPx": 0.275,
+      "groundWidthM": 351.4,
+      "tilesOk": 25,
+      "tilesBlank": 0,
+      "bbox": {
+        "north": 23.141622784689872,
+        "west": 113.45100402832031,
+        "south": 23.138465770378172,
+        "east": 113.45443725585938
+      },
+      "capturedAt": "2026-12-03 09:42:36",
+      "source": "Esri World Imagery（OSM 地物定位 + 瓦片拼接）"
+    },
+    {
+      "osmId": "way/786169412",
+      "kind": "river",
+      "name": "吉山大岭涌",
+      "lat": 23.132025,
+      "lon": 113.43154,
+      "distanceKm": 1.41,
+      "mosaic": "/satellite/villages/12_river.jpg",
+      "z": 19,
+      "mPerPx": 0.275,
+      "groundWidthM": 351.5,
+      "tilesOk": 25,
+      "tilesBlank": 0,
+      "bbox": {
+        "north": 23.133414392862143,
+        "west": 113.42971801757812,
+        "south": 23.130257185291025,
+        "east": 113.43315124511719
+      },
+      "capturedAt": "2026-12-03 09:42:55",
       "source": "Esri World Imagery（OSM 地物定位 + 瓦片拼接）"
     },
     {
@@ -191,7 +279,7 @@
       "lat": 23.138861,
       "lon": 113.437952,
       "distanceKm": 0.41,
-      "mosaic": "/satellite/villages/09_water.jpg",
+      "mosaic": "/satellite/villages/13_water.jpg",
       "z": 19,
       "mPerPx": 0.275,
       "groundWidthM": 351.4,
@@ -203,7 +291,7 @@
         "south": 23.137202943838744,
         "east": 113.4393310546875
       },
-      "capturedAt": "2026-12-03 09:19:33",
+      "capturedAt": "2026-12-03 09:43:05",
       "source": "Esri World Imagery（OSM 地物定位 + 瓦片拼接）"
     },
     {
@@ -213,7 +301,7 @@
       "lat": 23.132622,
       "lon": 113.441988,
       "distanceKm": 1.07,
-      "mosaic": "/satellite/villages/10_water.jpg",
+      "mosaic": "/satellite/villages/14_water.jpg",
       "z": 19,
       "mPerPx": 0.275,
       "groundWidthM": 351.5,
@@ -225,51 +313,7 @@
         "south": 23.130888632750814,
         "east": 113.44345092773438
       },
-      "capturedAt": "2026-12-03 09:19:50",
-      "source": "Esri World Imagery（OSM 地物定位 + 瓦片拼接）"
-    },
-    {
-      "osmId": "way/751233138",
-      "kind": "water",
-      "name": "",
-      "lat": 23.13727,
-      "lon": 113.454009,
-      "distanceKm": 1.52,
-      "mosaic": "/satellite/villages/11_water.jpg",
-      "z": 19,
-      "mPerPx": 0.275,
-      "groundWidthM": 351.4,
-      "tilesOk": 25,
-      "tilesBlank": 0,
-      "bbox": {
-        "north": 23.139097179187704,
-        "west": 113.45237731933594,
-        "south": 23.135940105405933,
-        "east": 113.455810546875
-      },
-      "capturedAt": "2026-12-03 09:20:08",
-      "source": "Esri World Imagery（OSM 地物定位 + 瓦片拼接）"
-    },
-    {
-      "osmId": "way/1363465732",
-      "kind": "water",
-      "name": "",
-      "lat": 23.126999,
-      "lon": 113.439659,
-      "distanceKm": 1.67,
-      "mosaic": "/satellite/villages/12_water.jpg",
-      "z": 19,
-      "mPerPx": 0.275,
-      "groundWidthM": 351.5,
-      "tilesOk": 25,
-      "tilesBlank": 0,
-      "bbox": {
-        "north": 23.128362825075964,
-        "west": 113.43795776367188,
-        "south": 23.12520549860231,
-        "east": 113.44139099121094
-      },
-      "capturedAt": "2026-12-03 09:20:24",
+      "capturedAt": "2026-12-03 09:43:15",
       "source": "Esri World Imagery（OSM 地物定位 + 瓦片拼接）"
     }
   ],
