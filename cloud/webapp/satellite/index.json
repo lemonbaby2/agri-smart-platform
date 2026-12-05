@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04 06:14:44",
+  "generatedAt": "2026-12-06 05:15:06",
   "campus": {
     "name": "广州现代信息工程职业技术学院",
     "address": "广州市天河区珠吉路660号",
@@ -32,14 +32,14 @@
         "url": "/satellite/paddy_zhucun/esri_z18.jpg"
       },
       "sentinel2": {
-        "sceneId": "S2B_49QGF_20261129_0_L2A",
-        "datetime": "2026-11-29",
-        "datetimeUtc": "2026-11-29T03:11:36.622000Z",
-        "platform": "SENTINEL-2B",
-        "cloudCover": 0.23,
+        "sceneId": "S2C_49QGF_20261204_0_L2A",
+        "datetime": "2026-12-04",
+        "datetimeUtc": "2026-12-04T03:11:33.310000Z",
+        "platform": "SENTINEL-2C",
+        "cloudCover": 90.3,
         "resolutionM": 10,
         "collection": "Sentinel-2 L2A (Copernicus)",
-        "ageDays": 5.25569851991755
+        "ageDays": 2.2147814717971617
       },
       "s2": {
         "sceneId": "S2B_49QGF_20261129_0_L2A",
@@ -164,14 +164,14 @@
         "url": "/satellite/orchard_zhucun/esri_z19.jpg"
       },
       "sentinel2": {
-        "sceneId": "S2B_49QGF_20261129_0_L2A",
-        "datetime": "2026-11-29",
-        "datetimeUtc": "2026-11-29T03:11:36.622000Z",
-        "platform": "SENTINEL-2B",
-        "cloudCover": 0.23,
+        "sceneId": "S2C_49QGF_20261204_0_L2A",
+        "datetime": "2026-12-04",
+        "datetimeUtc": "2026-12-04T03:11:33.310000Z",
+        "platform": "SENTINEL-2C",
+        "cloudCover": 90.3,
         "resolutionM": 10,
         "collection": "Sentinel-2 L2A (Copernicus)",
-        "ageDays": 5.2564128598239686
+        "ageDays": 2.2155408854479037
       },
       "s2": {
         "sceneId": "S2B_49QGF_20261129_0_L2A",
@@ -296,14 +296,14 @@
         "url": "/satellite/veg_zhucun/esri_z19.jpg"
       },
       "sentinel2": {
-        "sceneId": "S2B_49QGF_20261129_0_L2A",
-        "datetime": "2026-11-29",
-        "datetimeUtc": "2026-11-29T03:11:36.622000Z",
-        "platform": "SENTINEL-2B",
-        "cloudCover": 0.23,
+        "sceneId": "S2C_49QGF_20261204_0_L2A",
+        "datetime": "2026-12-04",
+        "datetimeUtc": "2026-12-04T03:11:33.310000Z",
+        "platform": "SENTINEL-2C",
+        "cloudCover": 90.3,
         "resolutionM": 10,
         "collection": "Sentinel-2 L2A (Copernicus)",
-        "ageDays": 5.257053447037383
+        "ageDays": 2.216047708309359
       },
       "s2": {
         "sceneId": "S2B_49QGF_20261129_0_L2A",
@@ -428,14 +428,14 @@
         "url": "/satellite/veg_near/esri_z19.jpg"
       },
       "sentinel2": {
-        "sceneId": "S2B_49QGF_20261129_0_L2A",
-        "datetime": "2026-11-29",
-        "datetimeUtc": "2026-11-29T03:11:36.622000Z",
-        "platform": "SENTINEL-2B",
-        "cloudCover": 0.23,
+        "sceneId": "S2C_49QGF_20261204_0_L2A",
+        "datetime": "2026-12-04",
+        "datetimeUtc": "2026-12-04T03:11:33.310000Z",
+        "platform": "SENTINEL-2C",
+        "cloudCover": 90.3,
         "resolutionM": 10,
         "collection": "Sentinel-2 L2A (Copernicus)",
-        "ageDays": 5.257629470231908
+        "ageDays": 2.2164916255573432
       },
       "s2": {
         "sceneId": "S2B_49QGF_20261129_0_L2A",
@@ -560,14 +560,14 @@
         "url": "/satellite/water_near/esri_z19.jpg"
       },
       "sentinel2": {
-        "sceneId": "S2B_49QGF_20261129_0_L2A",
-        "datetime": "2026-11-29",
-        "datetimeUtc": "2026-11-29T03:11:36.622000Z",
-        "platform": "SENTINEL-2B",
-        "cloudCover": 0.23,
+        "sceneId": "S2C_49QGF_20261204_0_L2A",
+        "datetime": "2026-12-04",
+        "datetimeUtc": "2026-12-04T03:11:33.310000Z",
+        "platform": "SENTINEL-2C",
+        "cloudCover": 90.3,
         "resolutionM": 10,
         "collection": "Sentinel-2 L2A (Copernicus)",
-        "ageDays": 5.258185341176059
+        "ageDays": 2.2169273517032466
       },
       "s2": {
         "sceneId": "S2B_49QGF_20261129_0_L2A",
@@ -692,14 +692,14 @@
         "url": "/satellite/orchard_longdong/esri_z19.jpg"
       },
       "sentinel2": {
-        "sceneId": "S2B_49QGF_20261129_0_L2A",
-        "datetime": "2026-11-29",
-        "datetimeUtc": "2026-11-29T03:11:36.622000Z",
-        "platform": "SENTINEL-2B",
-        "cloudCover": 0.23,
+        "sceneId": "S2C_49QGF_20261204_0_L2A",
+        "datetime": "2026-12-04",
+        "datetimeUtc": "2026-12-04T03:11:33.310000Z",
+        "platform": "SENTINEL-2C",
+        "cloudCover": 90.3,
         "resolutionM": 10,
         "collection": "Sentinel-2 L2A (Copernicus)",
-        "ageDays": 5.258758344716496
+        "ageDays": 2.217362111285329
       },
       "s2": {
         "sceneId": "S2B_49QGF_20261129_0_L2A",
@@ -824,14 +824,14 @@
         "url": "/satellite/orchard_huocun/esri_z19.jpg"
       },
       "sentinel2": {
-        "sceneId": "S2B_49QGF_20261129_0_L2A",
-        "datetime": "2026-11-29",
-        "datetimeUtc": "2026-11-29T03:11:36.622000Z",
-        "platform": "SENTINEL-2B",
-        "cloudCover": 0.23,
+        "sceneId": "S2C_49QGF_20261204_0_L2A",
+        "datetime": "2026-12-04",
+        "datetimeUtc": "2026-12-04T03:11:33.310000Z",
+        "platform": "SENTINEL-2C",
+        "cloudCover": 90.3,
         "resolutionM": 10,
         "collection": "Sentinel-2 L2A (Copernicus)",
-        "ageDays": 5.2592471786754
+        "ageDays": 2.217971773467682
       },
       "s2": {
         "sceneId": "S2B_49QGF_20261129_0_L2A",
@@ -956,14 +956,14 @@
         "url": "/satellite/campus/esri_z18.jpg"
       },
       "sentinel2": {
-        "sceneId": "S2B_49QGF_20261129_0_L2A",
-        "datetime": "2026-11-29",
-        "datetimeUtc": "2026-11-29T03:11:36.622000Z",
-        "platform": "SENTINEL-2B",
-        "cloudCover": 0.23,
+        "sceneId": "S2C_49QGF_20261204_0_L2A",
+        "datetime": "2026-12-04",
+        "datetimeUtc": "2026-12-04T03:11:33.310000Z",
+        "platform": "SENTINEL-2C",
+        "cloudCover": 90.3,
         "resolutionM": 10,
         "collection": "Sentinel-2 L2A (Copernicus)",
-        "ageDays": 5.259860012147714
+        "ageDays": 2.218476946660214
       },
       "s2": {
         "sceneId": "S2B_49QGF_20261129_0_L2A",
