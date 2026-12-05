@@ -1,10 +1,10 @@
 {
-  "startedAt": "2026-12-05T06:00:55+08:00",
-  "finishedAt": "2026-12-05T06:43:22+08:00",
+  "startedAt": "2026-12-06T05:03:04+08:00",
+  "finishedAt": "2026-12-06T05:23:34+08:00",
   "rounds": 1,
   "success": true,
   "summary": {
-    "fetchedAt": "2026-12-05T06:00:55+08:00",
+    "fetchedAt": "2026-12-06T05:03:05+08:00",
     "scope": "广州市 11 区 + 黄埔/增城/番禺/南沙 50 个镇街代表点 + 学校周边",
     "townships": 50,
     "panoramas": 4,
@@ -36,77 +36,77 @@
   "results": [
     {
       "round": 1,
-      "startedAt": "2026-12-05T06:00:55+08:00",
+      "startedAt": "2026-12-06T05:03:04+08:00",
       "ok": true,
       "steps": [
         {
           "step": "抓取四区农田证据",
           "ok": true,
           "soft": false,
-          "seconds": 339.5,
+          "seconds": 338.1,
           "error": ""
         },
         {
           "step": "投影拼接验证",
           "ok": true,
           "soft": false,
-          "seconds": 7.9,
+          "seconds": 9.5,
           "error": ""
         },
         {
           "step": "卫星实景·最近过境",
-          "ok": false,
+          "ok": true,
           "soft": true,
-          "seconds": 1800.0,
-          "error": "执行超时 1800s"
+          "seconds": 375.4,
+          "error": ""
         },
         {
           "step": "近村实景拼接",
-          "ok": false,
+          "ok": true,
           "soft": true,
-          "seconds": 52.8,
-          "error": "Traceback (most recent call last):\n  File \"E:\\现代信息\\agri-smart-platform\\data\\guangdong\\stitch_nearby_villages.py\", line 205, in <module>\n    main()\n    ~~~~^^\n  File \"E:\\现代信息\\agri-smart-platform\\data\\guangdong\\stitch_nearby_villages.py\", line 168, in main\n    feats = osm_features()\n  File \"E:\\现代信息\\agri-smart-platform\\data\\guangdong\\stitch_nearby_villages.py\", line 76, in osm_features\n    els = overpass_json(q).get(\"elements\", [])\n          ~~~~~~~~~~~~~^^^\n  File \"E:\\现代信息\\agri-smart-platform\\data\\guangdong\\stitch_nearby_villages.py\", line 55, in overpass_json\n    raise RuntimeError(\"Overpass 全部"
+          "seconds": 56.5,
+          "error": ""
         },
         {
           "step": "灌入本地 MariaDB",
           "ok": false,
           "soft": true,
-          "seconds": 0.8,
+          "seconds": 1.0,
           "error": "Traceback (most recent call last):\n  File \"E:\\现代信息\\agri-smart-platform\\data\\guangdong\\seed_township_local.py\", line 80, in <module>\n    main()\n    ~~~~^^\n  File \"E:\\现代信息\\agri-smart-platform\\data\\guangdong\\seed_township_local.py\", line 74, in main\n    execute(stmts)\n    ~~~~~~~^^^^^^^\n  File \"E:\\现代信息\\agri-smart-platform\\data\\guangdong\\seed_township_local.py\", line 26, in execute\n    raise RuntimeError((p.stderr or p.stdout).strip())\nRuntimeError: WARNING: option --ssl-verify-server-cert is disabled, because of an insecure passwordless login.\n--------------\nDELETE FROM township_farm\n------------"
         },
         {
           "step": "刷新云端 SQLite",
           "ok": true,
           "soft": false,
-          "seconds": 0.2,
+          "seconds": 0.5,
           "error": ""
         },
         {
           "step": "重建前端并同步云端 webapp",
           "ok": true,
           "soft": true,
-          "seconds": 30.2,
+          "seconds": 40.6,
           "error": ""
         },
         {
           "step": "同步前端/安装版静态资源",
           "ok": true,
           "soft": false,
-          "seconds": 3.0,
+          "seconds": 5.5,
           "error": ""
         },
         {
           "step": "同步公网入口静态资源",
           "ok": true,
           "soft": false,
-          "seconds": 3.9,
+          "seconds": 5.5,
           "error": ""
         },
         {
           "step": "重建安装包",
           "ok": true,
           "soft": true,
-          "seconds": 296.2,
+          "seconds": 379.9,
           "error": ""
         },
         {

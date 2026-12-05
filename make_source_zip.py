@@ -4,7 +4,7 @@ import os, zipfile
 from pathlib import Path
 
 ROOT = Path(r"E:\现代信息\agri-smart-platform")
-OUT = ROOT / "installer" / "AgriSmartPlatform-src-1.0.23.zip"
+OUT = ROOT / "installer" / "AgriSmartPlatform-src-1.0.24.zip"
 OUT.parent.mkdir(parents=True, exist_ok=True)
 
 # 明确纳入的顶层项
