@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07 00:42:49",
+  "generatedAt": "2026-12-07 01:08:30",
   "campus": {
     "name": "广州现代信息工程职业技术学院",
     "address": "广州市天河区珠吉路660号",
@@ -39,7 +39,7 @@
         "cloudCover": 97.84,
         "resolutionM": 10,
         "collection": "Sentinel-2 L2A (Copernicus)",
-        "ageDays": 1.0248883485297362
+        "ageDays": 1.039211079125051
       },
       "s2": {
         "sceneId": "S2B_49QGF_20261129_0_L2A",
@@ -171,7 +171,7 @@
         "cloudCover": 97.84,
         "resolutionM": 10,
         "collection": "Sentinel-2 L2A (Copernicus)",
-        "ageDays": 1.026162226172509
+        "ageDays": 1.0412442043313275
       },
       "s2": {
         "sceneId": "S2B_49QGF_20261129_0_L2A",
@@ -303,7 +303,7 @@
         "cloudCover": 97.84,
         "resolutionM": 10,
         "collection": "Sentinel-2 L2A (Copernicus)",
-        "ageDays": 1.0268631276598683
+        "ageDays": 1.0431499796857437
       },
       "s2": {
         "sceneId": "S2B_49QGF_20261129_0_L2A",
@@ -435,7 +435,7 @@
         "cloudCover": 97.84,
         "resolutionM": 10,
         "collection": "Sentinel-2 L2A (Copernicus)",
-        "ageDays": 1.0272195115878626
+        "ageDays": 1.0438617231641654
       },
       "s2": {
         "sceneId": "S2B_49QGF_20261129_0_L2A",
@@ -567,7 +567,7 @@
         "cloudCover": 97.84,
         "resolutionM": 10,
         "collection": "Sentinel-2 L2A (Copernicus)",
-        "ageDays": 1.0275821053981782
+        "ageDays": 1.044565242945596
       },
       "s2": {
         "sceneId": "S2B_49QGF_20261129_0_L2A",
@@ -699,7 +699,7 @@
         "cloudCover": 97.84,
         "resolutionM": 10,
         "collection": "Sentinel-2 L2A (Copernicus)",
-        "ageDays": 1.027945728290964
+        "ageDays": 1.0452977564130668
       },
       "s2": {
         "sceneId": "S2B_49QGF_20261129_0_L2A",
@@ -831,7 +831,7 @@
         "cloudCover": 97.84,
         "resolutionM": 10,
         "collection": "Sentinel-2 L2A (Copernicus)",
-        "ageDays": 1.028465212818097
+        "ageDays": 1.0460268712374898
       },
       "s2": {
         "sceneId": "S2B_49QGF_20261129_0_L2A",
@@ -963,7 +963,7 @@
         "cloudCover": 97.84,
         "resolutionM": 10,
         "collection": "Sentinel-2 L2A (Copernicus)",
-        "ageDays": 1.0295219625891359
+        "ageDays": 1.047356831834272
       },
       "s2": {
         "sceneId": "S2B_49QGF_20261129_0_L2A",
