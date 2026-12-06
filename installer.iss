@@ -4,7 +4,7 @@
 ; ============================================================
 
 #define MyAppName "帮帮农智慧农业平台"
-#define MyAppVersion "1.0.26"
+#define MyAppVersion "1.0.27"
 #define MyAppPublisher "帮帮农智慧农业平台"
 #define MyAppDesc "作物生长状态与病虫害智能诊断系统"
 

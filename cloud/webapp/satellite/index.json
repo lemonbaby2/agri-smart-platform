@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06 06:12:51",
+  "generatedAt": "2026-12-07 00:20:03",
   "campus": {
     "name": "广州现代信息工程职业技术学院",
     "address": "广州市天河区珠吉路660号",
@@ -32,14 +32,14 @@
         "url": "/satellite/paddy_zhucun/esri_z18.jpg"
       },
       "sentinel2": {
-        "sceneId": "S2C_49QGF_20261204_0_L2A",
-        "datetime": "2026-12-04",
-        "datetimeUtc": "2026-12-04T03:11:33.310000Z",
-        "platform": "SENTINEL-2C",
-        "cloudCover": 90.3,
+        "sceneId": "S2A_49QGF_20261206_0_L2A",
+        "datetime": "2026-12-06",
+        "datetimeUtc": "2026-12-06T03:11:36.909000Z",
+        "platform": "SENTINEL-2A",
+        "cloudCover": 97.84,
         "resolutionM": 10,
         "collection": "Sentinel-2 L2A (Copernicus)",
-        "ageDays": 2.2552594685444127
+        "ageDays": 1.0106588486057742
       },
       "s2": {
         "sceneId": "S2B_49QGF_20261129_0_L2A",
@@ -164,14 +164,14 @@
         "url": "/satellite/orchard_zhucun/esri_z19.jpg"
       },
       "sentinel2": {
-        "sceneId": "S2C_49QGF_20261204_0_L2A",
-        "datetime": "2026-12-04",
-        "datetimeUtc": "2026-12-04T03:11:33.310000Z",
-        "platform": "SENTINEL-2C",
-        "cloudCover": 90.3,
+        "sceneId": "S2A_49QGF_20261206_0_L2A",
+        "datetime": "2026-12-06",
+        "datetimeUtc": "2026-12-06T03:11:36.909000Z",
+        "platform": "SENTINEL-2A",
+        "cloudCover": 97.84,
         "resolutionM": 10,
         "collection": "Sentinel-2 L2A (Copernicus)",
-        "ageDays": 2.25595214838507
+        "ageDays": 1.0113286022979904
       },
       "s2": {
         "sceneId": "S2B_49QGF_20261129_0_L2A",
@@ -296,14 +296,14 @@
         "url": "/satellite/veg_zhucun/esri_z19.jpg"
       },
       "sentinel2": {
-        "sceneId": "S2C_49QGF_20261204_0_L2A",
-        "datetime": "2026-12-04",
-        "datetimeUtc": "2026-12-04T03:11:33.310000Z",
-        "platform": "SENTINEL-2C",
-        "cloudCover": 90.3,
+        "sceneId": "S2A_49QGF_20261206_0_L2A",
+        "datetime": "2026-12-06",
+        "datetimeUtc": "2026-12-06T03:11:36.909000Z",
+        "platform": "SENTINEL-2A",
+        "cloudCover": 97.84,
         "resolutionM": 10,
         "collection": "Sentinel-2 L2A (Copernicus)",
-        "ageDays": 2.256397746031483
+        "ageDays": 1.011758538429384
       },
       "s2": {
         "sceneId": "S2B_49QGF_20261129_0_L2A",
@@ -428,14 +428,14 @@
         "url": "/satellite/veg_near/esri_z19.jpg"
       },
       "sentinel2": {
-        "sceneId": "S2C_49QGF_20261204_0_L2A",
-        "datetime": "2026-12-04",
-        "datetimeUtc": "2026-12-04T03:11:33.310000Z",
-        "platform": "SENTINEL-2C",
-        "cloudCover": 90.3,
+        "sceneId": "S2A_49QGF_20261206_0_L2A",
+        "datetime": "2026-12-06",
+        "datetimeUtc": "2026-12-06T03:11:36.909000Z",
+        "platform": "SENTINEL-2A",
+        "cloudCover": 97.84,
         "resolutionM": 10,
         "collection": "Sentinel-2 L2A (Copernicus)",
-        "ageDays": 2.25680208519929
+        "ageDays": 1.0121141982161337
       },
       "s2": {
         "sceneId": "S2B_49QGF_20261129_0_L2A",
@@ -560,14 +560,14 @@
         "url": "/satellite/water_near/esri_z19.jpg"
       },
       "sentinel2": {
-        "sceneId": "S2C_49QGF_20261204_0_L2A",
-        "datetime": "2026-12-04",
-        "datetimeUtc": "2026-12-04T03:11:33.310000Z",
-        "platform": "SENTINEL-2C",
-        "cloudCover": 90.3,
+        "sceneId": "S2A_49QGF_20261206_0_L2A",
+        "datetime": "2026-12-06",
+        "datetimeUtc": "2026-12-06T03:11:36.909000Z",
+        "platform": "SENTINEL-2A",
+        "cloudCover": 97.84,
         "resolutionM": 10,
         "collection": "Sentinel-2 L2A (Copernicus)",
-        "ageDays": 2.2573638661233364
+        "ageDays": 1.01249519623816
       },
       "s2": {
         "sceneId": "S2B_49QGF_20261129_0_L2A",
@@ -692,14 +692,14 @@
         "url": "/satellite/orchard_longdong/esri_z19.jpg"
       },
       "sentinel2": {
-        "sceneId": "S2C_49QGF_20261204_0_L2A",
-        "datetime": "2026-12-04",
-        "datetimeUtc": "2026-12-04T03:11:33.310000Z",
-        "platform": "SENTINEL-2C",
-        "cloudCover": 90.3,
+        "sceneId": "S2A_49QGF_20261206_0_L2A",
+        "datetime": "2026-12-06",
+        "datetimeUtc": "2026-12-06T03:11:36.909000Z",
+        "platform": "SENTINEL-2A",
+        "cloudCover": 97.84,
         "resolutionM": 10,
         "collection": "Sentinel-2 L2A (Copernicus)",
-        "ageDays": 2.2577658949488844
+        "ageDays": 1.0128680758785318
       },
       "s2": {
         "sceneId": "S2B_49QGF_20261129_0_L2A",
@@ -824,14 +824,14 @@
         "url": "/satellite/orchard_huocun/esri_z19.jpg"
       },
       "sentinel2": {
-        "sceneId": "S2C_49QGF_20261204_0_L2A",
-        "datetime": "2026-12-04",
-        "datetimeUtc": "2026-12-04T03:11:33.310000Z",
-        "platform": "SENTINEL-2C",
-        "cloudCover": 90.3,
+        "sceneId": "S2A_49QGF_20261206_0_L2A",
+        "datetime": "2026-12-06",
+        "datetimeUtc": "2026-12-06T03:11:36.909000Z",
+        "platform": "SENTINEL-2A",
+        "cloudCover": 97.84,
         "resolutionM": 10,
         "collection": "Sentinel-2 L2A (Copernicus)",
-        "ageDays": 2.2581634574825014
+        "ageDays": 1.0132586930912955
       },
       "s2": {
         "sceneId": "S2B_49QGF_20261129_0_L2A",
@@ -956,14 +956,14 @@
         "url": "/satellite/campus/esri_z18.jpg"
       },
       "sentinel2": {
-        "sceneId": "S2C_49QGF_20261204_0_L2A",
-        "datetime": "2026-12-04",
-        "datetimeUtc": "2026-12-04T03:11:33.310000Z",
-        "platform": "SENTINEL-2C",
-        "cloudCover": 90.3,
+        "sceneId": "S2A_49QGF_20261206_0_L2A",
+        "datetime": "2026-12-06",
+        "datetimeUtc": "2026-12-06T03:11:36.909000Z",
+        "platform": "SENTINEL-2A",
+        "cloudCover": 97.84,
         "resolutionM": 10,
         "collection": "Sentinel-2 L2A (Copernicus)",
-        "ageDays": 2.2586555876444887
+        "ageDays": 1.0136950365729906
       },
       "s2": {
         "sceneId": "S2B_49QGF_20261129_0_L2A",
