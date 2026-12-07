@@ -1,10 +1,10 @@
 {
-  "startedAt": "2026-12-07T00:01:20+08:00",
-  "finishedAt": "2026-12-07T01:16:23+08:00",
-  "rounds": 3,
+  "startedAt": "2026-12-07T06:01:48+08:00",
+  "finishedAt": "2026-12-07T06:23:54+08:00",
+  "rounds": 1,
   "success": true,
   "summary": {
-    "fetchedAt": "2026-12-07T00:50:18+08:00",
+    "fetchedAt": "2026-12-07T06:01:49+08:00",
     "scope": "广州市 11 区 + 黄埔/增城/番禺/南沙 50 个镇街代表点 + 学校周边",
     "townships": 50,
     "panoramas": 4,
@@ -36,35 +36,35 @@
   "results": [
     {
       "round": 1,
-      "startedAt": "2026-12-07T00:01:20+08:00",
+      "startedAt": "2026-12-07T06:01:48+08:00",
       "ok": true,
       "steps": [
         {
           "step": "抓取四区农田证据",
           "ok": true,
           "soft": false,
-          "seconds": 802.6,
+          "seconds": 337.5,
           "error": ""
         },
         {
           "step": "投影拼接验证",
           "ok": true,
           "soft": false,
-          "seconds": 16.2,
+          "seconds": 7.1,
           "error": ""
         },
         {
           "step": "卫星实景·最近过境",
           "ok": true,
           "soft": true,
-          "seconds": 304.7,
+          "seconds": 426.9,
           "error": ""
         },
         {
           "step": "近村实景拼接",
           "ok": true,
           "soft": true,
-          "seconds": 46.2,
+          "seconds": 127.2,
           "error": ""
         },
         {
@@ -78,21 +78,21 @@
           "step": "刷新云端 SQLite",
           "ok": true,
           "soft": false,
-          "seconds": 0.3,
+          "seconds": 0.4,
           "error": ""
         },
         {
           "step": "重建前端并同步云端 webapp",
           "ok": true,
           "soft": true,
-          "seconds": 27.7,
+          "seconds": 37.8,
           "error": ""
         },
         {
           "step": "同步前端/安装版静态资源",
           "ok": true,
           "soft": false,
-          "seconds": 3.1,
+          "seconds": 3.5,
           "error": ""
         },
         {
@@ -106,189 +106,7 @@
           "step": "重建安装包",
           "ok": true,
           "soft": true,
-          "seconds": 284.0,
-          "error": ""
-        },
-        {
-          "step": "推送 Gitee",
-          "ok": true,
-          "soft": false,
-          "seconds": 0,
-          "error": ""
-        },
-        {
-          "step": "推送 GitHub Pages 入口",
-          "ok": true,
-          "soft": true,
-          "seconds": 0,
-          "error": ""
-        }
-      ]
-    },
-    {
-      "round": 2,
-      "startedAt": "2026-12-07T00:26:23+08:00",
-      "ok": true,
-      "steps": [
-        {
-          "step": "抓取四区农田证据",
-          "ok": true,
-          "soft": false,
-          "seconds": 531.1,
-          "error": ""
-        },
-        {
-          "step": "投影拼接验证",
-          "ok": true,
-          "soft": false,
-          "seconds": 15.7,
-          "error": ""
-        },
-        {
-          "step": "卫星实景·最近过境",
-          "ok": true,
-          "soft": true,
-          "seconds": 438.8,
-          "error": ""
-        },
-        {
-          "step": "近村实景拼接",
-          "ok": true,
-          "soft": true,
-          "seconds": 128.0,
-          "error": ""
-        },
-        {
-          "step": "灌入本地 MariaDB",
-          "ok": false,
-          "soft": true,
-          "seconds": 0.3,
-          "error": "Traceback (most recent call last):\n  File \"E:\\现代信息\\agri-smart-platform\\data\\guangdong\\seed_township_local.py\", line 80, in <module>\n    main()\n    ~~~~^^\n  File \"E:\\现代信息\\agri-smart-platform\\data\\guangdong\\seed_township_local.py\", line 74, in main\n    execute(stmts)\n    ~~~~~~~^^^^^^^\n  File \"E:\\现代信息\\agri-smart-platform\\data\\guangdong\\seed_township_local.py\", line 26, in execute\n    raise RuntimeError((p.stderr or p.stdout).strip())\nRuntimeError: WARNING: option --ssl-verify-server-cert is disabled, because of an insecure passwordless login.\n--------------\nDELETE FROM township_farm\n------------"
-        },
-        {
-          "step": "刷新云端 SQLite",
-          "ok": true,
-          "soft": false,
-          "seconds": 0.2,
-          "error": ""
-        },
-        {
-          "step": "重建前端并同步云端 webapp",
-          "ok": true,
-          "soft": true,
-          "seconds": 19.3,
-          "error": ""
-        },
-        {
-          "step": "同步前端/安装版静态资源",
-          "ok": true,
-          "soft": false,
-          "seconds": 2.5,
-          "error": ""
-        },
-        {
-          "step": "同步公网入口静态资源",
-          "ok": true,
-          "soft": false,
-          "seconds": 4.0,
-          "error": ""
-        },
-        {
-          "step": "重建安装包",
-          "ok": true,
-          "soft": true,
-          "seconds": 226.9,
-          "error": ""
-        },
-        {
-          "step": "推送 Gitee",
-          "ok": true,
-          "soft": false,
-          "seconds": 0,
-          "error": ""
-        },
-        {
-          "step": "推送 GitHub Pages 入口",
-          "ok": true,
-          "soft": true,
-          "seconds": 0,
-          "error": "公网入口→GitHub push 失败: error: RPC failed; curl 28 Failed to connect to github.com:443 after 21068 ms: Could not connect to server\nsend-pack: unexpected disconnect while reading sideband packet\nfatal: the remote end hung up unexpectedly\nEverything up-to-date"
-        }
-      ]
-    },
-    {
-      "round": 3,
-      "startedAt": "2026-12-07T00:50:17+08:00",
-      "ok": true,
-      "steps": [
-        {
-          "step": "抓取四区农田证据",
-          "ok": true,
-          "soft": false,
-          "seconds": 318.5,
-          "error": ""
-        },
-        {
-          "step": "投影拼接验证",
-          "ok": true,
-          "soft": false,
-          "seconds": 18.9,
-          "error": ""
-        },
-        {
-          "step": "卫星实景·最近过境",
-          "ok": true,
-          "soft": true,
-          "seconds": 755.5,
-          "error": ""
-        },
-        {
-          "step": "近村实景拼接",
-          "ok": true,
-          "soft": true,
-          "seconds": 170.0,
-          "error": ""
-        },
-        {
-          "step": "灌入本地 MariaDB",
-          "ok": false,
-          "soft": true,
-          "seconds": 0.3,
-          "error": "Traceback (most recent call last):\n  File \"E:\\现代信息\\agri-smart-platform\\data\\guangdong\\seed_township_local.py\", line 80, in <module>\n    main()\n    ~~~~^^\n  File \"E:\\现代信息\\agri-smart-platform\\data\\guangdong\\seed_township_local.py\", line 74, in main\n    execute(stmts)\n    ~~~~~~~^^^^^^^\n  File \"E:\\现代信息\\agri-smart-platform\\data\\guangdong\\seed_township_local.py\", line 26, in execute\n    raise RuntimeError((p.stderr or p.stdout).strip())\nRuntimeError: WARNING: option --ssl-verify-server-cert is disabled, because of an insecure passwordless login.\n--------------\nDELETE FROM township_farm\n------------"
-        },
-        {
-          "step": "刷新云端 SQLite",
-          "ok": true,
-          "soft": false,
-          "seconds": 0.3,
-          "error": ""
-        },
-        {
-          "step": "重建前端并同步云端 webapp",
-          "ok": true,
-          "soft": true,
-          "seconds": 18.9,
-          "error": ""
-        },
-        {
-          "step": "同步前端/安装版静态资源",
-          "ok": true,
-          "soft": false,
-          "seconds": 2.9,
-          "error": ""
-        },
-        {
-          "step": "同步公网入口静态资源",
-          "ok": true,
-          "soft": false,
-          "seconds": 4.0,
-          "error": ""
-        },
-        {
-          "step": "重建安装包",
-          "ok": true,
-          "soft": true,
-          "seconds": 263.2,
+          "seconds": 368.7,
           "error": ""
         },
         {

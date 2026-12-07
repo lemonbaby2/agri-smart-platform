@@ -4,7 +4,7 @@
 ; ============================================================
 
 #define MyAppName "帮帮农智慧农业平台"
-#define MyAppVersion "1.0.30"
+#define MyAppVersion "1.0.33"
 #define MyAppPublisher "帮帮农智慧农业平台"
 #define MyAppDesc "作物生长状态与病虫害智能诊断系统"
 
@@ -71,7 +71,12 @@ Name: "autostart"; Description: "开机自动启动服务（后台静默，不�
 
 [Files]
 ; 整个运行目录一次性铺开：运行时 + 应用 + 预置数据库
-Source: "dist_build\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
+; 关键：data 与 logs 必须排除，否则升级安装会用包内 149MB 的预置库
+; 覆盖用户现网 584MB 的真实业务库（ignoreversion = 无条件覆盖），
+; 表现为「升级一次，历史数据回到出厂」。这两个目录单独按 onlyifdoesntexist 铺。
+Source: "dist_build\*"; DestDir: "{app}"; Excludes: "data\*,logs\*,data,logs"; Flags: ignoreversion recursesubdirs createallsubdirs
+; 预置数据库：只补缺失文件，已存在的绝不覆盖 → 升级不丢数据，首装仍有出厂库
+Source: "dist_build\data\*"; DestDir: "{app}\data"; Flags: onlyifdoesntexist recursesubdirs createallsubdirs uninsneveruninstall skipifsourcedoesntexist
 
 [Dirs]
 ; 允许普通用户读写数据与日志（管理员安装、普通账号使用时不会被拦）

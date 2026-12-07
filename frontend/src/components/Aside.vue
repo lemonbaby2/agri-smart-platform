@@ -106,6 +106,7 @@ const mainMenus = [
   { path: '/community', icon: ChatLineSquare, title: '农友圈' },
   { path: '/online-farmers', icon: Connection, title: '农户在线看板' },
   { path: '/aether-monitor', icon: Cpu, title: '环境监测' },
+  { path: '/greenhouse-link', icon: Connection, title: '大棚蓝牙接入' },
   { path: '/fruit-detect', icon: PictureRounded, title: '视觉巡检' },
   { path: '/crop-diagnosis', icon: FirstAidKit, title: '作物诊断' },
   { path: '/field-inspection', icon: Aim, title: '现场巡检' },

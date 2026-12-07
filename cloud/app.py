@@ -222,6 +222,59 @@ CREATE TABLE IF NOT EXISTS inspection_record (
     remark       TEXT,
     check_time   TEXT
 );
+
+-- ────────────────────────────────────────────────────────────
+--  大棚硬件网关（STM32 + ESP32，见 docs/04_蓝牙底层与大棚网关接入.md）
+--  gh_device    设备台账：谁在线、最后心跳、走哪条通道
+--  gh_telemetry 遥测流水：S 帧逐条落库，前端画曲线
+--  gh_command   下行命令队列：网页写、网关轮询取、板端应答后标已执行
+-- ────────────────────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS gh_device (
+    device_id    TEXT PRIMARY KEY,
+    device_name  TEXT,
+    plot_code    TEXT,
+    transport    TEXT,
+    firmware     TEXT,
+    last_seen    TEXT,
+    created_at   TEXT
+);
+
+CREATE TABLE IF NOT EXISTS gh_telemetry (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    device_id    TEXT,
+    device_name  TEXT,
+    plot_code    TEXT,
+    lux          INTEGER,
+    temperature  INTEGER,
+    humidity     INTEGER,
+    mode         INTEGER,
+    led          INTEGER,
+    fan          INTEGER,
+    pump         INTEGER,
+    jdq          INTEGER,
+    beep         INTEGER,
+    th_lux       INTEGER,
+    th_temp_up   INTEGER,
+    th_temp_lo   INTEGER,
+    th_humi      INTEGER,
+    raw          TEXT,
+    transport    TEXT,
+    read_at      TEXT
+);
+
+CREATE INDEX IF NOT EXISTS idx_gh_tele_dev ON gh_telemetry (device_id, id);
+
+CREATE TABLE IF NOT EXISTS gh_command (
+    id           INTEGER PRIMARY KEY AUTOINCREMENT,
+    device_id    TEXT NOT NULL,
+    cmd          TEXT NOT NULL,
+    status       TEXT DEFAULT 'pending',
+    result       TEXT,
+    created_at   TEXT,
+    picked_at    TEXT
+);
+
+CREATE INDEX IF NOT EXISTS idx_gh_cmd_dev ON gh_command (device_id, status);
 """
 
 # 前端读的是驼峰字段，SQL 里直接起别名，省掉一层转换
@@ -1582,6 +1635,278 @@ def aether_device_status():
         print(f"[cloud] device status 失败: {e}", flush=True)
         return ok({"online": False, "temperature": None, "humidity": None, "soil": None,
                    "led": 0, "fan": 0, "pump": 0, "source": "cloud-demo"})
+
+
+# ============================================================
+#  大棚硬件网关接入（STM32F103C8T6 + ESP32 → 见 docs/04 与 firmware/）
+#
+#  和上面 /aether/device/status 的本质区别：
+#    那边没有物理网关，返回的是 Open-Meteo 城市气象（source 明确标注）；
+#    这里存的是真实板子的 S 帧，source ∈ {esp32-gateway, ble-web}。
+#  两条数据流故意分开，避免"演示数据"和"真机数据"混在一张表里被当成硬件读数。
+# ============================================================
+
+import re as _re  # noqa: E402
+
+# 设备多久没上报算离线。STM32 一帧 1.5–3 s，留 15 倍余量，容忍 WiFi 抖动。
+GH_ONLINE_WINDOW = 45
+
+# 下行命令白名单。网关会把 cmd 原样写进串口，不做白名单等于把串口
+# 交给了前端——这一层必须在服务端做，前端校验只是体验优化。
+_GH_CMD_RE = _re.compile(
+    r"^(\?|A|M|R|I|[LFPHB][01]|T(lux|tup|tlo|humi),\d{1,3})$"
+)
+
+
+def _gh_online(last_seen, now_ts):
+    """last_seen 存 unix 秒的字符串；解析不出来就当离线，不抛异常。"""
+    try:
+        return (now_ts - float(last_seen)) <= GH_ONLINE_WINDOW
+    except (TypeError, ValueError):
+        return False
+
+
+def _gh_tele_row(r):
+    return {
+        "id": r["id"],
+        "deviceId": r["device_id"],
+        "deviceName": r["device_name"],
+        "plotCode": r["plot_code"],
+        "lux": r["lux"],
+        "temperature": r["temperature"],
+        "humidity": r["humidity"],
+        "mode": r["mode"],
+        "led": r["led"],
+        "fan": r["fan"],
+        "pump": r["pump"],
+        "jdq": r["jdq"],
+        "beep": r["beep"],
+        "thLux": r["th_lux"],
+        "thTempUp": r["th_temp_up"],
+        "thTempLo": r["th_temp_lo"],
+        "thHumi": r["th_humi"],
+        "raw": r["raw"],
+        "transport": r["transport"],
+        "readAt": r["read_at"],
+    }
+
+
+@app.route("/ble-field/telemetry", methods=["POST", "OPTIONS"])
+def gh_telemetry_post():
+    """ESP32 网关 / 网页蓝牙把 S 帧转成 JSON 打到这里。
+
+    幂等性：同一条 S 帧重复上报会落多条，这是故意的——保留原始采样序列，
+    前端画曲线需要稠密点；去重交给查询时的窗口聚合。
+    """
+    if request.method == "OPTIONS":
+        return ok()
+    d = request.get_json(silent=True) or {}
+    dev = str(d.get("deviceId") or "").strip()
+    if not dev:
+        return err("缺少设备标识 deviceId", "600")
+    if len(dev) > 64:
+        return err("deviceId 过长", "602")
+
+    now_ts = time.time()
+    try:
+        with db() as c:
+            c.execute(
+                "INSERT INTO gh_telemetry "
+                "(device_id, device_name, plot_code, lux, temperature, humidity, mode, "
+                " led, fan, pump, jdq, beep, th_lux, th_temp_up, th_temp_lo, th_humi, "
+                " raw, transport, read_at) "
+                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (
+                    dev,
+                    d.get("deviceName"),
+                    d.get("plotCode"),
+                    d.get("lux"),
+                    d.get("temperature"),
+                    d.get("humidity"),
+                    d.get("mode"),
+                    d.get("led"),
+                    d.get("fan"),
+                    d.get("pump"),
+                    d.get("jdq"),
+                    d.get("beep"),
+                    d.get("thLux"),
+                    d.get("thTempUp"),
+                    d.get("thTempLo"),
+                    d.get("thHumi"),
+                    d.get("raw"),
+                    d.get("transport") or d.get("source") or "gateway",
+                    _now_text(),
+                ),
+            )
+            # 设备台账 upsert：last_seen 存 unix 秒，便于做在线判定
+            c.execute(
+                "INSERT INTO gh_device (device_id, device_name, plot_code, transport, last_seen, created_at) "
+                "VALUES (?,?,?,?,?,?) "
+                "ON CONFLICT(device_id) DO UPDATE SET "
+                "  device_name = COALESCE(excluded.device_name, gh_device.device_name), "
+                "  plot_code   = COALESCE(excluded.plot_code,   gh_device.plot_code), "
+                "  transport   = excluded.transport, "
+                "  last_seen   = excluded.last_seen",
+                (
+                    dev,
+                    d.get("deviceName"),
+                    d.get("plotCode"),
+                    d.get("transport") or d.get("source") or "gateway",
+                    str(int(now_ts)),
+                    _now_text(),
+                ),
+            )
+        return ok({"accepted": True, "deviceId": dev})
+    except Exception as e:
+        traceback.print_exc()
+        return err(f"遥测入库失败：{e}")
+
+
+@app.route("/ble-field/devices", methods=["GET", "OPTIONS"])
+def gh_devices():
+    """设备列表 + 在线状态，供前端「远程网关」下拉选择。"""
+    if request.method == "OPTIONS":
+        return ok()
+    now_ts = time.time()
+    try:
+        with db() as c:
+            rows = c.execute(
+                "SELECT device_id, device_name, plot_code, transport, last_seen "
+                "FROM gh_device ORDER BY last_seen DESC").fetchall()
+        return ok([{
+            "deviceId": r["device_id"],
+            "deviceName": r["device_name"],
+            "plotCode": r["plot_code"],
+            "transport": r["transport"],
+            "online": _gh_online(r["last_seen"], now_ts),
+            "lastSeenAgo": (int(now_ts - float(r["last_seen"]))
+                            if r["last_seen"] and _gh_online(r["last_seen"], now_ts) else None),
+        } for r in rows])
+    except Exception as e:
+        traceback.print_exc()
+        return err(f"设备列表失败：{e}")
+
+
+@app.route("/ble-field/status", methods=["GET", "OPTIONS"])
+def gh_status():
+    """最新一帧 + 在线判定 + 待执行命令数。前端 2 s 轮询这一个就够。
+
+    不带 deviceId 时自动选「最近有上报的那台」——现场通常只有一块板子，
+    让用户先选设备是多余操作。
+    """
+    if request.method == "OPTIONS":
+        return ok()
+    dev = (request.args.get("deviceId") or "").strip()
+    now_ts = time.time()
+    try:
+        with db() as c:
+            if not dev:
+                r0 = c.execute(
+                    "SELECT device_id FROM gh_device ORDER BY last_seen DESC LIMIT 1").fetchone()
+                dev = r0["device_id"] if r0 else ""
+            if not dev:
+                return ok({"linked": False, "reason": "尚无任何设备上报",
+                           "deviceId": None, "online": False})
+
+            dev_row = c.execute(
+                "SELECT * FROM gh_device WHERE device_id = ?", (dev,)).fetchone()
+            tele = c.execute(
+                "SELECT * FROM gh_telemetry WHERE device_id = ? ORDER BY id DESC LIMIT 1",
+                (dev,)).fetchone()
+            pending = c.execute(
+                "SELECT COUNT(*) AS n FROM gh_command WHERE device_id = ? AND status = 'pending'",
+                (dev,)).fetchone()["n"]
+
+        out = {
+            "linked": True,
+            "deviceId": dev,
+            "deviceName": (dev_row["device_name"] if dev_row else None) or dev,
+            "plotCode": dev_row["plot_code"] if dev_row else None,
+            "transport": dev_row["transport"] if dev_row else None,
+            "online": _gh_online(dev_row["last_seen"], now_ts) if dev_row else False,
+            "pendingCmds": pending,
+            "latest": _gh_tele_row(tele) if tele else None,
+        }
+        return ok(out)
+    except Exception as e:
+        traceback.print_exc()
+        return err(f"状态查询失败：{e}")
+
+
+@app.route("/ble-field/history", methods=["GET", "OPTIONS"])
+def gh_readings():
+    """历史遥测，默认最近 200 条，给前端画曲线。
+
+    路径叫 history 而不是 readings——后者已被上面的「蓝牙打卡读数」占用，
+    Flask 允许两条 rule 同名但只有先注册的生效，会静默吞掉新接口。
+    """
+    if request.method == "OPTIONS":
+        return ok()
+    dev = (request.args.get("deviceId") or "").strip()
+    try:
+        limit = max(1, min(1000, int(request.args.get("limit") or 200)))
+    except ValueError:
+        limit = 200
+    try:
+        with db() as c:
+            if dev:
+                rows = c.execute(
+                    "SELECT * FROM gh_telemetry WHERE device_id = ? ORDER BY id DESC LIMIT ?",
+                    (dev, limit)).fetchall()
+            else:
+                rows = c.execute(
+                    "SELECT * FROM gh_telemetry ORDER BY id DESC LIMIT ?", (limit,)).fetchall()
+        return ok([_gh_tele_row(r) for r in rows][::-1])
+    except Exception as e:
+        traceback.print_exc()
+        return err(f"历史查询失败：{e}")
+
+
+@app.route("/ble-field/command", methods=["GET", "POST", "OPTIONS"])
+def gh_command():
+    """GET = 网关来取命令（取走后立刻标 picked，避免重复执行）；
+    POST = 网页下发命令，只接受协议白名单里的短命令。
+    """
+    if request.method == "OPTIONS":
+        return ok()
+
+    if request.method == "POST":
+        d = request.get_json(silent=True) or {}
+        dev = str(d.get("deviceId") or "").strip()
+        cmd = str(d.get("cmd") or "").strip()
+        if not dev:
+            return err("缺少 deviceId", "600")
+        if not cmd:
+            return err("缺少 cmd", "601")
+        if not _GH_CMD_RE.match(cmd):
+            return err(f"命令不符合协议：{cmd}", "603")
+        try:
+            with db() as c:
+                cur = c.execute(
+                    "INSERT INTO gh_command (device_id, cmd, status, created_at) "
+                    "VALUES (?,?, 'pending', ?)", (dev, cmd, _now_text()))
+                return ok({"id": cur.lastrowid, "cmd": cmd, "status": "pending"})
+        except Exception as e:
+            traceback.print_exc()
+            return err(f"命令入队失败：{e}")
+
+    # GET：网关轮询
+    dev = (request.args.get("deviceId") or "").strip()
+    if not dev:
+        return ok({"cmd": None})
+    try:
+        with db() as c:
+            r = c.execute(
+                "SELECT * FROM gh_command WHERE device_id = ? AND status = 'pending' "
+                "ORDER BY id LIMIT 1", (dev,)).fetchone()
+            if not r:
+                return ok({"cmd": None})
+            c.execute("UPDATE gh_command SET status = 'sent', picked_at = ? WHERE id = ?",
+                      (_now_text(), r["id"]))
+            return ok({"id": r["id"], "cmd": r["cmd"]})
+    except Exception as e:
+        traceback.print_exc()
+        return err(f"命令取队失败：{e}")
 
 
 @app.route("/health", methods=["GET"], endpoint="cloud_health")

@@ -95,6 +95,7 @@ const staticManageChildren = [
   { path: 'password', name: 'Password', component: () => import('../views/Password.vue') },
   { path: 'home', name: 'Home', component: () => import('../views/Home.vue') },
   { path: 'aether-monitor', name: 'AetherMonitor', component: () => import('../views/AetherMonitor.vue') },
+  { path: 'greenhouse-link', name: 'GreenhouseLink', meta: { title: '大棚蓝牙接入' }, component: () => import('../views/GreenhouseLink.vue') },
   { path: 'fruit-detect', name: 'FruitDetect', component: () => import('../views/FruitDetect.vue') },
   { path: 'crop-diagnosis', name: 'CropDiagnosis', component: () => import('../views/CropDiagnosis.vue') },
   { path: 'field-inspection', name: 'FieldInspection', component: () => import('../views/FieldInspection.vue') },

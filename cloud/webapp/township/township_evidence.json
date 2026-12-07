@@ -1,6 +1,6 @@
 {
   "meta": {
-    "fetchedAt": "2026-12-07T06:01:49+08:00",
+    "fetchedAt": "2026-12-08T06:01:21+08:00",
     "scope": "广州市 11 区 + 黄埔/增城/番禺/南沙 50 个镇街代表点 + 学校周边",
     "imagery": {
       "source": "Esri World Imagery MapServer/tile",
@@ -37,13 +37,13 @@
       "offsetKm": 7.24,
       "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）",
       "weather": {
-        "temperature": 23.4,
-        "humidity": 97,
-        "precipitation": 0.0,
-        "windSpeed": 7.1,
-        "soilMoisture": 0.192,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 22.6,
+        "humidity": 100,
+        "precipitation": 0.83,
+        "windSpeed": 5.8,
+        "soilMoisture": 0.303,
+        "weatherText": "未知",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/college_near.jpg",
@@ -85,13 +85,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.7,
+        "temperature": 22.9,
         "humidity": 96,
-        "precipitation": 0.0,
-        "windSpeed": 7.3,
-        "soilMoisture": 0.142,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "precipitation": 1.93,
+        "windSpeed": 5.1,
+        "soilMoisture": 0.335,
+        "weatherText": "雷阵雨",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440103.jpg",
@@ -114,13 +114,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.7,
+        "temperature": 22.9,
         "humidity": 96,
-        "precipitation": 0.0,
-        "windSpeed": 7.3,
-        "soilMoisture": 0.142,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "precipitation": 1.93,
+        "windSpeed": 5.1,
+        "soilMoisture": 0.335,
+        "weatherText": "雷阵雨",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440104.jpg",
@@ -143,13 +143,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.7,
-        "humidity": 96,
-        "precipitation": 0.0,
-        "windSpeed": 7.3,
-        "soilMoisture": 0.132,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 22.2,
+        "humidity": 100,
+        "precipitation": 2.08,
+        "windSpeed": 2.2,
+        "soilMoisture": 0.337,
+        "weatherText": "雷阵雨",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440105.jpg",
@@ -172,13 +172,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.7,
-        "humidity": 96,
-        "precipitation": 0.0,
-        "windSpeed": 7.3,
-        "soilMoisture": 0.132,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 22.2,
+        "humidity": 100,
+        "precipitation": 2.08,
+        "windSpeed": 2.2,
+        "soilMoisture": 0.337,
+        "weatherText": "雷阵雨",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440106.jpg",
@@ -201,13 +201,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.7,
+        "temperature": 22.9,
         "humidity": 96,
-        "precipitation": 0.0,
-        "windSpeed": 7.3,
-        "soilMoisture": 0.142,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "precipitation": 1.93,
+        "windSpeed": 5.1,
+        "soilMoisture": 0.335,
+        "weatherText": "雷阵雨",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440111.jpg",
@@ -230,13 +230,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.8,
-        "humidity": 95,
-        "precipitation": 0.0,
-        "windSpeed": 6.5,
-        "soilMoisture": 0.177,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 22.7,
+        "humidity": 98,
+        "precipitation": 1.78,
+        "windSpeed": 2.0,
+        "soilMoisture": 0.333,
+        "weatherText": "雷阵雨",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440112.jpg",
@@ -259,13 +259,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 24.1,
-        "humidity": 94,
-        "precipitation": 0.0,
-        "windSpeed": 4.6,
-        "soilMoisture": 0.189,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 24.0,
+        "humidity": 96,
+        "precipitation": 0.05,
+        "windSpeed": 8.3,
+        "soilMoisture": 0.24,
+        "weatherText": "毛毛雨",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440114.jpg",
@@ -288,13 +288,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.6,
-        "humidity": 96,
-        "precipitation": 0.0,
-        "windSpeed": 6.1,
-        "soilMoisture": 0.22,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 24.1,
+        "humidity": 97,
+        "precipitation": 0.15,
+        "windSpeed": 11.9,
+        "soilMoisture": 0.305,
+        "weatherText": "未知",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440113.jpg",
@@ -318,12 +318,12 @@
       },
       "weather": {
         "temperature": 24.2,
-        "humidity": 94,
-        "precipitation": 0.0,
-        "windSpeed": 13.2,
+        "humidity": 96,
+        "precipitation": 0.08,
+        "windSpeed": 11.4,
         "soilMoisture": 0.0,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "weatherText": "毛毛雨",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440115.jpg",
@@ -346,13 +346,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.0,
-        "humidity": 96,
-        "precipitation": 0.0,
-        "windSpeed": 5.4,
-        "soilMoisture": 0.379,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 22.4,
+        "humidity": 99,
+        "precipitation": 2.03,
+        "windSpeed": 3.9,
+        "soilMoisture": 0.5,
+        "weatherText": "雷阵雨",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440118.jpg",
@@ -375,13 +375,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.4,
-        "humidity": 94,
-        "precipitation": 0.0,
-        "windSpeed": 10.6,
-        "soilMoisture": 0.294,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 22.6,
+        "humidity": 98,
+        "precipitation": 0.5,
+        "windSpeed": 4.0,
+        "soilMoisture": 0.375,
+        "weatherText": "阵雨",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440117.jpg",
@@ -414,13 +414,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.8,
-        "humidity": 95,
-        "precipitation": 0.0,
-        "windSpeed": 6.5,
-        "soilMoisture": 0.177,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 22.7,
+        "humidity": 98,
+        "precipitation": 1.78,
+        "windSpeed": 2.0,
+        "soilMoisture": 0.333,
+        "weatherText": "雷阵雨",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440112-01.jpg",
@@ -472,13 +472,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 24.0,
-        "humidity": 94,
-        "precipitation": 0.0,
-        "windSpeed": 5.9,
-        "soilMoisture": 0.179,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 23.7,
+        "humidity": 97,
+        "precipitation": 0.28,
+        "windSpeed": 6.5,
+        "soilMoisture": 0.243,
+        "weatherText": "未知",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440112-02.jpg",
@@ -530,13 +530,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.8,
-        "humidity": 95,
-        "precipitation": 0.0,
-        "windSpeed": 6.5,
-        "soilMoisture": 0.177,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 22.7,
+        "humidity": 98,
+        "precipitation": 1.78,
+        "windSpeed": 2.0,
+        "soilMoisture": 0.333,
+        "weatherText": "雷阵雨",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440112-03.jpg",
@@ -553,12 +553,12 @@
         },
         {
           "file": "/township-photo/440112-03_2.jpg",
-          "title": "集文化“两创”之力 成富民惠民乐民之事",
-          "sourceUrl": "https://pinglun.sdnews.com.cn/lj/202302/t20230217_4179470.htm",
+          "title": "产业园区_工业园区招商_产业园区出租出售信息 - 园区云招商中国产业园_企业选址信息门户网站",
+          "sourceUrl": "https://www.parkchn.com/category/list-7-3313-0-0-0-89.html",
           "searchQuery": "黄埔区鱼珠街道 农田 稻田 果园 鱼塘 实景",
-          "bytes": 876396,
-          "width": 800,
-          "height": 649
+          "bytes": 583444,
+          "width": 1400,
+          "height": 787
         }
       ],
       "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
@@ -588,13 +588,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 24.0,
-        "humidity": 94,
-        "precipitation": 0.0,
-        "windSpeed": 5.9,
-        "soilMoisture": 0.179,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 23.7,
+        "humidity": 97,
+        "precipitation": 0.28,
+        "windSpeed": 6.5,
+        "soilMoisture": 0.243,
+        "weatherText": "未知",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440112-04.jpg",
@@ -646,13 +646,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 24.0,
-        "humidity": 94,
-        "precipitation": 0.0,
-        "windSpeed": 5.9,
-        "soilMoisture": 0.179,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 23.7,
+        "humidity": 97,
+        "precipitation": 0.28,
+        "windSpeed": 6.5,
+        "soilMoisture": 0.243,
+        "weatherText": "未知",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440112-05.jpg",
@@ -704,13 +704,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 24.0,
-        "humidity": 94,
-        "precipitation": 0.0,
-        "windSpeed": 5.9,
-        "soilMoisture": 0.179,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 23.7,
+        "humidity": 97,
+        "precipitation": 0.28,
+        "windSpeed": 6.5,
+        "soilMoisture": 0.243,
+        "weatherText": "未知",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440112-06.jpg",
@@ -762,13 +762,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.5,
-        "humidity": 95,
-        "precipitation": 0.0,
-        "windSpeed": 4.8,
-        "soilMoisture": 0.252,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 24.1,
+        "humidity": 97,
+        "precipitation": 0.13,
+        "windSpeed": 8.9,
+        "soilMoisture": 0.317,
+        "weatherText": "未知",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440112-07.jpg",
@@ -820,13 +820,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.6,
-        "humidity": 96,
-        "precipitation": 0.0,
-        "windSpeed": 5.8,
-        "soilMoisture": 0.212,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 22.9,
+        "humidity": 98,
+        "precipitation": 1.15,
+        "windSpeed": 3.2,
+        "soilMoisture": 0.334,
+        "weatherText": "雷阵雨",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440112-08.jpg",
@@ -878,13 +878,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 24.0,
-        "humidity": 95,
-        "precipitation": 0.0,
-        "windSpeed": 6.0,
-        "soilMoisture": 0.059,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 23.0,
+        "humidity": 99,
+        "precipitation": 0.4,
+        "windSpeed": 4.5,
+        "soilMoisture": 0.135,
+        "weatherText": "雷阵雨",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440112-09.jpg",
@@ -892,21 +892,21 @@
       "photos": [
         {
           "file": "/township-photo/440112-09_1.jpg",
-          "title": "珠海“五一”期间这场徒步，紧急新增170个名额！手慢无！",
-          "sourceUrl": "https://so.html5.qq.com/page/real/search_news?docid=70000021_153662dfa5714952",
-          "searchQuery": "黄埔区夏港街道 农田 稻田 果园 鱼塘 实景",
-          "bytes": 131473,
-          "width": 1080,
-          "height": 720
-        },
-        {
-          "file": "/township-photo/440112-09_2.jpg",
           "title": "集文化“两创”之力 成富民惠民乐民之事",
           "sourceUrl": "https://pinglun.sdnews.com.cn/lj/202302/t20230217_4179470.htm",
           "searchQuery": "黄埔区夏港街道 农田 稻田 果园 鱼塘 实景",
           "bytes": 876396,
           "width": 800,
           "height": 649
+        },
+        {
+          "file": "/township-photo/440112-09_2.jpg",
+          "title": "产业园区_工业园区招商_产业园区出租出售信息 - 园区云招商中国产业园_企业选址信息门户网站",
+          "sourceUrl": "https://www.parkchn.com/category/list-7-3313-0-0-0-89.html",
+          "searchQuery": "黄埔区夏港街道 农田 稻田 果园 鱼塘 实景",
+          "bytes": 583444,
+          "width": 1400,
+          "height": 787
         }
       ],
       "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
@@ -936,13 +936,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 22.6,
-        "humidity": 96,
-        "precipitation": 0.0,
-        "windSpeed": 8.4,
-        "soilMoisture": 0.262,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 21.8,
+        "humidity": 99,
+        "precipitation": 0.9,
+        "windSpeed": 8.8,
+        "soilMoisture": 0.355,
+        "weatherText": "雷阵雨",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440112-10.jpg",
@@ -979,8 +979,8 @@
       "nameCheck": {
         "verified": true,
         "matched": [
-          "广州市$黄埔区$$黄埔区联和街道办事处$257$",
           "广州市$黄埔区$$联和街道$257$",
+          "广州市$黄埔区$$黄埔区联和街道办事处$257$",
           "广州市$黄埔区$$黄埔区联和街道山下村山下横街三巷-11号楼$257$"
         ]
       },
@@ -994,13 +994,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 22.6,
-        "humidity": 96,
-        "precipitation": 0.0,
-        "windSpeed": 8.4,
-        "soilMoisture": 0.262,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 21.8,
+        "humidity": 99,
+        "precipitation": 0.9,
+        "windSpeed": 8.8,
+        "soilMoisture": 0.355,
+        "weatherText": "雷阵雨",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440112-11.jpg",
@@ -1052,13 +1052,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.4,
-        "humidity": 97,
-        "precipitation": 0.0,
-        "windSpeed": 7.1,
-        "soilMoisture": 0.192,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 22.6,
+        "humidity": 100,
+        "precipitation": 0.83,
+        "windSpeed": 5.8,
+        "soilMoisture": 0.303,
+        "weatherText": "未知",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440112-12.jpg",
@@ -1110,13 +1110,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 22.8,
-        "humidity": 98,
-        "precipitation": 0.0,
-        "windSpeed": 7.5,
-        "soilMoisture": 0.378,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 22.3,
+        "humidity": 99,
+        "precipitation": 1.58,
+        "windSpeed": 4.4,
+        "soilMoisture": 0.501,
+        "weatherText": "雷阵雨",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440112-13.jpg",
@@ -1166,13 +1166,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 24.0,
-        "humidity": 94,
-        "precipitation": 0.0,
-        "windSpeed": 5.9,
-        "soilMoisture": 0.179,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 23.7,
+        "humidity": 97,
+        "precipitation": 0.28,
+        "windSpeed": 6.5,
+        "soilMoisture": 0.243,
+        "weatherText": "未知",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440112-14.jpg",
@@ -1224,13 +1224,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.0,
-        "humidity": 96,
-        "precipitation": 0.0,
-        "windSpeed": 5.4,
-        "soilMoisture": 0.379,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 22.4,
+        "humidity": 99,
+        "precipitation": 2.03,
+        "windSpeed": 3.9,
+        "soilMoisture": 0.5,
+        "weatherText": "雷阵雨",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440118-01.jpg",
@@ -1282,13 +1282,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.0,
-        "humidity": 97,
-        "precipitation": 0.0,
-        "windSpeed": 9.0,
-        "soilMoisture": 0.256,
-        "weatherText": "雾",
-        "time": "2026-12-07T06:00",
+        "temperature": 22.6,
+        "humidity": 98,
+        "precipitation": 0.5,
+        "windSpeed": 10.1,
+        "soilMoisture": 0.36,
+        "weatherText": "阵雨",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440118-02.jpg",
@@ -1339,13 +1339,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.2,
-        "humidity": 97,
-        "precipitation": 0.0,
+        "temperature": 22.7,
+        "humidity": 99,
+        "precipitation": 0.8,
         "windSpeed": 8.0,
-        "soilMoisture": 0.246,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "soilMoisture": 0.386,
+        "weatherText": "雷阵雨",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440118-03.jpg",
@@ -1397,13 +1397,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.0,
-        "humidity": 97,
-        "precipitation": 0.0,
-        "windSpeed": 9.0,
-        "soilMoisture": 0.256,
-        "weatherText": "雾",
-        "time": "2026-12-07T06:00",
+        "temperature": 22.6,
+        "humidity": 98,
+        "precipitation": 0.5,
+        "windSpeed": 10.1,
+        "soilMoisture": 0.36,
+        "weatherText": "阵雨",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440118-04.jpg",
@@ -1420,8 +1420,8 @@
         },
         {
           "file": "/township-photo/440118-04_2.jpg",
-          "title": "小红本儿见证独生子女成长史 当年5元补助很值钱",
-          "sourceUrl": "https://jy.sdnews.com.cn/yw/201511/t20151116_2000513.html",
+          "title": "最新人事任免",
+          "sourceUrl": "https://sd.sdnews.com.cn/heze/xwzx/202109/t20210918_2964553.htm",
           "searchQuery": "增城区荔湖街道 农田 稻田 果园 鱼塘 实景",
           "bytes": 876396,
           "width": 800,
@@ -1455,13 +1455,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.0,
-        "humidity": 98,
-        "precipitation": 0.0,
-        "windSpeed": 6.5,
-        "soilMoisture": 0.277,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 22.6,
+        "humidity": 99,
+        "precipitation": 1.25,
+        "windSpeed": 4.8,
+        "soilMoisture": 0.393,
+        "weatherText": "雷阵雨",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440118-05.jpg",
@@ -1513,13 +1513,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.0,
-        "humidity": 98,
-        "precipitation": 0.0,
-        "windSpeed": 6.5,
-        "soilMoisture": 0.277,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 22.6,
+        "humidity": 99,
+        "precipitation": 1.25,
+        "windSpeed": 4.8,
+        "soilMoisture": 0.393,
+        "weatherText": "雷阵雨",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440118-06.jpg",
@@ -1571,13 +1571,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.4,
+        "temperature": 23.8,
         "humidity": 96,
-        "precipitation": 0.0,
-        "windSpeed": 4.8,
-        "soilMoisture": 0.136,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "precipitation": 0.15,
+        "windSpeed": 5.5,
+        "soilMoisture": 0.195,
+        "weatherText": "未知",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440118-07.jpg",
@@ -1629,13 +1629,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.2,
-        "humidity": 97,
-        "precipitation": 0.0,
+        "temperature": 22.7,
+        "humidity": 99,
+        "precipitation": 0.8,
         "windSpeed": 8.0,
-        "soilMoisture": 0.246,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "soilMoisture": 0.386,
+        "weatherText": "雷阵雨",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440118-08.jpg",
@@ -1687,13 +1687,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.0,
-        "humidity": 97,
-        "precipitation": 0.0,
-        "windSpeed": 9.0,
-        "soilMoisture": 0.256,
-        "weatherText": "雾",
-        "time": "2026-12-07T06:00",
+        "temperature": 22.6,
+        "humidity": 98,
+        "precipitation": 0.5,
+        "windSpeed": 10.1,
+        "soilMoisture": 0.36,
+        "weatherText": "阵雨",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440118-09.jpg",
@@ -1745,13 +1745,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.0,
-        "humidity": 98,
-        "precipitation": 0.0,
-        "windSpeed": 6.5,
-        "soilMoisture": 0.277,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 22.6,
+        "humidity": 99,
+        "precipitation": 1.25,
+        "windSpeed": 4.8,
+        "soilMoisture": 0.393,
+        "weatherText": "雷阵雨",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440118-10.jpg",
@@ -1803,13 +1803,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.0,
-        "humidity": 96,
-        "precipitation": 0.0,
-        "windSpeed": 5.4,
-        "soilMoisture": 0.379,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 22.4,
+        "humidity": 99,
+        "precipitation": 2.03,
+        "windSpeed": 3.9,
+        "soilMoisture": 0.5,
+        "weatherText": "雷阵雨",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440118-11.jpg",
@@ -1861,13 +1861,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.5,
-        "humidity": 94,
-        "precipitation": 0.0,
-        "windSpeed": 8.7,
-        "soilMoisture": 0.279,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 22.9,
+        "humidity": 99,
+        "precipitation": 0.18,
+        "windSpeed": 6.0,
+        "soilMoisture": 0.336,
+        "weatherText": "未知",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440118-12.jpg",
@@ -1919,13 +1919,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 22.9,
-        "humidity": 98,
-        "precipitation": 0.0,
-        "windSpeed": 7.8,
-        "soilMoisture": 0.395,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 22.3,
+        "humidity": 99,
+        "precipitation": 0.78,
+        "windSpeed": 4.5,
+        "soilMoisture": 0.491,
+        "weatherText": "雷阵雨",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440118-13.jpg",
@@ -1977,13 +1977,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.6,
-        "humidity": 96,
-        "precipitation": 0.0,
-        "windSpeed": 6.1,
-        "soilMoisture": 0.22,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 24.1,
+        "humidity": 97,
+        "precipitation": 0.15,
+        "windSpeed": 11.9,
+        "soilMoisture": 0.305,
+        "weatherText": "未知",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440113-01.jpg",
@@ -2021,8 +2021,8 @@
         "verified": true,
         "matched": [
           "广州市$番禺区$$番禺区东环街道办事处$257$",
-          "广州市$番禺区$$番禺区东环街道便民服务中心$257$",
-          "广州市$番禺区$$东环街道$257$"
+          "广州市$番禺区$$东环街道$257$",
+          "广州市$番禺区$$番禺区东环街道便民服务中心$257$"
         ]
       },
       "sample": {
@@ -2035,13 +2035,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.6,
-        "humidity": 96,
-        "precipitation": 0.0,
-        "windSpeed": 6.1,
-        "soilMoisture": 0.22,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 24.1,
+        "humidity": 97,
+        "precipitation": 0.15,
+        "windSpeed": 11.9,
+        "soilMoisture": 0.305,
+        "weatherText": "未知",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440113-02.jpg",
@@ -2093,13 +2093,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.6,
-        "humidity": 96,
-        "precipitation": 0.0,
-        "windSpeed": 6.1,
-        "soilMoisture": 0.22,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 24.1,
+        "humidity": 97,
+        "precipitation": 0.15,
+        "windSpeed": 11.9,
+        "soilMoisture": 0.305,
+        "weatherText": "未知",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440113-03.jpg",
@@ -2136,8 +2136,8 @@
       "nameCheck": {
         "verified": true,
         "matched": [
-          "广州市$番禺区$$大石街道办事处$257$",
           "广州市$番禺区$$大石街道$257$",
+          "广州市$番禺区$$大石街道办事处$257$",
           "广州市$番禺区$$大石街道办-公交车站$257$"
         ]
       },
@@ -2151,13 +2151,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.6,
-        "humidity": 96,
-        "precipitation": 0.0,
-        "windSpeed": 6.1,
-        "soilMoisture": 0.22,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 24.1,
+        "humidity": 97,
+        "precipitation": 0.15,
+        "windSpeed": 11.9,
+        "soilMoisture": 0.305,
+        "weatherText": "未知",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440113-04.jpg",
@@ -2209,13 +2209,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.6,
-        "humidity": 96,
-        "precipitation": 0.0,
-        "windSpeed": 6.1,
-        "soilMoisture": 0.22,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 24.1,
+        "humidity": 97,
+        "precipitation": 0.15,
+        "windSpeed": 11.9,
+        "soilMoisture": 0.305,
+        "weatherText": "未知",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440113-05.jpg",
@@ -2252,8 +2252,8 @@
       "nameCheck": {
         "verified": true,
         "matched": [
-          "广州市$番禺区$$广州市番禺区人民政府钟村街道办事处$257$",
           "广州市$番禺区$$番禺区钟村街道便民服务中心$257$",
+          "广州市$番禺区$$广州市番禺区人民政府钟村街道办事处$257$",
           "广州市$番禺区$$钟村街道$257$"
         ]
       },
@@ -2267,13 +2267,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.6,
-        "humidity": 96,
-        "precipitation": 0.0,
-        "windSpeed": 6.1,
-        "soilMoisture": 0.22,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 24.1,
+        "humidity": 97,
+        "precipitation": 0.15,
+        "windSpeed": 11.9,
+        "soilMoisture": 0.305,
+        "weatherText": "未知",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440113-06.jpg",
@@ -2325,13 +2325,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.6,
-        "humidity": 96,
-        "precipitation": 0.0,
-        "windSpeed": 5.8,
-        "soilMoisture": 0.212,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 22.9,
+        "humidity": 98,
+        "precipitation": 1.15,
+        "windSpeed": 3.2,
+        "soilMoisture": 0.334,
+        "weatherText": "雷阵雨",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440113-07.jpg",
@@ -2382,13 +2382,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.6,
-        "humidity": 96,
-        "precipitation": 0.0,
-        "windSpeed": 5.8,
-        "soilMoisture": 0.212,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 22.9,
+        "humidity": 98,
+        "precipitation": 1.15,
+        "windSpeed": 3.2,
+        "soilMoisture": 0.334,
+        "weatherText": "雷阵雨",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440113-08.jpg",
@@ -2438,13 +2438,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.6,
-        "humidity": 96,
-        "precipitation": 0.0,
-        "windSpeed": 6.1,
-        "soilMoisture": 0.22,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 24.1,
+        "humidity": 97,
+        "precipitation": 0.15,
+        "windSpeed": 11.9,
+        "soilMoisture": 0.305,
+        "weatherText": "未知",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440113-09.jpg",
@@ -2496,13 +2496,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.6,
-        "humidity": 96,
-        "precipitation": 0.0,
-        "windSpeed": 6.1,
-        "soilMoisture": 0.22,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 24.1,
+        "humidity": 97,
+        "precipitation": 0.15,
+        "windSpeed": 11.9,
+        "soilMoisture": 0.305,
+        "weatherText": "未知",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440113-10.jpg",
@@ -2554,18 +2554,37 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.8,
-        "humidity": 96,
-        "precipitation": 0.0,
-        "windSpeed": 8.0,
-        "soilMoisture": 0.075,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 24.0,
+        "humidity": 97,
+        "precipitation": 0.18,
+        "windSpeed": 13.5,
+        "soilMoisture": 0.167,
+        "weatherText": "未知",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440113-11.jpg",
       "tiles": 25,
-      "photos": [],
+      "photos": [
+        {
+          "file": "/township-photo/440113-11_1.jpg",
+          "title": "最新人事任免",
+          "sourceUrl": "https://sd.sdnews.com.cn/heze/xwzx/202109/t20210918_2964553.htm",
+          "searchQuery": "番禺区石碁镇 农田 稻田 果园 鱼塘 实景",
+          "bytes": 876396,
+          "width": 800,
+          "height": 649
+        },
+        {
+          "file": "/township-photo/440113-11_2.jpg",
+          "title": "广州番禺石基6亩农用地出租，有鱼塘，可养殖，可种植",
+          "sourceUrl": "https://www.ymt.com/supply/61241157",
+          "searchQuery": "番禺区石碁镇 农田 稻田 果园 鱼塘 实景",
+          "bytes": 194571,
+          "width": 800,
+          "height": 599
+        }
+      ],
       "photoSource": "搜狗图片开放检索（原图站点见 sourceUrl；教学演示用）"
     },
     {
@@ -2593,13 +2612,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.8,
-        "humidity": 96,
-        "precipitation": 0.0,
-        "windSpeed": 8.0,
-        "soilMoisture": 0.075,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 24.0,
+        "humidity": 97,
+        "precipitation": 0.18,
+        "windSpeed": 13.5,
+        "soilMoisture": 0.167,
+        "weatherText": "未知",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440113-12.jpg",
@@ -2651,13 +2670,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.8,
-        "humidity": 95,
-        "precipitation": 0.0,
-        "windSpeed": 6.5,
-        "soilMoisture": 0.177,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 22.7,
+        "humidity": 98,
+        "precipitation": 1.78,
+        "windSpeed": 2.0,
+        "soilMoisture": 0.333,
+        "weatherText": "雷阵雨",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440113-13.jpg",
@@ -2709,13 +2728,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.6,
-        "humidity": 96,
-        "precipitation": 0.0,
-        "windSpeed": 5.8,
-        "soilMoisture": 0.212,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 22.9,
+        "humidity": 98,
+        "precipitation": 1.15,
+        "windSpeed": 3.2,
+        "soilMoisture": 0.334,
+        "weatherText": "雷阵雨",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440113-14.jpg",
@@ -2768,12 +2787,12 @@
       },
       "weather": {
         "temperature": 24.2,
-        "humidity": 94,
-        "precipitation": 0.0,
-        "windSpeed": 13.2,
+        "humidity": 96,
+        "precipitation": 0.08,
+        "windSpeed": 11.4,
         "soilMoisture": 0.0,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "weatherText": "毛毛雨",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440115-01.jpg",
@@ -2824,13 +2843,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 24.3,
-        "humidity": 93,
-        "precipitation": 0.0,
-        "windSpeed": 11.6,
-        "soilMoisture": 0.117,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 24.0,
+        "humidity": 97,
+        "precipitation": 0.23,
+        "windSpeed": 12.4,
+        "soilMoisture": 0.142,
+        "weatherText": "未知",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440115-02.jpg",
@@ -2882,13 +2901,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 24.3,
-        "humidity": 93,
-        "precipitation": 0.0,
-        "windSpeed": 11.6,
-        "soilMoisture": 0.117,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 24.0,
+        "humidity": 97,
+        "precipitation": 0.23,
+        "windSpeed": 12.4,
+        "soilMoisture": 0.142,
+        "weatherText": "未知",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440115-03.jpg",
@@ -2931,13 +2950,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 24.2,
-        "humidity": 95,
-        "precipitation": 0.0,
-        "windSpeed": 14.0,
-        "soilMoisture": 0.089,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 24.3,
+        "humidity": 98,
+        "precipitation": 0.05,
+        "windSpeed": 12.8,
+        "soilMoisture": 0.106,
+        "weatherText": "毛毛雨",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440115-04.jpg",
@@ -2990,12 +3009,12 @@
       },
       "weather": {
         "temperature": 24.2,
-        "humidity": 94,
-        "precipitation": 0.0,
-        "windSpeed": 13.2,
+        "humidity": 96,
+        "precipitation": 0.08,
+        "windSpeed": 11.4,
         "soilMoisture": 0.0,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "weatherText": "毛毛雨",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440115-05.jpg",
@@ -3048,12 +3067,12 @@
       },
       "weather": {
         "temperature": 24.2,
-        "humidity": 94,
-        "precipitation": 0.0,
-        "windSpeed": 13.2,
+        "humidity": 96,
+        "precipitation": 0.08,
+        "windSpeed": 11.4,
         "soilMoisture": 0.0,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "weatherText": "毛毛雨",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440115-06.jpg",
@@ -3090,8 +3109,8 @@
       "nameCheck": {
         "verified": true,
         "matched": [
-          "广州市$南沙区$$东涌镇人民政府$257$",
           "广州市$南沙区$$东涌镇$257$",
+          "广州市$南沙区$$东涌镇人民政府$257$",
           "广州市$南沙区$$东涌镇政务服务中心$257$"
         ]
       },
@@ -3105,13 +3124,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.7,
-        "humidity": 96,
-        "precipitation": 0.0,
-        "windSpeed": 8.5,
-        "soilMoisture": 0.257,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 24.0,
+        "humidity": 98,
+        "precipitation": 0.23,
+        "windSpeed": 12.3,
+        "soilMoisture": 0.354,
+        "weatherText": "未知",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440115-07.jpg",
@@ -3150,7 +3169,7 @@
         "matched": [
           "广州市$南沙区$$大岗镇人民政府$257$",
           "广州市$南沙区$$大岗镇$257$",
-          "广州市$南沙区$$南沙区大岗镇便民服务中心$257$"
+          "广州市$南沙区$$大岗镇政府-公交车站$257$"
         ]
       },
       "sample": {
@@ -3163,13 +3182,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.6,
-        "humidity": 96,
-        "precipitation": 0.0,
-        "windSpeed": 6.1,
-        "soilMoisture": 0.22,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 24.1,
+        "humidity": 97,
+        "precipitation": 0.15,
+        "windSpeed": 11.9,
+        "soilMoisture": 0.305,
+        "weatherText": "未知",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440115-08.jpg",
@@ -3221,13 +3240,13 @@
         "method": "Esri World Imagery z13→z15 真彩色影像绿度自动选点（非官方耕地红线）"
       },
       "weather": {
-        "temperature": 23.6,
-        "humidity": 96,
-        "precipitation": 0.0,
-        "windSpeed": 6.1,
-        "soilMoisture": 0.22,
-        "weatherText": "阴",
-        "time": "2026-12-07T06:00",
+        "temperature": 24.1,
+        "humidity": 97,
+        "precipitation": 0.15,
+        "windSpeed": 11.9,
+        "soilMoisture": 0.305,
+        "weatherText": "未知",
+        "time": "2026-12-08T06:00",
         "source": "Open-Meteo CC-BY 4.0"
       },
       "image": "/township/440115-09.jpg",
