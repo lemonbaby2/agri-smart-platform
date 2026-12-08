@@ -36,18 +36,16 @@ note = """帮帮农智慧农业平台 1.0.34 交付物（Gitee Release）
 
 【文件清单】
 - AgriSmartPlatform-Setup-1.0.34.exe.part-*  Windows 安装包分卷（90MB/卷）
-- AgriSmartPlatform-src-1.0.34.zip.part-*    全量源码包分卷（90MB/卷）
+- AgriSmartPlatform-src-1.0.34-lite.zip      源码精简包（18MB，代码/文档/配置全保留，单文件）
 - app-release.apk                            安卓 APK（含原生 SPP，已签名）
 - qr-install-page.png / qr-apk-direct.png    扫码安装二维码
 - 蓝牙大棚_技术融合全景分析.md                技术融合分析文档
 
 【合并】Windows CMD（在本目录执行）：
   copy /b AgriSmartPlatform-Setup-1.0.34.exe.part-* AgriSmartPlatform-Setup-1.0.34.exe
-  copy /b AgriSmartPlatform-src-1.0.34.zip.part-* AgriSmartPlatform-src-1.0.34.zip
 
 【合并】Linux / macOS：
   cat AgriSmartPlatform-Setup-1.0.34.exe.part-* > AgriSmartPlatform-Setup-1.0.34.exe
-  cat AgriSmartPlatform-src-1.0.34.zip.part-* > AgriSmartPlatform-src-1.0.34.zip
 
 【SHA256 校验】完整值见 installer/latest.json。合并后校验：
   certutil -hashfile 文件名 SHA256   (Windows)

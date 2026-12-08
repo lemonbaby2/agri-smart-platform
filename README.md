@@ -529,15 +529,15 @@ Gitee 免费仓库**单附件上限 100 MB**。自 1.0.34 起，Windows 安装�
 | 交付物 | 大小 | GitHub Releases | Gitee 发行版 |
 |---|---|---|---|
 | `AgriSmartPlatform-Setup-1.0.34.exe` | 702 MB | ✅ 单文件 | ✅ 8 个分卷（`*.exe.part-00` … `part-07`） |
-| `AgriSmartPlatform-src-1.0.34.zip` | 444 MB | ✅ 单文件 | ✅ 5 个分卷 |
+| `AgriSmartPlatform-src-1.0.34.zip` | 444 MB | ✅ 单文件 | ✅ Git 仓库已完整同步（1435 文件） |
+| `AgriSmartPlatform-src-1.0.34-lite.zip` | 18 MB | — | ✅ 精简包（代码/文档/配置全保留，去大资源）单文件 |
 | `app-release.apk` | 9.6 MB | ✅ | ✅ 单文件（含 BT04A 原生 SPP） |
 | 扫码二维码 / 技术文档 | < 1 MB | ✅ | ✅ |
 
 **Gitee 分卷合并**（在 Release 页面下载全部分卷到同一目录）：
 
 ```bat
-copy /b AgriSmartPlatform-Setup-1.0.34.exe.part-* AgriSmartPlatform-Setup-1.0.34.exe
-copy /b AgriSmartPlatform-src-1.0.34.zip.part-* AgriSmartPlatform-src-1.0.34.zip
+  copy /b AgriSmartPlatform-Setup-1.0.34.exe.part-* AgriSmartPlatform-Setup-1.0.34.exe
 ```
 
 合并后用 `certutil -hashfile <文件> SHA256` 校验，完整值见 `installer/latest.json`。详见 Release 附件的 `README-合并说明.txt`。**代码、文档、APK、安装包在 Gitee 上现已完整同步。**
