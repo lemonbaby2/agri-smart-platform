@@ -3,7 +3,7 @@ import type { CapacitorConfig } from '@capacitor/cli'
 const config: CapacitorConfig = {
   appId: 'com.bangbangagro.app',
   appName: '帮帮农',
-  webDir: 'dist-app',
+  webDir: 'dist-spp',
   // 中文界面 + 关闭缩放，避免表格页面被双指放大后错位
   android: {
     allowMixedContent: true,

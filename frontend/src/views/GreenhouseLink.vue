@@ -10,6 +10,9 @@
         </div>
       </div>
       <div class="gh-hero-right">
+        <div class="chip" :class="sppConnected ? 'on' : 'off'">
+          <i></i> BT04A 串口 {{ sppConnected ? '已连接' : '未连接' }}
+        </div>
         <div class="chip" :class="bleConnected ? 'on' : 'off'">
           <i></i> 本地蓝牙 {{ bleConnected ? '已连接' : '未连接' }}
         </div>
@@ -54,6 +57,38 @@
 
     <!-- ── 通道选择 ── -->
     <div class="gh-channels">
+      <!-- 通道 0：经典蓝牙 SPP —— 唯一能直连压缩包里 BT04A 的路 -->
+      <div class="gh-card ch" :class="{ active: channel === 'spp' }" @click="channel = 'spp'">
+        <div class="ch-top">
+          <span class="ch-ico">🔌</span>
+          <span class="ch-tag" :class="sppConnected ? 'live' : ''">{{ sppConnected ? 'LIVE' : '待连接' }}</span>
+        </div>
+        <h3>BT04A 经典蓝牙（SPP）</h3>
+        <p>压缩包原装模块。先在手机系统蓝牙里配对 BT04A（PIN 1234），再在这里点连接。</p>
+        <el-button
+          v-if="!sppAvailable"
+          type="info"
+          disabled
+          class="ch-btn"
+        >网页不支持，请用 APK</el-button>
+        <el-button
+          v-else-if="!sppEnabled"
+          type="warning"
+          :loading="sppBusy"
+          class="ch-btn"
+          @click="enableSpp"
+        >开启蓝牙 / 授权</el-button>
+        <el-button
+          v-else
+          type="primary"
+          :loading="sppBusy"
+          class="ch-btn"
+          @click="openSppPicker"
+        >{{ sppConnected ? '断开连接' : '选择已配对设备' }}</el-button>
+        <div v-if="sppName" class="ch-meta">已连：{{ sppName }}</div>
+        <div v-else class="ch-meta">仅 APK 内置此通道</div>
+      </div>
+
       <div class="gh-card ch" :class="{ active: channel === 'ble' }" @click="channel = 'ble'">
         <div class="ch-top">
           <span class="ch-ico">📶</span>
@@ -191,7 +226,7 @@
       <div class="card-head">
         <h3>环境曲线</h3>
         <div class="head-right">
-          <span class="mode-hint">数据源：{{ channel === 'ble' ? '本地蓝牙实时帧' : '网关上报历史（/ble-field/history）' }}</span>
+          <span class="mode-hint">数据源：{{ channel === 'spp' ? 'BT04A 串口实时帧' : (channel === 'ble' ? '本地蓝牙实时帧' : '网关上报历史（/ble-field/history）') }}</span>
           <el-button size="small" @click="clearChart">清空</el-button>
         </div>
       </div>
@@ -217,6 +252,26 @@
         <div v-if="!logs.length" class="gh-empty small">暂无通信。连上后这里会显示每一帧的原文与解析结果。</div>
       </div>
     </div>
+
+    <!-- SPP 设备选择弹窗 -->
+    <el-dialog v-model="sppPickerOpen" title="选择已配对的蓝牙设备" width="420px">
+      <div v-if="!pairedDevices.length" class="gh-empty small">
+        没有已配对设备。请先在手机「设置 → 蓝牙」里搜索并配对 BT04A（PIN 多为 1234 或 0000），再回来刷新。
+      </div>
+      <div v-for="d in pairedDevices" :key="d.address" class="spp-dev">
+        <div>
+          <b>{{ d.name }}</b>
+          <small>{{ d.address }}</small>
+        </div>
+        <el-tag v-if="d.likelySpp" size="small" type="success">疑似模块</el-tag>
+        <el-button size="small" type="primary" :loading="sppBusy"
+                   @click="connectSpp(d.address, d.name)">连接</el-button>
+      </div>
+      <template #footer>
+        <el-button @click="refreshPaired">刷新列表</el-button>
+        <el-button @click="sppPickerOpen = false">关闭</el-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
@@ -249,6 +304,15 @@ export default {
       bleDeviceName: '',
       bleTxChar: null,
 
+      /* 经典蓝牙 SPP —— APK 里由原生插件提供，网页上不可用 */
+      sppAvailable: false,
+      sppEnabled: false,
+      sppConnected: false,
+      sppBusy: false,
+      sppName: '',
+      pairedDevices: [],
+      sppPickerOpen: false,
+
       devices: [],
       selectedDevice: '',
       remoteOnline: false,
@@ -271,7 +335,7 @@ export default {
 
   computed: {
     canControl() {
-      return this.bleConnected || this.remoteOnline
+      return this.sppConnected || this.bleConnected || this.remoteOnline
     },
 
     metrics() {
@@ -325,18 +389,20 @@ export default {
     }
   },
 
-  mounted() {
+  async mounted() {
     this.pageOrigin = window.location.origin
     this.btSupported = this.checkBtSupport()
     this.initChart()
     this.refreshDevices()
     this.pollTimer = setInterval(this.pollRemote, 3000)
+    await this.initSpp()
   },
 
   beforeUnmount() {
     if (this.pollTimer) clearInterval(this.pollTimer)
     if (this.chart) { this.chart.dispose(); this.chart = null }
     this.disconnectBle(true)
+    this.disconnectSpp(true)
   },
 
   methods: {
@@ -347,6 +413,121 @@ export default {
         location.protocol === 'https:' ||
         ['localhost', '127.0.0.1'].includes(location.hostname)
       return !!secure
+    },
+
+    /* ══════════ 通道 0：经典蓝牙 SPP（仅 APK 内可用）══════════
+       坑：Web 端 registerPlugin('BtSpp') 不会抛错，而是返回一个代理对象——
+       所有方法"都存在"（typeof p.connect === 'function' 为真），但一调用就
+       抛 "BtSpp plugin is not implemented on web" 的 pageerror。
+       必须先判 isNativePlatform()，不能只看方法是否存在。 */
+    async getSpp() {
+      try {
+        const mod = await import('@capacitor/core')
+        if (!mod.Capacitor || !mod.Capacitor.isNativePlatform()) return null
+        const p = mod.registerPlugin ? mod.registerPlugin('BtSpp') : null
+        return p && typeof p.connect === 'function' ? p : null
+      } catch (e) {
+        return null
+      }
+    },
+
+    async initSpp() {
+      const p = await this.getSpp()
+      this.sppPlugin = p
+      this.sppAvailable = !!p
+      if (!p) return
+      try {
+        const st = await p.isAvailable()
+        this.sppEnabled = !!(st.enabled && st.permission)
+        p.addListener('data', (ev) => {
+          const line = (ev && ev.line) || ''
+          this.pushLog('SPP', line, 'in')
+          this.handleLine(line)
+        })
+        p.addListener('connected', (ev) => {
+          this.sppConnected = true
+          this.sppName = (ev && ev.name) || 'BT04A'
+          this.channel = 'spp'
+          this.pushLog('SPP', `已连接 ${this.sppName}`, 'ok')
+          this.$message.success('BT04A 已连接，可以读写了')
+        })
+        p.addListener('disconnected', (ev) => {
+          this.sppConnected = false
+          this.sppName = ''
+          this.pushLog('SPP', `断开：${(ev && ev.reason) || '未知'}`, 'err')
+        })
+        p.addListener('log', (ev) => this.pushLog((ev && ev.tag) || 'SPP', (ev && ev.text) || '', 'out'))
+      } catch (e) {
+        this.pushLog('SPP', `插件初始化失败：${e.message || e}`, 'err')
+      }
+    },
+
+    async enableSpp() {
+      const p = await this.getSpp()
+      if (!p) return
+      this.sppBusy = true
+      try {
+        await p.requestPermission()
+        const st = await p.isAvailable()
+        this.sppEnabled = !!(st.enabled && st.permission)
+        if (!st.enabled) {
+          await p.openSettings()
+          this.$message.warning('请在系统设置里打开蓝牙，然后回来重试')
+        } else if (!st.permission) {
+          this.$message.error('蓝牙权限被拒绝，请在系统设置里允许')
+        }
+      } catch (e) {
+        this.$message.error(`蓝牙开启失败：${e.message || e}`)
+      } finally {
+        this.sppBusy = false
+      }
+    },
+
+    async openSppPicker() {
+      if (this.sppConnected) {
+        await this.disconnectSpp()
+        return
+      }
+      await this.refreshPaired()
+      this.sppPickerOpen = true
+    },
+
+    async refreshPaired() {
+      const p = await this.getSpp()
+      if (!p) return
+      try {
+        const r = await p.listPaired()
+        this.pairedDevices = (r && r.devices) || []
+        this.pushLog('SPP', `已配对设备 ${this.pairedDevices.length} 台`, 'info')
+      } catch (e) {
+        this.$message.error(`读取已配对设备失败：${e.message || e}`)
+      }
+    },
+
+    async connectSpp(address, name) {
+      const p = await this.getSpp()
+      if (!p) return
+      this.sppBusy = true
+      try {
+        await p.connect({ address })
+        this.sppPickerOpen = false
+        this.pushLog('SPP', `正在连接 ${name} (${address})`, 'info')
+        await p.send({ cmd: '?' }) // 原厂固件不会应答，v2 固件会立刻回一帧
+      } catch (e) {
+        this.$message.error(`连接失败：${e.message || e}`)
+        this.pushLog('ERR', String(e.message || e), 'err')
+      } finally {
+        this.sppBusy = false
+      }
+    },
+
+    async disconnectSpp(silent) {
+      const p = this.sppPlugin || await this.getSpp()
+      if (!p) return
+      try { await p.disconnect() } catch (e) { /* 已断开就忽略 */ }
+      this.sppConnected = false
+      this.sppName = ''
+      if (!silent) this.pushLog('SPP', '手动断开', 'info')
     },
 
     pushLog(dir, text, kind = 'info') {
@@ -579,6 +760,24 @@ export default {
 
     /* ══════════ 下发命令：两条通道走不同路径 ══════════ */
     async send(cmd) {
+      /* 通道 0：SPP 直写 BT04A（只有烧了 v2 固件才解析命令） */
+      if (this.sppConnected) {
+        const p = this.sppPlugin || await this.getSpp()
+        if (!p) return
+        try {
+          await p.send({ cmd })
+          this.pushLog('→', `${cmd} (BT04A SPP)`, 'out')
+          if (!this.sppCommandWarned) {
+            this.sppCommandWarned = true
+            this.$message.info('原厂固件不解析下行命令；要能控制必须烧 firmware/stm32_v2')
+          }
+        } catch (e) {
+          this.pushLog('ERR', `SPP 写入失败 ${e.message || e}`, 'err')
+          this.$message.error('命令发送失败')
+        }
+        return
+      }
+
       if (this.channel === 'ble' && this.bleConnected && this.bleTxChar) {
         try {
           const enc = new TextEncoder().encode(cmd.endsWith('\n') ? cmd : cmd + '\n')
@@ -794,6 +993,15 @@ export default {
   border-radius: 8px; border: 1px dashed #e4e7ed;
 }
 .gh-empty.small { padding: 14px; margin-top: 10px; }
+
+/* 经典蓝牙设备列表 */
+.spp-dev {
+  display: flex; align-items: center; gap: 10px; padding: 10px 4px;
+  border-bottom: 1px solid #ebeef5;
+}
+.spp-dev:last-child { border-bottom: 0; }
+.spp-dev > div:first-child { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.spp-dev small { color: #909399; font-size: 11px; }
 
 @media (max-width: 1100px) {
   .gh-channels { grid-template-columns: 1fr; }

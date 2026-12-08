@@ -4,7 +4,7 @@
 ; ============================================================
 
 #define MyAppName "帮帮农智慧农业平台"
-#define MyAppVersion "1.0.33"
+#define MyAppVersion "1.0.34"
 #define MyAppPublisher "帮帮农智慧农业平台"
 #define MyAppDesc "作物生长状态与病虫害智能诊断系统"
 
@@ -86,6 +86,8 @@ Name: "{app}\logs"; Permissions: users-modify
 Name: "{app}\data\mysql"; Permissions: users-modify; Flags: uninsneveruninstall
 
 [Icons]
+; 开机自启：任务 autostart  previously 只声明没人引用 → 勾了也不生效，现绑定到启动文件夹
+Name: "{commonstartup}\开机静默启动智慧农业平台"; Filename: "{app}\scripts\silent_autostart.vbs"; Tasks: autostart; WorkingDir: "{app}"
 Name: "{autodesktop}\启动智慧农业平台"; Filename: "{app}\启动智慧农业平台.bat"; IconFilename: "{app}\favicon.ico"; WorkingDir: "{app}"; Tasks: desktopicon
 Name: "{autodesktop}\停止智慧农业平台"; Filename: "{app}\停止智慧农业平台.bat"; IconFilename: "{app}\favicon.ico"; WorkingDir: "{app}"; Tasks: desktopicon
 ; 手机 App 安装包：桌面上给个直达入口，拷到手机就能装
