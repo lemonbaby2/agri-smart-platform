@@ -1,10 +1,10 @@
 {
   "startedAt": "2026-12-09T00:00:54+08:00",
-  "finishedAt": "2026-12-09T00:22:09+08:00",
-  "rounds": 1,
+  "finishedAt": "2026-12-09T00:43:41+08:00",
+  "rounds": 2,
   "success": true,
   "summary": {
-    "fetchedAt": "2026-12-09T00:00:55+08:00",
+    "fetchedAt": "2026-12-09T00:22:10+08:00",
     "scope": "广州市 11 区 + 黄埔/增城/番禺/南沙 50 个镇街代表点 + 学校周边",
     "townships": 50,
     "panoramas": 4,
@@ -122,6 +122,97 @@
           "soft": true,
           "seconds": 0,
           "error": "公网入口→GitHub push 失败: fatal: unable to access 'https://github.com/lemonbaby2/agri-entry.git/': Recv failure: Connection was reset"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "startedAt": "2026-12-09T00:22:09+08:00",
+      "ok": true,
+      "steps": [
+        {
+          "step": "抓取四区农田证据",
+          "ok": true,
+          "soft": false,
+          "seconds": 602.9,
+          "error": ""
+        },
+        {
+          "step": "投影拼接验证",
+          "ok": true,
+          "soft": false,
+          "seconds": 6.7,
+          "error": ""
+        },
+        {
+          "step": "卫星实景·最近过境",
+          "ok": true,
+          "soft": true,
+          "seconds": 327.4,
+          "error": ""
+        },
+        {
+          "step": "近村实景拼接",
+          "ok": true,
+          "soft": true,
+          "seconds": 51.5,
+          "error": ""
+        },
+        {
+          "step": "灌入本地 MariaDB",
+          "ok": false,
+          "soft": true,
+          "seconds": 0.4,
+          "error": "Traceback (most recent call last):\n  File \"E:\\现代信息\\agri-smart-platform\\data\\guangdong\\seed_township_local.py\", line 80, in <module>\n    main()\n    ~~~~^^\n  File \"E:\\现代信息\\agri-smart-platform\\data\\guangdong\\seed_township_local.py\", line 74, in main\n    execute(stmts)\n    ~~~~~~~^^^^^^^\n  File \"E:\\现代信息\\agri-smart-platform\\data\\guangdong\\seed_township_local.py\", line 26, in execute\n    raise RuntimeError((p.stderr or p.stdout).strip())\nRuntimeError: WARNING: option --ssl-verify-server-cert is disabled, because of an insecure passwordless login.\n--------------\nDELETE FROM township_farm\n------------"
+        },
+        {
+          "step": "刷新云端 SQLite",
+          "ok": true,
+          "soft": false,
+          "seconds": 0.2,
+          "error": ""
+        },
+        {
+          "step": "重建前端并同步云端 webapp",
+          "ok": true,
+          "soft": true,
+          "seconds": 20.1,
+          "error": ""
+        },
+        {
+          "step": "同步前端/安装版静态资源",
+          "ok": true,
+          "soft": false,
+          "seconds": 2.7,
+          "error": ""
+        },
+        {
+          "step": "同步公网入口静态资源",
+          "ok": true,
+          "soft": false,
+          "seconds": 4.1,
+          "error": ""
+        },
+        {
+          "step": "重建安装包",
+          "ok": true,
+          "soft": true,
+          "seconds": 259.3,
+          "error": ""
+        },
+        {
+          "step": "推送 Gitee",
+          "ok": true,
+          "soft": false,
+          "seconds": 0,
+          "error": ""
+        },
+        {
+          "step": "推送 GitHub Pages 入口",
+          "ok": true,
+          "soft": true,
+          "seconds": 0,
+          "error": ""
         }
       ]
     }
