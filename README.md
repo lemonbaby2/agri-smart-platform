@@ -524,14 +524,21 @@ HSV 空间切分三类叶片像素：
 
 ### 安装包下载：GitHub 与 Gitee 的分工
 
-Gitee 免费仓库**单文件上限 100 MB**，而 Windows 安装包约 504 MB、源码包约 165 MB，物理上无法上传到 Gitee。
-所以两个平台分工如下：
+Gitee 免费仓库**单附件上限 100 MB**。自 1.0.34 起，Windows 安装包与源码包按 **90 MB 分卷**上传 Gitee Release，两个平台都能拿到完整交付物。
 
 | 交付物 | 大小 | GitHub Releases | Gitee 发行版 |
 |---|---|---|---|
-| `AgriSmartPlatform-Setup-1.0.10.exe` | 504 MB | ✅ 可下载 | ❌ 超限，用 GitHub |
-| `AgriSmartPlatform-src-1.0.10.zip` | 165 MB | ✅ 可下载 | ❌ 超限，用 GitHub |
-| `BangBangAgro-App-1.0.3.apk` | 9.5 MB | ✅ 可下载 | ✅ 可下载 |
+| `AgriSmartPlatform-Setup-1.0.34.exe` | 702 MB | ✅ 单文件 | ✅ 8 个分卷（`*.exe.part-00` … `part-07`） |
+| `AgriSmartPlatform-src-1.0.34.zip` | 444 MB | ✅ 单文件 | ✅ 5 个分卷 |
+| `app-release.apk` | 9.6 MB | ✅ | ✅ 单文件（含 BT04A 原生 SPP） |
+| 扫码二维码 / 技术文档 | < 1 MB | ✅ | ✅ |
 
-也就是说：**代码和目录在 Gitee 上完整同步，安卓 APK 在 Gitee 也能直接下；只有 Windows 安装包和源码 zip 必须走 GitHub Releases。**
+**Gitee 分卷合并**（在 Release 页面下载全部分卷到同一目录）：
+
+```bat
+copy /b AgriSmartPlatform-Setup-1.0.34.exe.part-* AgriSmartPlatform-Setup-1.0.34.exe
+copy /b AgriSmartPlatform-src-1.0.34.zip.part-* AgriSmartPlatform-src-1.0.34.zip
+```
+
+合并后用 `certutil -hashfile <文件> SHA256` 校验，完整值见 `installer/latest.json`。详见 Release 附件的 `README-合并说明.txt`。**代码、文档、APK、安装包在 Gitee 上现已完整同步。**
 
