@@ -4,8 +4,8 @@ import os, zipfile
 from pathlib import Path
 
 ROOT = Path(r"E:\现代信息\agri-smart-platform")
-# E 盘安装目录历史发布物较多且已写满，完整包输出到 D 盘交付目录
-OUT = Path(r"D:\AgriSmartPlatform-delivery\AgriSmartPlatform-src-1.0.38-full.zip")
+# 源码包输出到 installer/，与 build_installer 的版本号自增保持一致
+OUT = ROOT / "installer" / "AgriSmartPlatform-src-1.0.42.zip"
 OUT.parent.mkdir(parents=True, exist_ok=True)
 
 # 明确纳入的顶层项
