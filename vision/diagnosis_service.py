@@ -670,6 +670,57 @@ def warmup(verbose=True):
             print(f"[crop-diagnosis] 预热 {name} 失败: {type(e).__name__}: {e}", flush=True)
 
 
+# ------------------------------------------------------------------ 扩展模型（虫害/缺素/更多作物）
+@app.route("/api/extra/models", methods=["GET"])
+def extra_models():
+    try:
+        from extra_models import available
+        return ok({"models": available()})
+    except Exception as e:
+        return err(f"读取扩展模型失败：{type(e).__name__}: {e}")
+
+
+@app.route("/api/extra/detect", methods=["POST"])
+def extra_detect():
+    """扩展检测：可指定单个 model，或留空跑全部已部署模型。"""
+    try:
+        from extra_models import available, detect
+        if "file" not in request.files:
+            return err("缺少 file 参数", "400")
+        conf = float(request.form.get("conf") or 0.35)
+        conf = max(0.05, min(0.95, conf))
+        model_name = (request.form.get("model") or "").strip()
+        img = read_image(request.files["file"])
+        deployed = [m["file"] for m in available() if m["deployed"]]
+        targets = [model_name] if model_name else deployed
+        if model_name and model_name not in deployed:
+            return err(f"模型未部署：{model_name}", "400")
+        all_dets, boxes = [], []
+        t0 = time.time()
+        for name in targets:
+            try:
+                dets, bs = detect(name, img, conf)
+                all_dets.extend(dets)
+                boxes.extend(bs)
+            except Exception as e:
+                print(f"[extra] {name} failed: {type(e).__name__}: {e}", flush=True)
+        all_dets.sort(key=lambda d: -d["confidence"])
+        growth = analyze_growth(img, boxes)
+        kinds = sorted({d["type"] for d in all_dets})
+        return ok({
+            "models_run": targets,
+            "detections": all_dets,
+            "count": len(all_dets),
+            "kinds": kinds,
+            "growth": growth,
+            "severity": severity_of(growth, all_dets),
+            "elapsed_ms": int((time.time() - t0) * 1000),
+        })
+    except Exception as e:
+        traceback.print_exc()
+        return err(f"扩展检测失败：{type(e).__name__}: {e}")
+
+
 if __name__ == "__main__":
     port = int(os.environ.get("VISION_PORT", "5000"))
     print(f"[crop-diagnosis] 知识库 {KB_PATH}")

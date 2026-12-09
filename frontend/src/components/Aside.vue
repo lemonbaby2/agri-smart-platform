@@ -88,8 +88,7 @@ import {
   FirstAidKit,
   PieChart,
   Sell,
-  User
-} from '@element-plus/icons-vue'
+  User, VideoCamera } from '@element-plus/icons-vue'
 import { getStoredUserRaw } from '@/utils/authStorage'
 
 // 主菜单顺序按"评委读得懂的故事主线"排:
@@ -107,6 +106,7 @@ const mainMenus = [
   { path: '/online-farmers', icon: Connection, title: '农户在线看板' },
   { path: '/aether-monitor', icon: Cpu, title: '环境监测' },
   { path: '/greenhouse-link', icon: Connection, title: '大棚蓝牙接入' },
+  { path: '/live-field', icon: VideoCamera, title: '现场监控·语音助手' },
   { path: '/fruit-detect', icon: PictureRounded, title: '视觉巡检' },
   { path: '/crop-diagnosis', icon: FirstAidKit, title: '作物诊断' },
   { path: '/field-inspection', icon: Aim, title: '现场巡检' },
