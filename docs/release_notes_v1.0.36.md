@@ -36,8 +36,24 @@
   新的 `cloud/webapp` 产物已备好（44 个分块，含 LiveField）。
 - 模型文件合计约 143 MB，按仓库"只存源码"约定不入 git；安装包与源码发行版内含权重。
 
+## 公网托管版（WorkBuddy sites）补记
+
+- 发布链接：`https://agri-smart-platform.app.workbuddy.host/?sharecode=CUA2APPLNM`
+- 沙盒发布包受体积限制，**只内置 4 作物 + 成熟度共 5 个核心权重**（约 55 MB）；
+  三个扩展模型（约 138 MB）仍部署在现场 Jetson，不在沙盒包内。
+- 因此 `cloud/extra_models.py.available()` 如实返回 `deployed=false`，
+  并新增 `via_proxy` / `mode` / `note` 字段说明"需现场网关代理"，**不再伪造已部署状态**。
+- `POST /api/extra/detect` 在云端无权重时明确返回 503 + 现场服务地址，
+  不再返回误导性的 400「模型未部署」。
+- `cloud/app.py` 新增同源代理 `/live/*` 与 `/api/extra/*`；
+  沙盒访问不到局域网时返回 503，不伪造视频或现场状态。
+- 修复沙盒全新空库启动失败：`seed_guangdong()` 先检查 `field_evidence` 表是否存在。
+
 ## 实测结果
 
+- 公网 `/crop-diagnosis/analyze`（A-01.jpg，corn）→ 玉米大斑病 0.585，真实 ONNX 推理已恢复
+- 公网 `/health`、`/app/`、`/user/login`、`LiveField` 分块均 200
+- 公网 `/api/extra/detect` → 503（明确提示现场网关地址，符合设计）
 - 三个模型全部 `deployed=true`；全模型检测 A-01.jpg → `晚疫病 0.992`，2271 ms（Jetson CPU）
 - 语音对话：文本 → Piper TTS 返回 399 KB 有效 WAV，回复为虫害处置建议
 - 扬声器：`paplay` 退出码 0，USB sink `SUSPENDED → IDLE`

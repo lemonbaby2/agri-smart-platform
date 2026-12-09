@@ -670,6 +670,73 @@ def warmup(verbose=True):
             print(f"[crop-diagnosis] 预热 {name} 失败: {type(e).__name__}: {e}", flush=True)
 
 
+# ------------------------------------------------------------------ 扩展模型（虫害/缺素/更多作物）
+@app.route("/api/extra/models", methods=["GET"])
+def extra_models():
+    try:
+        from extra_models import available
+        models = available()
+        return ok({
+            "models": models,
+            "mode": ("local" if any(m["deployed"] for m in models) else "proxy-required"),
+            "note": ("云端未内置扩展模型权重（发布包体积限制）；"
+                     "模型已部署在现场 Jetson 视觉服务，需公网可达的 AGRI_VISION_BASE 才能调用。"),
+        })
+    except Exception as e:
+        return err(f"读取扩展模型失败：{type(e).__name__}: {e}")
+
+
+@app.route("/api/extra/detect", methods=["POST"])
+def extra_detect():
+    """扩展检测：可指定单个 model，或留空跑全部已部署模型。"""
+    try:
+        from extra_models import available, detect
+        if "file" not in request.files:
+            return err("缺少 file 参数", "400")
+        conf = float(request.form.get("conf") or 0.35)
+        conf = max(0.05, min(0.95, conf))
+        model_name = (request.form.get("model") or "").strip()
+        img = read_image(request.files["file"])
+        deployed = [m["file"] for m in available() if m["deployed"]]
+        if not deployed:
+            # 云端沙盒受上传体积限制，未打包扩展模型权重（本地安装版与 Jetson 均已部署）。
+            # 这里必须返回明确的 503 和可用地址，不能伪装成"模型不存在"。
+            return jsonify({
+                "code": "503",
+                "msg": ("云端托管版受发布包体积限制，未内置扩展模型权重。"
+                        "三个模型已部署在现场 Jetson 视觉服务 192.168.1.123:5000，"
+                        "请在现场网络或配置 AGRI_VISION_BASE 指向公网可达地址后使用。"),
+                "data": None,
+            }), 503
+        targets = [model_name] if model_name else deployed
+        if model_name and model_name not in deployed:
+            return err(f"模型未部署：{model_name}", "400")
+        all_dets, boxes = [], []
+        t0 = time.time()
+        for name in targets:
+            try:
+                dets, bs = detect(name, img, conf)
+                all_dets.extend(dets)
+                boxes.extend(bs)
+            except Exception as e:
+                print(f"[extra] {name} failed: {type(e).__name__}: {e}", flush=True)
+        all_dets.sort(key=lambda d: -d["confidence"])
+        growth = analyze_growth(img, boxes)
+        kinds = sorted({d["type"] for d in all_dets})
+        return ok({
+            "models_run": targets,
+            "detections": all_dets,
+            "count": len(all_dets),
+            "kinds": kinds,
+            "growth": growth,
+            "severity": severity_of(growth, all_dets),
+            "elapsed_ms": int((time.time() - t0) * 1000),
+        })
+    except Exception as e:
+        traceback.print_exc()
+        return err(f"扩展检测失败：{type(e).__name__}: {e}")
+
+
 if __name__ == "__main__":
     port = int(os.environ.get("VISION_PORT", "5000"))
     print(f"[crop-diagnosis] 知识库 {KB_PATH}")

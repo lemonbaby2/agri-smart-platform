@@ -436,6 +436,14 @@ def seed_guangdong():
     now = (manifest.get("meta", {}).get("fetchedAt") or "").replace("T", " ")[:19]
     attribution = manifest.get("meta", {}).get("imagery", {}).get("attribution", "Esri")
     with db() as c:
+        # 沙盒全新空库时这些表尚未创建（建表脚本不在发行包内），
+        # 直接跳过灌数，不能让启动失败。
+        exists = c.execute(
+            "SELECT name FROM sqlite_master WHERE type='table' AND name='field_evidence'"
+        ).fetchone()
+        if not exists:
+            print("[cloud] field_evidence 表不存在，跳过广东数据灌入", flush=True)
+            return
         done = c.execute("SELECT COUNT(*) FROM field_evidence").fetchone()[0]
         if done:
             return
@@ -2457,6 +2465,65 @@ def warmup():
 import cloud_readonly_api  # noqa: E402
 
 cloud_readonly_api.register(app, ok, err, db, _gd_rows, seed_guangdong)
+
+
+# ---------------------------------------------------------------- 现场网关代理
+# 公网页面通过同源 /live/* 访问 Jetson 现场网关，避免前端硬编码局域网 IP。
+# 沙盒通常无法访问局域网，此时返回明确 JSON 错误，不伪造数据。
+LIVE_BASE = os.environ.get("AGRI_LIVE_BASE", "http://192.168.1.123:18777")
+VISION_BASE = os.environ.get("AGRI_VISION_BASE", "http://192.168.1.123:5000")
+
+
+def _proxy_remote(base, path, timeout=20):
+    import urllib.request
+    url = base.rstrip("/") + path
+    try:
+        req = urllib.request.Request(url, headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return Response(r.read(), mimetype=r.headers.get("Content-Type", "application/octet-stream"))
+    except Exception as e:
+        return jsonify({"code": "503", "msg":
+                        "现场网关不可达（云端沙盒通常无法访问局域网）。"
+                        "请在现场网络或 Tailscale 环境直接访问 Jetson 网关。"
+                        "详情：" + type(e).__name__ + ": " + str(e),
+                        "data": None}), 503
+
+
+@app.route("/live/<path:subpath>", methods=["GET", "POST"])
+def live_proxy(subpath):
+    path = "/" + subpath
+    if request.query_string:
+        path += "?" + request.query_string.decode("utf-8", errors="replace")
+    body = request.get_data()
+    if body:
+        import urllib.request
+        try:
+            req = urllib.request.Request(LIVE_BASE.rstrip("/") + path, data=body,
+                                         headers={"Content-Type": request.headers.get("Content-Type", "application/json")})
+            with urllib.request.urlopen(req, timeout=90) as r:
+                return Response(r.read(), mimetype=r.headers.get("Content-Type", "application/octet-stream"))
+        except Exception as e:
+            return jsonify({"code": "503", "msg": "现场网关不可达：" + type(e).__name__ + ": " + str(e),
+                            "data": None}), 503
+    return _proxy_remote(LIVE_BASE, path)
+
+
+@app.route("/api/extra/<path:subpath>", methods=["GET", "POST"])
+def extra_model_proxy(subpath):
+    """扩展检测模型接口代理，让公网页面也能用新增的三个模型。"""
+    path = "/api/extra/" + subpath
+    body = request.get_data()
+    if body:
+        import urllib.request
+        try:
+            req = urllib.request.Request(VISION_BASE.rstrip("/") + path, data=body,
+                                         headers={"Content-Type": request.headers.get("Content-Type", "multipart/form-data")})
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return Response(r.read(), mimetype=r.headers.get("Content-Type", "application/json"))
+        except Exception as e:
+            return jsonify({"code": "503", "msg": "视觉服务不可达：" + type(e).__name__ + ": " + str(e),
+                            "data": None}), 503
+    return _proxy_remote(VISION_BASE, path, timeout=30)
 
 
 if __name__ == "__main__":
