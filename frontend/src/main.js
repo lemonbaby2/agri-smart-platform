@@ -14,6 +14,14 @@ import './assets/green-theme.css'
 import './assets/showcase-operations.css'
 import './assets/legacy-element-icons.css'
 import './assets/mobile-shell.css'
+import './assets/native-app-shell.css'
+
+// 原生安卓壳标记：让适配样式只在 APK WebView 内生效，桌面端零影响
+try {
+  const cap = window.Capacitor
+  const native = !!(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform())
+  if (native) document.body.classList.add('native-app')
+} catch (e) { /* 非原生环境忽略 */ }
 
 const app = createApp(App)
 

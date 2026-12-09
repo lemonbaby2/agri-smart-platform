@@ -188,7 +188,8 @@ def postprocess(out, names, conf, r, pad_x, pad_y, img_shape, iou_thres=0.7, max
 class OnnxModel:
     """单个 ONNX 权重，接口对齐 ultralytics.YOLO。"""
 
-    def __init__(self, onnx_path: Path, names: dict, size: int = 640):
+    def __init__(self, onnx_path: Path, names: dict, size: int = 640, square: bool = False):
+        self.square = square
         so = ort.SessionOptions()
         so.intra_op_num_threads = _NUM_THREADS
         so.inter_op_num_threads = 1
@@ -202,7 +203,20 @@ class OnnxModel:
 
     def predict(self, img, imgsz=None, conf=0.5, verbose=False, device="cpu"):
         size = int(imgsz or self.size)
-        x, r, px, py = preprocess(img, size)
+        if self.square:
+            # 导出时固定 640x640 的模型：等比缩放后居中补成正方形，pad 两侧相等
+            h, w = img.shape[:2]
+            r = min(size / h, size / w)
+            nw, nh = max(1, int(round(w * r))), max(1, int(round(h * r)))
+            resized = cv2.resize(img, (nw, nh), interpolation=cv2.INTER_LINEAR)
+            px = (size - nw) // 2
+            py = (size - nh) // 2
+            canvas = np.full((size, size, 3), 114, np.uint8)
+            canvas[py:py + nh, px:px + nw] = resized
+            rgb = cv2.cvtColor(canvas, cv2.COLOR_BGR2RGB)
+            x = np.ascontiguousarray((rgb.astype(np.float32) / 255.0).transpose(2, 0, 1)[None])
+        else:
+            x, r, px, py = preprocess(img, size)
         out = self.session.run(None, {self.input_name: x})[0]
         boxes = postprocess(out, self.names, float(conf), r, px, py, img.shape)
         return [_Result(self.names, boxes)]
