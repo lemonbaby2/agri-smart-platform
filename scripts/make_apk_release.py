@@ -70,7 +70,7 @@ def make_qr(url, path, caption):
     print('  QR:', path.name, '->', url, '(', caption, ')')
 
 
-def html(host, port, apk_name, version='1.0.33'):
+def html(host, port, apk_name, version='1.0.38'):
     apk_url = 'http://%s:%d/%s' % (host, port, apk_name)
     page_url = 'http://%s:%d/' % (host, port)
     qr_page = 'data:image/png;base64,' + __import__('base64').b64encode(
@@ -155,6 +155,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--host', default=None)
     ap.add_argument('--port', type=int, default=18081)
+    ap.add_argument('--version', default='1.0.38', help='安装页展示的版本号')
     a = ap.parse_args()
     host = a.host or detect_host()
 
@@ -168,7 +169,7 @@ def main():
     apk_url = 'http://%s:%d/app-release.apk' % (host, a.port)
     make_qr(page_url, OUT / 'qr-install-page.png', '安装页')
     make_qr(apk_url, OUT / 'qr-apk-direct.png', 'APK 直链')
-    (OUT / 'index.html').write_text(html(host, a.port, 'app-release.apk'), encoding='utf-8')
+    (OUT / 'index.html').write_text(html(host, a.port, 'app-release.apk', a.version), encoding='utf-8')
     print('  安装页:', OUT / 'index.html')
 
     serve = OUT / 'serve_install.py'

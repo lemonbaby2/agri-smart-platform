@@ -3,7 +3,8 @@ import type { CapacitorConfig } from '@capacitor/cli'
 const config: CapacitorConfig = {
   appId: 'com.bangbangagro.app',
   appName: '帮帮农',
-  webDir: 'dist-spp',
+  // 必须与 vite.config.js 的 mode=capacitor 输出目录一致，否则 APK 会打进旧前端
+  webDir: 'dist-app',
   // 中文界面 + 关闭缩放，避免表格页面被双指放大后错位
   android: {
     allowMixedContent: true,

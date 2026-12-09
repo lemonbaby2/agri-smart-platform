@@ -4,7 +4,8 @@ import os, zipfile
 from pathlib import Path
 
 ROOT = Path(r"E:\现代信息\agri-smart-platform")
-OUT = ROOT / "installer" / "AgriSmartPlatform-src-1.0.38.zip"
+# E 盘安装目录历史发布物较多且已写满，完整包输出到 D 盘交付目录
+OUT = Path(r"D:\AgriSmartPlatform-delivery\AgriSmartPlatform-src-1.0.38-full.zip")
 OUT.parent.mkdir(parents=True, exist_ok=True)
 
 # 明确纳入的顶层项
@@ -40,6 +41,12 @@ INCLUDE_DIRS = [
     ("dist_build/conf", "deploy/conf"),
     ("vision/model_onnx", "vision/model_onnx"),
     ("cloud", "cloud"),
+    # 蓝牙硬件侧：STM32 v2 固件 + ESP32 网关（用户要求「全部源代码」必须含）
+    ("firmware", "firmware"),
+    # 手机端：最终 APK、扫码安装页、二维码、安装服务脚本
+    ("installer/mobile", "installer/mobile"),
+    # 构建/验收/发布脚本（APK 构建、虚拟蓝牙、Gitee 上传均在此）
+    ("scripts", "scripts"),
 ]
 VISION_PY = ["diagnosis_service.py", "onnx_engine.py", "export_onnx.py",
              "verify_onnx.py", "run_server.py", "train_corn_agml.py",

@@ -75,6 +75,9 @@ npm run app:apk     # build:app + cap sync + assembleDebug
 | `npm run build` | `dist` | 网页版 / 安装包内嵌 | 含（models 38M + textures 19M） |
 | `npm run build:app` | `dist-app` | 手机 App | 不含（7.1M） |
 
+> `capacitor.config.ts` 的 `webDir` 必须等于 `dist-app`。曾错配成旧目录 `dist-spp`，
+> 导致 APK 打进几周前的旧前端（网站/安装包已更新而 App 没变）；已于 2026-12-09 修正。
+
 3D 数字孪生页面（FarmMap3D）在手机上打开会因缺资源而空白，
 这是刻意取舍：手机跑 three.js 3D 农场的体验本来就差，去掉能省 95MB。
 

@@ -18,6 +18,13 @@
 
 ---
 
+> **v1.0.38 同版交付（2026-12-09）**：Windows 安装包、网站、安卓 APK 全部构建自同一份 `frontend/src`，
+> 后端同为云端账号中心 `https://brics-agent-prep.app.workbuddy.host`（电脑可不开机）。
+> - 手机端：`installer/mobile/app-release.apk`（`versionCode=38` / `versionName=1.0.38`，含 BT04A 经典蓝牙 SPP 原生插件）
+> - 扫码安装：`installer/mobile/qr-install-page.png` → 同 Wi-Fi 打开 `http://10.70.102.210:18081/`；服务脚本 `installer/mobile/serve_install.py`
+> - 完整源码：`installer/AgriSmartPlatform-src-1.0.38-full.zip`（含 STM32 v2 固件、ESP32 网关、Android 工程与全部前后端源码）
+> - App 与网页唯一必要差异：WebView 没有同源后端，故用 hash 路由 + 绝对 API 基址，并自动补 `sharecode`。
+>
 > **桌面版（推荐）**：安装 `installer/AgriSmartPlatform-Setup-1.0.10.exe`，双击桌面图标直接打开
 > 「帮帮农智慧农业平台」窗口，像 QQ 一样使用，不需要浏览器。
 > v1.0.10 默认装到 `D:\AgriSmartPlatform`，升级时自动关闭旧版 Qt/Python/Java/MariaDB 进程，
