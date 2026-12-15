@@ -23,12 +23,30 @@ import hmac
 import math
 import base64
 import hashlib
+import socket
 import sqlite3
 import traceback
 import urllib.request
 from pathlib import Path
 
 from flask import request, send_from_directory, redirect, jsonify, Response
+
+# ---------------------------------------------------------------- 出站强制 IPv4
+# Tailscale Funnel 域名同时解析出 AAAA（2a00:dd80::/32），而运行环境普遍只有 IPv4
+# 出口。默认 getaddrinfo 会优先返回 IPv6，导致连到 Funnel 时直接超时。
+# 这里把出站解析改成 IPv4 优先，只有在没有 A 记录时才回退 IPv6。
+_orig_getaddrinfo = socket.getaddrinfo
+
+
+def _ipv4_first(host, port, family=0, type=0, proto=0, flags=0):
+    infos = _orig_getaddrinfo(host, port, family, type, proto, flags)
+    if family in (socket.AF_INET, socket.AF_INET6):
+        return infos
+    v4 = [i for i in infos if i[0] == socket.AF_INET]
+    return v4 if v4 else infos
+
+
+socket.getaddrinfo = _ipv4_first
 
 BASE = Path(__file__).resolve().parent
 # 嵌入式 Python 的 _pth 会限制 sys.path，显式把本目录放进搜索路径
@@ -275,6 +293,88 @@ CREATE TABLE IF NOT EXISTS gh_command (
 );
 
 CREATE INDEX IF NOT EXISTS idx_gh_cmd_dev ON gh_command (device_id, status);
+
+-- ---------------------------------------------------------------
+-- 广东实景地块 / 社区帖子 / 卫星证据
+-- 这五张表原本只存在于 data/agri.db 种子库里，种子库缺失时
+-- /community/* 会因 "no such table" 直接 500。这里补齐建表语句，
+-- 让「没有种子库」的部署也能正常出空列表，而不是报错。
+-- ---------------------------------------------------------------
+CREATE TABLE IF NOT EXISTS field_evidence (
+    adcode          TEXT PRIMARY KEY,
+    name            TEXT,
+    lng             REAL,
+    lat             REAL,
+    bbox            TEXT,
+    image           TEXT,
+    image_bytes     INTEGER,
+    crop_hint       TEXT,
+    temperature     REAL,
+    humidity        REAL,
+    precipitation   REAL,
+    wind_speed      REAL,
+    soil_moisture   REAL,
+    weather_text    TEXT,
+    observed_at     TEXT,
+    data_source     TEXT
+);
+
+CREATE TABLE IF NOT EXISTS farm_scene (
+    id              INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id         INTEGER,
+    title           TEXT,
+    location        TEXT,
+    crop            TEXT,
+    description     TEXT,
+    cover_url       TEXT,
+    photo_count     INTEGER DEFAULT 0,
+    view_count      INTEGER DEFAULT 0,
+    like_count      INTEGER DEFAULT 0,
+    is_public       INTEGER DEFAULT 1,
+    share_code      TEXT,
+    adcode          TEXT,
+    create_time     TEXT,
+    update_time     TEXT
+);
+
+CREATE TABLE IF NOT EXISTS farm_scene_photo (
+    id              INTEGER PRIMARY KEY AUTOINCREMENT,
+    scene_id        INTEGER,
+    url             TEXT,
+    seq             INTEGER DEFAULT 0,
+    angle_deg       INTEGER DEFAULT 0,
+    caption         TEXT,
+    hotspot_label   TEXT,
+    hotspot_note    TEXT
+);
+
+CREATE TABLE IF NOT EXISTS agri_post (
+    id              INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id         INTEGER,
+    content         TEXT,
+    images          TEXT,
+    tags            TEXT,
+    scene_id        INTEGER,
+    farm_id         INTEGER,
+    visibility      INTEGER DEFAULT 1,
+    like_count      INTEGER DEFAULT 0,
+    comment_count   INTEGER DEFAULT 0,
+    create_time     TEXT
+);
+
+CREATE TABLE IF NOT EXISTS agri_post_comment (
+    id              INTEGER PRIMARY KEY AUTOINCREMENT,
+    post_id         INTEGER,
+    user_id         INTEGER,
+    content         TEXT,
+    create_time     TEXT
+);
+
+CREATE INDEX IF NOT EXISTS idx_scene_user ON farm_scene (user_id);
+CREATE INDEX IF NOT EXISTS idx_scene_photo ON farm_scene_photo (scene_id, seq);
+CREATE INDEX IF NOT EXISTS idx_post_scene ON agri_post (scene_id, visibility);
+CREATE INDEX IF NOT EXISTS idx_post_user ON agri_post (user_id);
+CREATE INDEX IF NOT EXISTS idx_comment_post ON agri_post_comment (post_id);
 """
 
 # 前端读的是驼峰字段，SQL 里直接起别名，省掉一层转换
@@ -2470,8 +2570,8 @@ cloud_readonly_api.register(app, ok, err, db, _gd_rows, seed_guangdong)
 # ---------------------------------------------------------------- 现场网关代理
 # 公网页面通过同源 /live/* 访问 Jetson 现场网关，避免前端硬编码局域网 IP。
 # 沙盒通常无法访问局域网，此时返回明确 JSON 错误，不伪造数据。
-LIVE_BASE = os.environ.get("AGRI_LIVE_BASE", "http://192.168.1.123:18777")
-VISION_BASE = os.environ.get("AGRI_VISION_BASE", "http://192.168.1.123:5000")
+LIVE_BASE = os.environ.get("AGRI_LIVE_BASE", "https://agri-jetson-123.tail83f79e.ts.net")
+VISION_BASE = os.environ.get("AGRI_VISION_BASE", "https://agri-jetson-123.tail83f79e.ts.net:8443")
 
 
 def _proxy_remote(base, path, timeout=20):
@@ -2489,23 +2589,101 @@ def _proxy_remote(base, path, timeout=20):
                         "data": None}), 503
 
 
+def _proxy_stream(base, path, timeout=30):
+    """MJPEG 等无限流的透传代理。
+
+    不能用 _proxy_remote：它靠 r.read() 等待完整响应体，而 MJPEG 永远不结束，
+    会一直阻塞直到超时，前端表现为黑屏。这里逐块转发，保留原始 boundary。
+    """
+    import urllib.request
+    url = base.rstrip("/") + path
+    try:
+        r = urllib.request.urlopen(url, timeout=timeout)
+    except Exception as e:
+        return jsonify({"code": "503", "msg":
+                        "视频流不可达。详情：" + type(e).__name__ + ": " + str(e),
+                        "data": None}), 503
+
+    ctype = r.headers.get("Content-Type", "multipart/x-mixed-replace; boundary=frame")
+
+    def gen():
+        try:
+            while True:
+                chunk = r.read(8192)
+                if not chunk:
+                    break
+                yield chunk
+        except Exception:
+            pass
+        finally:
+            try:
+                r.close()
+            except Exception:
+                pass
+
+    resp = Response(gen(), mimetype=ctype)
+    resp.headers["Cache-Control"] = "no-store"
+    resp.headers["X-Accel-Buffering"] = "no"
+    return resp
+
+
 @app.route("/live/<path:subpath>", methods=["GET", "POST"])
 def live_proxy(subpath):
     path = "/" + subpath
     if request.query_string:
         path += "?" + request.query_string.decode("utf-8", errors="replace")
+    if request.method == "GET" and subpath in ("video", "stream", "stream_detected", "mjpeg"):
+        return _proxy_stream(LIVE_BASE, path)
     body = request.get_data()
-    if body:
+    # 必须按 request.method 转发，不能只看 body 是否为空：
+    # 页面的 /vprint/identify、/vprint/enroll 都是「无 body 的 POST」，
+    # 旧写法会把它们降级成 GET，上游立刻回 405，按钮表现为「服务不可达」。
+    if request.method == "POST" or body:
         import urllib.request
         try:
-            req = urllib.request.Request(LIVE_BASE.rstrip("/") + path, data=body,
-                                         headers={"Content-Type": request.headers.get("Content-Type", "application/json")})
+            req = urllib.request.Request(
+                LIVE_BASE.rstrip("/") + path,
+                data=body if body else b"",
+                headers={"Content-Type": request.headers.get(
+                    "Content-Type", "application/json")},
+                method=request.method)
             with urllib.request.urlopen(req, timeout=90) as r:
-                return Response(r.read(), mimetype=r.headers.get("Content-Type", "application/octet-stream"))
+                return Response(r.read(), mimetype=r.headers.get(
+                    "Content-Type", "application/octet-stream"))
         except Exception as e:
             return jsonify({"code": "503", "msg": "现场网关不可达：" + type(e).__name__ + ": " + str(e),
                             "data": None}), 503
+    # 单帧取图经 Funnel 首次建连要 5~9 秒（含 TLS + 中继），20 秒的默认超时会把它掐断，
+    # 前端只看到 503。给它更宽的时间，并把上游错误码透传出去便于定位。
+    if subpath.startswith("frame") or subpath.startswith("snapshot"):
+        return _proxy_remote(LIVE_BASE, path, timeout=60)
     return _proxy_remote(LIVE_BASE, path)
+
+
+@app.route("/diag/outbound")
+def diag_outbound():
+    """出站连通性自检：看清 DNS 解析出的地址族，以及到现场服务的真实连通性。"""
+    from urllib.parse import urlparse
+    targets = {"live": LIVE_BASE, "vision": VISION_BASE}
+    dns, probe = {}, {}
+    for name, base in targets.items():
+        try:
+            host = urlparse(base).hostname
+            dns[name] = sorted({i[4][0] for i in socket.getaddrinfo(host, None)})
+        except Exception as e:
+            dns[name] = ["ERR " + type(e).__name__ + ": " + str(e)]
+        url = base.rstrip("/") + ("/health" if name == "live" else "/api/health")
+        t0 = time.time()
+        try:
+            with urllib.request.urlopen(url, timeout=12) as r:
+                probe[name] = {"ok": True, "code": r.status,
+                               "ms": round((time.time() - t0) * 1000)}
+        except Exception as e:
+            probe[name] = {"ok": False, "err": type(e).__name__ + ": " + str(e),
+                           "ms": round((time.time() - t0) * 1000)}
+    return jsonify({"code": "200", "msg": "",
+                    "data": {"dns": dns, "probe": probe,
+                             "live_base": LIVE_BASE, "vision_base": VISION_BASE}})
 
 
 @app.route("/api/extra/<path:subpath>", methods=["GET", "POST"])
@@ -2524,6 +2702,41 @@ def extra_model_proxy(subpath):
             return jsonify({"code": "503", "msg": "视觉服务不可达：" + type(e).__name__ + ": " + str(e),
                             "data": None}), 503
     return _proxy_remote(VISION_BASE, path, timeout=30)
+
+
+@app.route("/api/detect/<path:subpath>", methods=["GET", "POST", "OPTIONS"])
+@app.route("/api/plantvillage/<path:subpath>", methods=["GET", "POST", "OPTIONS"])
+@app.route("/api/health", methods=["GET"], endpoint="vision_health_proxy")
+def vision_api_proxy(subpath=None):
+    """把病害识别/整叶分类 API 真正代理到 Jetson 视觉服务。
+
+    修复前：catch-all 对这些路径返回 ok({})，前端拿到 code=200 但 data 为空，
+    看起来"接口通"实际没有任何检测结果。这里改为转发到 VISION_BASE(:5000)。
+    """
+    if request.method == "OPTIONS":
+        return ok(None)
+    if subpath is None:
+        path = "/api/health"
+    elif request.path.startswith("/api/plantvillage/"):
+        path = "/api/plantvillage/" + subpath
+    else:
+        path = "/api/detect/" + subpath
+    body = request.get_data()
+    if body:
+        import urllib.request
+        try:
+            req = urllib.request.Request(
+                VISION_BASE.rstrip("/") + path, data=body,
+                headers={"Content-Type": request.headers.get(
+                    "Content-Type", "multipart/form-data")}, method="POST")
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return Response(r.read(), mimetype=r.headers.get(
+                    "Content-Type", "application/json"))
+        except Exception as e:
+            return jsonify({"code": "503", "msg":
+                            "视觉服务不可达：" + type(e).__name__ + ": " + str(e),
+                            "data": None}), 503
+    return _proxy_remote(VISION_BASE, path, timeout=60)
 
 
 if __name__ == "__main__":
