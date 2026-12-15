@@ -1,0 +1,57 @@
+=== HOST ===
+Static hostname: nvidia-desktop
+Operating System: Ubuntu 22.04.5 LTS
+Kernel: Linux 5.15.148-tegra
+Architecture: arm64
+=== UPTIME ===
+ 01:40:52 up 3 days,  8:53,  1 user,  load average: 5.20, 3.85, 2.60
+=== CPU ===
+6
+CPU(s):                             6
+On-line CPU(s) list:                0-5
+Model name:                         Cortex-A78AE
+=== MEM ===
+               total        used        free      shared  buff/cache   available
+Mem:           7.4Gi       4.6Gi       944Mi        29Mi       1.9Gi       2.6Gi
+Swap:          8.0Gi       4.1Gi       3.9Gi
+=== DISK ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1  233G   70G  162G  31% /
+/dev/nvme0n1p1  233G   70G  162G  31% /
+=== GPU ===
+Orin (nvgpu), [N/A], [N/A], [N/A], [N/A], [N/A]
+=== TEMP ===
+48.625 C
+=== SERVICES ===
+agri-bt-audio-route.service loaded active
+agri-irrigation.service loaded active
+agri-live.service loaded active
+agri-vision.service loaded active
+agri-voiceprint.service loaded active
+ginger-command.service loaded active
+ginger-dgx-dashboard.service loaded active
+ginger-sensevoice.service loaded active
+ginger-tts.service loaded active
+ginger-vision.service loaded active
+tailscaled.service loaded active
+todeskd.service loaded active
+=== PORTS ===
+0.0.0.0:18777 users:(("python3",pid=359441,fd=8))
+0.0.0.0:18780 users:(("python3",pid=150856,fd=3))
+0.0.0.0:18781 users:(("python3",pid=275756,fd=4))
+0.0.0.0:22 
+0.0.0.0:5000 users:(("python3",pid=270874,fd=12))
+100.104.214.32%tailscale0:443 
+100.104.214.32%tailscale0:8443 
+[::]:22 
+=== MODELS ===
+20
+=== CAMERA ===
+	[0]: 'MJPG' (Motion-JPEG, compressed)
+=== TAILSCALE ===
+100.104.214.32   agri-jetson-123            liz445299@  linux    -                                                        
+100.81.49.12     2788038738redmi-k70-ultra  liz445299@  android  -                                                        
+100.84.89.55     aelos-cm4                  liz445299@  linux    offline, last seen 4d ago                                
+100.106.103.13   desktop-abecft5            liz445299@  windows  -                                                        
+100.89.170.20    desktop-bgfa4ag            liz445299@  windows  offline, last seen 13h ago                               
+100.80.79.112    desktop-lubqccp            liz445299@  windows  active; direct 192.168.1.106:41641, tx 187760 rx 107104  
