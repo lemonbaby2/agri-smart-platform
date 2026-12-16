@@ -139,7 +139,7 @@ export default {
       if (this.videoBusy || !this.camera.online) return
       this.videoBusy = true
       try {
-        const r = await axios.get(this.liveBase + '/video_fast_frame?t=' + Date.now(), { responseType: 'blob', timeout: 5000 })
+        const r = await axios.get(this.liveBase + '/video_fast_frame?t=' + Date.now(), { responseType: 'blob', timeout: 20000 })
         const url = URL.createObjectURL(new Blob([r.data], { type: 'image/jpeg' }))
         if (this.videoObjUrl) URL.revokeObjectURL(this.videoObjUrl)
         this.videoObjUrl = url

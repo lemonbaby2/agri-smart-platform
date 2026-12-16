@@ -2662,7 +2662,7 @@ def live_proxy(subpath):
                             "data": None}), 503
     # 单帧取图经 Funnel 首次建连要 5~9 秒（含 TLS + 中继），20 秒的默认超时会把它掐断，
     # 前端只看到 503。给它更宽的时间，并把上游错误码透传出去便于定位。
-    if subpath.startswith("frame") or subpath.startswith("snapshot"):
+    if subpath.startswith("frame") or subpath.startswith("snapshot") or subpath.startswith("video_fast_frame"):
         return _proxy_remote(LIVE_BASE, path, timeout=60)
     return _proxy_remote(LIVE_BASE, path)
 
