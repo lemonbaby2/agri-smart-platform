@@ -31,7 +31,7 @@ from pathlib import Path
 
 import cv2
 import numpy as np
-from flask import Flask, jsonify, request
+from flask import Flask, Response, jsonify, request
 from PIL import Image
 
 BASE = Path(__file__).resolve().parent
@@ -671,8 +671,23 @@ def warmup(verbose=True):
 
 
 # ------------------------------------------------------------------ 扩展模型（虫害/缺素/更多作物）
+# 云端部署时由 app.py 注入：现场 Jetson 视觉服务的可达基址。
+# 仅在「云端代理」模式生效；现场独立运行(5000)时为 None，避免自己代理自己。
+PROXY_VISION_BASE = None
+
+
 @app.route("/api/extra/models", methods=["GET"])
 def extra_models():
+    # 云端代理模式：优先返回现场 Jetson 的真实部署状态（deployed/size），
+    # 否则前端会一直显示「未部署 0.0 MB」。失败时走本地占位，不伪装。
+    if PROXY_VISION_BASE:
+        try:
+            import urllib.request
+            url = PROXY_VISION_BASE.rstrip("/") + "/api/extra/models"
+            with urllib.request.urlopen(url, timeout=20) as r:
+                return Response(r.read(), mimetype="application/json")
+        except Exception as e:
+            print(f"[crop-diagnosis] 代理 /api/extra/models 失败，降级本地: {type(e).__name__}: {e}", flush=True)
     try:
         from extra_models import available
         models = available()
@@ -689,6 +704,21 @@ def extra_models():
 @app.route("/api/extra/detect", methods=["POST"])
 def extra_detect():
     """扩展检测：可指定单个 model，或留空跑全部已部署模型。"""
+    if PROXY_VISION_BASE:
+        try:
+            import urllib.request
+            body = request.get_data()
+            req = urllib.request.Request(
+                PROXY_VISION_BASE.rstrip("/") + "/api/extra/detect",
+                data=body,
+                headers={"Content-Type": request.headers.get(
+                    "Content-Type", "multipart/form-data")},
+                method="POST")
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return Response(r.read(), mimetype=r.headers.get(
+                    "Content-Type", "application/json"))
+        except Exception as e:
+            print(f"[crop-diagnosis] 代理 /api/extra/detect 失败，降级本地: {type(e).__name__}: {e}", flush=True)
     try:
         from extra_models import available, detect
         if "file" not in request.files:

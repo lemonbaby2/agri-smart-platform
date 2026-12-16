@@ -2573,6 +2573,13 @@ cloud_readonly_api.register(app, ok, err, db, _gd_rows, seed_guangdong)
 LIVE_BASE = os.environ.get("AGRI_LIVE_BASE", "https://agri-jetson-123.tail83f79e.ts.net")
 VISION_BASE = os.environ.get("AGRI_VISION_BASE", "https://agri-jetson-123.tail83f79e.ts.net:8443")
 
+# 让 diagnosis_service 偏精确的 /api/extra/* 路由也优先转发到现场视觉服务，
+# 否则它们会先命中 diagnosis_service 的本地占位（deployed:false / 0.0MB）。
+try:
+    ds.PROXY_VISION_BASE = VISION_BASE
+except Exception:
+    pass
+
 
 def _proxy_remote(base, path, timeout=20):
     import urllib.request

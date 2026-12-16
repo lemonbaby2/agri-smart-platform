@@ -40,7 +40,7 @@
         <el-button :loading="busy" @click="sendText">发送文字</el-button>
       </div>
       <el-input v-model="text" placeholder="例如：我的番茄叶子上有虫害怎么办" class="voice-input" />
-      <audio v-if="audioUrl" :src="audioUrl" controls class="audio-play" />
+      <audio v-if="audioUrl" ref="player" :src="audioUrl" controls class="audio-play" />
     </el-card>
 
     <el-card class="live-card" shadow="never">
@@ -60,8 +60,17 @@
 <script>
 import axios from 'axios'
 
-const LIVE_BASE = process.env.VUE_APP_LIVE_BASE_URL || 'http://192.168.1.123:18777'
-const VISION_BASE = process.env.VUE_APP_VISION_BASE_URL || 'http://192.168.1.123:5000'
+// 统一走同源代理：公网由 cloud/app.py 的 /live/* 与 /api/extra/* 转发；
+// 本地开发/原生 App 可用环境变量覆盖为 Jetson 直连地址。
+// App 兜底为 Jetson 的 Tailscale 固定地址（手机装 Tailscale 后异网可直达）。
+const IS_APP = import.meta.env.VUE_APP_CAPACITOR === 'true'
+// 网页版（非 App）没有独立后端：必须走云端同源代理 /live/*（app.py live_proxy → Jetson 网关），
+// 不能留空字符串，否则 /health 会命中云端自己的健康检查（无 camera 字段）导致“设备未接入”。
+const LIVE_BASE = (import.meta.env.VUE_APP_LIVE_BASE_URL || (IS_APP ? 'http://100.104.214.32:18777' : '/live')).replace(/\/$/, '')
+const VISION_BASE = (import.meta.env.VUE_APP_VISION_BASE_URL || (IS_APP ? 'http://100.104.214.32:5000' : '')).replace(/\/$/, '')
+// 同 Wi-Fi 下手机直连 Jetson 局域网地址最快；不在同一网络时回退 Tailscale 固定地址。
+const LAN_LIVE = IS_APP ? 'http://192.168.1.103:18777' : LIVE_BASE
+const LAN_VISION = IS_APP ? 'http://192.168.1.103:5000' : VISION_BASE
 
 export default {
   name: 'LiveField',
@@ -75,21 +84,83 @@ export default {
       busy: false,
       recording: false,
       audioUrl: '',
-      videoUrl: LIVE_BASE + '/video?t=' + Date.now()
+      videoUrl: '',
+      videoObjUrl: '',
+      videoTimer: null,
+      videoBusy: false,
+      videoFails: 0,
+      liveBase: LAN_LIVE,
+      visionBase: LAN_VISION
     }
   },
   mounted() {
-    this.loadHealth()
-    this.loadModels()
+    this.probeBase().then(() => {
+      this.loadHealth()
+      this.loadModels()
+    })
+  },
+  beforeUnmount() {
+    this.stopVideoPolling()
+    if (this.videoObjUrl) URL.revokeObjectURL(this.videoObjUrl)
   },
   methods: {
+    playAudio() {
+      this.$nextTick(() => {
+        const a = this.$refs.player
+        if (a) a.play().catch(() => {})
+      })
+    },
+    async probeBase() {
+      if (!IS_APP) return
+      try {
+        const { data } = await axios.get(LAN_LIVE + '/health', { timeout: 1500 })
+        if (data.code === '200') {
+          this.liveBase = LAN_LIVE
+          this.visionBase = LAN_VISION
+          return
+        }
+      } catch (e) { /* 不在同一局域网，走 Tailscale */ }
+      this.liveBase = LIVE_BASE
+      this.visionBase = VISION_BASE
+    },
+    stopVideoPolling() {
+      if (this.videoTimer) { clearTimeout(this.videoTimer); this.videoTimer = null }
+      this.videoBusy = false
+    },
+    startVideoPolling() {
+      this.stopVideoPolling()
+      if (!this.camera.online) return
+      this.videoFails = 0
+      this.pollFastFrame()
+    },
+    async pollFastFrame() {
+      // App WebView 是 https 页面，<img src="http://..."> 会被 Mixed Content 拦截；
+      // 用 XHR 拉取网关 FFmpeg 快流的最新单帧（约 3.5 KB）再转 blob URL，低码率且不受拦截。
+      if (this.videoBusy || !this.camera.online) return
+      this.videoBusy = true
+      try {
+        const r = await axios.get(this.liveBase + '/video_fast_frame?t=' + Date.now(), { responseType: 'blob', timeout: 5000 })
+        const url = URL.createObjectURL(new Blob([r.data], { type: 'image/jpeg' }))
+        if (this.videoObjUrl) URL.revokeObjectURL(this.videoObjUrl)
+        this.videoObjUrl = url
+        this.videoUrl = url
+        this.videoFails = 0
+      } catch (e) {
+        this.videoFails++
+        if (this.videoFails === 15) this.loadHealth()
+      } finally {
+        this.videoBusy = false
+        if (this.camera.online) this.videoTimer = setTimeout(() => this.pollFastFrame(), 30)
+      }
+    },
     async loadHealth() {
       try {
-        const { data } = await axios.get(LIVE_BASE + '/health', { timeout: 8000 })
+        const { data } = await axios.get(this.liveBase + '/health', { timeout: 8000 })
         if (data.code === '200') {
           this.camera = data.data.camera || this.camera
           this.health = data.data
-          this.videoUrl = LIVE_BASE + '/video?t=' + Date.now()
+          if (this.camera.online) this.startVideoPolling()
+          else this.stopVideoPolling()
         }
       } catch (e) {
         this.$message.error('现场网关不可达：' + (e.message || e))
@@ -97,7 +168,7 @@ export default {
     },
     async loadModels() {
       try {
-        const { data } = await axios.get(VISION_BASE + '/api/extra/models', { timeout: 8000 })
+        const { data } = await axios.get(this.visionBase + '/api/extra/models', { timeout: 8000 })
         if (data.code === '200') this.models = data.data.models || []
       } catch (e) { /* 静默 */ }
     },
@@ -108,10 +179,11 @@ export default {
       const q = this.text
       this.text = ''
       try {
-        const r = await axios.post(LIVE_BASE + '/voice/chat/text', { text: q }, { responseType: 'blob', timeout: 90000 })
+        const r = await axios.post(this.liveBase + '/voice/chat/text', { text: q }, { responseType: 'blob', timeout: 90000 })
         const reply = decodeURIComponent(r.headers['x-reply-text'] || '')
         this.messages.push({ role: 'ai', text: reply || '已生成语音回复' })
         this.audioUrl = URL.createObjectURL(new Blob([r.data], { type: 'audio/wav' }))
+        this.playAudio()
       } catch (e) {
         this.$message.error('语音合成失败：' + (e.message || e))
       } finally {
@@ -138,13 +210,14 @@ export default {
         const form = new FormData()
         form.append('file', new Blob(chunks, { type: 'audio/webm' }), 'voice.webm')
         this.messages.push({ role: 'me', text: '[语音输入]' })
-        const r = await axios.post(LIVE_BASE + '/voice/chat', form,
+        const r = await axios.post(this.liveBase + '/voice/chat', form,
           { responseType: 'blob', timeout: 90000, headers: { 'Content-Type': 'multipart/form-data' } })
         const asr = decodeURIComponent(r.headers['x-asr-text'] || '')
         const reply = decodeURIComponent(r.headers['x-reply-text'] || '')
         if (asr && this.messages.length) this.messages[this.messages.length - 1].text = asr
         this.messages.push({ role: 'ai', text: reply })
         this.audioUrl = URL.createObjectURL(new Blob([r.data], { type: 'audio/wav' }))
+        this.playAudio()
       } catch (e) {
         this.$message.error('录音失败：' + (e.message || e))
       } finally {
