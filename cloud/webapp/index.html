@@ -3,18 +3,53 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
     <meta name="application-name" content="Bang Bang Agro">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=5">
     <link rel="alternate icon" href="/favicon.ico?v=5">
     <title>Bang Bang Agro</title>
-    <script type="module" src="/static/index-BIdVf3L6.js?v=1796855327"></script>
-    <link rel="modulepreload" href="/static/chunk-libs-B8HnSSk5.js?v=1796855327">
-    <link rel="modulepreload" href="/static/chunk-element-plus-DscvHC3O.js?v=1796855327">
-    <link rel="stylesheet" href="/static/index-1KQ7tYGY.css?v=1796855327">
+    <script type="module" crossorigin src="/static/index-MKk6iKp3.js"></script>
+    <link rel="modulepreload" crossorigin href="/static/chunk-libs-B8HnSSk5.js">
+    <link rel="modulepreload" crossorigin href="/static/chunk-element-plus-DscvHC3O.js">
+    <link rel="stylesheet" crossorigin href="/static/index-CY7RuvFl.css">
   </head>
   <body>
     <div id="app"></div>
+    <!-- 帮帮农智能中枢：所有跳转自动携带 sharecode，避免网关 403 -->
+    <div id="agriDock">
+      <div class="ad-title"><span class="avi-dot"></span>帮帮农 · 智能中枢</div>
+      <a href="/app/agri-models.html">模型总控台</a>
+      <a href="/app/agri-vision.html">AI 视觉诊断</a>
+      <a href="/app/agri-bev.html">BEV / 点云融合</a>
+      <a href="/app/reality-twin">数字孪生</a>
+    </div>
+    <style>
+      #agriDock{position:fixed;right:18px;bottom:18px;z-index:9999;display:flex;flex-direction:column;gap:5px;
+        padding:10px;border-radius:13px;background:linear-gradient(160deg,rgba(12,55,38,.96),rgba(8,36,26,.96));
+        border:1px solid rgba(255,255,255,.13);box-shadow:0 10px 32px rgba(4,24,15,.35);
+        font:12px/1.4 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;backdrop-filter:blur(8px)}
+      #agriDock .ad-title{display:flex;align-items:center;gap:7px;color:#bfe6d2;font-size:11px;
+        letter-spacing:.5px;padding:2px 8px 6px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:3px}
+      #agriDock a{color:#fff;text-decoration:none;padding:7px 11px;border-radius:7px;white-space:nowrap;
+        background:rgba(255,255,255,.08);transition:.16s}
+      #agriDock a:hover{background:#35a96f;transform:translateX(-2px)}
+      #agriDock .avi-dot{width:7px;height:7px;border-radius:50%;background:#4ade80;box-shadow:0 0 7px #4ade80;flex:none}
+    </style>
+    <script>
+    (function(){var q='';try{q=new URLSearchParams(location.search).get('sharecode')||sessionStorage.getItem('agri_sharecode')||'';
+      if(new URLSearchParams(location.search).get('sharecode'))sessionStorage.setItem('agri_sharecode',q)}catch(e){}
+      document.querySelectorAll('#agriDock a').forEach(function(a){var u=a.getAttribute('href');
+        a.href=u+(u.indexOf('?')>=0?'&':'?')+'sharecode='+encodeURIComponent(q)});})();
+    </script>
+    <!-- 记住云端网关 sharecode：后续路由跳转不再丢 query，接口自动携带 -->
+    <script>
+      (function () {
+        try {
+          var q = new URLSearchParams(location.search).get('sharecode');
+          if (q) sessionStorage.setItem('agri_sharecode', q);
+        } catch (e) {}
+      })();
+    </script>
 
   </body>
 </html>

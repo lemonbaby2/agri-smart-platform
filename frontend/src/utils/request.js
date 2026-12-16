@@ -43,6 +43,21 @@ const APP_API_STORAGE_KEY = 'agri_api_base'
 const CLOUD_SHARECODE = 'QQTKP5VRM6'
 const CLOUD_HOST_RE = /app\.workbuddy\.host/i
 
+// 云端网关 sharecode：优先取地址栏 ?sharecode=，其次 sessionStorage 记住的值，
+// 最后回退默认值（兼容旧链接与 App 内固定云端地址）。
+function getCloudSharecode() {
+  try {
+    const fromUrl = new URLSearchParams(window.location.search).get('sharecode')
+    if (fromUrl) {
+      sessionStorage.setItem('agri_sharecode', fromUrl)
+      return fromUrl
+    }
+    const saved = sessionStorage.getItem('agri_sharecode')
+    if (saved) return saved
+  } catch (e) { /* 隐私模式忽略 */ }
+  return CLOUD_SHARECODE
+}
+
 function isCloudApiBase(base) {
   return CLOUD_HOST_RE.test(String(base || '')) || CLOUD_HOST_RE.test(String(window.location.href || ''))
 }
@@ -55,7 +70,7 @@ function appendCloudSharecode(config) {
   if (!isCloudApiBase(base)) return
   const url = String(config.url || '')
   if (/[?&]sharecode=/.test(url)) return
-  config.url = url + (url.indexOf('?') >= 0 ? '&' : '?') + 'sharecode=' + encodeURIComponent(CLOUD_SHARECODE)
+  config.url = url + (url.indexOf('?') >= 0 ? '&' : '?') + 'sharecode=' + encodeURIComponent(getCloudSharecode())
 }
 
 // App 里没有「同源后端」，必须有一个绝对地址兜底。

@@ -92,21 +92,41 @@
               </div>
 
               <div v-else class="stage-full stream-container">
-                <img v-if="streamActive" :key="mjpegUrl" :src="mjpegUrl" alt="camera stream" class="inference-image" @load="handleStreamLoad" @error="handleStreamError"/>
-                <div v-if="streamActive && !streamLoaded" class="stream-connecting">
-                  <i class="el-icon-loading"></i>
-                  <span>正在连接视频流…</span>
-                </div>
-                <div v-else class="demo-placeholder">
-                  <i class="el-icon-video-camera-solid cloud-icon"></i>
-                  <h3>等待接入实时画面</h3>
-                  <p>请在下方配置 MJPEG 地址并启动</p>
+                <template v-if="streamActive">
+                  <img v-if="streamUseMjpeg" ref="streamImg" :key="mjpegUrl" :src="mjpegUrl" crossOrigin="anonymous" alt="实时监控画面" class="inference-image stream-frame" @load="handleStreamLoad" @error="handleStreamError"/>
+                  <img v-else-if="streamFrameUrl" ref="streamImg" :src="streamFrameUrl" alt="实时监控画面" class="inference-image stream-frame"/>
+
+                  <div class="stream-hud-top">
+                    <span :class="['live-pill', { on: streamLoaded }]"><i class="stream-dot"></i>{{ streamLoaded ? 'LIVE' : '接入中' }}</span>
+                    <span class="source-chip">{{ streamSourceLabel }}</span>
+                  </div>
+
+                  <div v-if="!streamLoaded" class="stream-connecting">
+                    <div class="connecting-orb"><i class="el-icon-loading"></i></div>
+                    <strong>正在接入 Jetson 现场画面</strong>
+                    <span>{{ streamConnectHint }}</span>
+                  </div>
+
+                  <div v-else class="stream-hud-bottom">
+                    <span class="frame-meta">{{ cameraDeviceLabel }} · 480p 快流</span>
+                    <button type="button" class="hud-btn" @click="captureFrame"><i class="el-icon-camera"></i> 抓拍分析</button>
+                  </div>
+                </template>
+
+                <div v-else class="demo-placeholder stream-placeholder">
+                  <div class="cam-orb"><i class="el-icon-video-camera-solid"></i></div>
+                  <h3>接入 Jetson 现场摄像头</h3>
+                  <p>自动识别 Tailscale / 局域网 / Funnel 视频通道，无需手动填写地址</p>
+                  <p v-if="streamError" class="stream-error">{{ streamError }}</p>
+                  <el-button type="primary" size="small" round @click="startStream" class="connect-btn">
+                    <i class="el-icon-video-play"></i> 立即连接
+                  </el-button>
                 </div>
               </div>
 
               <div v-if="loading" class="scan-overlay">
                 <div class="scan-bar"></div>
-                <span class="scan-text">{{ engine === 'llm' ? '多模态视觉分析中...' : 'YOLO 模型推理中...' }}</span>
+                <span class="scan-text">{{ engine === 'llm' ? '多模态视觉分析中...' : engine === 'pv' ? '全作物模型推理中...' : 'YOLO 模型推理中...' }}</span>
               </div>
             </div>
             
@@ -120,14 +140,14 @@
                 </div>
                 <div class="control-item">
                   <span class="control-label">识别模式</span>
-                  <el-select v-model="detectMode" size="small" class="custom-select" :disabled="engine === 'llm'">
+                  <el-select v-model="detectMode" size="small" class="custom-select" :disabled="engine !== 'yolo'">
                     <el-option v-for="item in detectModeOptions" :key="item.value" :label="item.label" :value="item.value"/>
                   </el-select>
                 </div>
                 <div class="control-item">
-                  <span class="control-label">作物品种{{ engine === 'llm' ? '（可留空自动识别）' : '' }}</span>
+                  <span class="control-label">作物品种{{ engine === 'llm' ? '（可留空自动识别）' : engine === 'pv' ? '（全作物自动判定）' : '' }}</span>
                   <el-select v-model="cropType" size="small" class="custom-select"
-                    :disabled="engine !== 'llm' && detectMode === 'ripeness'"
+                    :disabled="engine === 'pv' || (engine !== 'llm' && detectMode === 'ripeness')"
                     :filterable="engine === 'llm'"
                     :allow-create="engine === 'llm'"
                     :clearable="engine === 'llm'"
@@ -146,6 +166,15 @@
 
               <el-divider class="soft-divider"></el-divider>
 
+              <div v-if="mode === 'stream' && showStreamConfig" class="stream-config-panel">
+                <el-input v-model.trim="mjpegUrl" size="small" placeholder="留空 = 自动识别 Jetson 视频流；也可填自定义 MJPEG 地址" class="stream-input" clearable>
+                  <template #append>
+                    <el-button @click="saveCameraUrl">保存并重连</el-button>
+                  </template>
+                </el-input>
+                <span class="config-hint">当前通道：{{ streamEndpoint || streamBase || '自动探测中…' }}</span>
+              </div>
+
               <div class="action-row">
                 <div class="aux-actions">
                    <template v-if="mode === 'video' && videoUrl">
@@ -153,14 +182,10 @@
                      <el-button size="small" link @click="clearVideo">重选视频</el-button>
                    </template>
                    <template v-if="mode === 'stream'">
-                     <el-input v-model.trim="mjpegUrl" size="small" placeholder="流媒体URL" class="stream-input">
-                       <template #append>
-                         <el-button @click="saveCameraUrl">保存</el-button>
-                       </template>
-                     </el-input>
-                     <el-button size="small" plain @click="startStream" v-if="!streamActive">启动</el-button>
-                     <el-button size="small" plain @click="captureFrame" v-if="streamActive">抓拍分析</el-button>
-                     <el-button size="small" type="danger" plain @click="stopStream" v-if="streamActive">停止</el-button>
+                     <el-button size="small" plain @click="showStreamConfig = !showStreamConfig"><i class="el-icon-setting"></i> 视频源</el-button>
+                     <el-button size="small" plain @click="reconnectStream" v-if="streamActive"><i class="el-icon-refresh"></i> 重连</el-button>
+                     <el-button size="small" plain @click="startStream" v-if="!streamActive"><i class="el-icon-video-play"></i> 启动画面</el-button>
+                     <el-button size="small" type="danger" plain @click="stopStream" v-if="streamActive"><i class="el-icon-switch-button"></i> 停止</el-button>
                    </template>
                 </div>
 
@@ -326,8 +351,33 @@ const CROP_OPTIONS = [
 // 识别引擎：多模态视觉（任意作物、多维分析，可配豆包/Qwen-VL/硅基流动等）/ 本地 YOLO（固定模型、精确框选计数）
 const ENGINE_OPTIONS = [
   { value: 'llm', label: '多模态视觉' },
-  { value: 'yolo', label: '本地YOLO' }
+  { value: 'yolo', label: '本地YOLO' },
+  { value: 'pv', label: '全作物38类' }
 ];
+
+const IS_APP = !!(import.meta.env && import.meta.env.VUE_APP_CAPACITOR === 'true');
+// 边缘 Jetson 视觉服务：优先局域网直连，其次 Tailscale 异地回连
+const VISION_BASES = ['http://192.168.1.103:5000', 'http://100.104.214.32:5000'];
+
+// Jetson 现场摄像头视频网关（端口 18777）：
+//   App 壳允许 Mixed Content 且装了 Tailscale → 优先 Tailscale 固定 IP，其次局域网；
+//   网页 https 无法直连 http → 优先 Tailscale Funnel(https, 带 CORS *)，回退云端同源 /live 代理。
+const STREAM_BASE_CANDIDATES = (function buildStreamBases() {
+  const list = [];
+  const env = import.meta.env.VUE_APP_LIVE_BASE_URL;
+  if (env && /^https?:\/\//i.test(env)) list.push(env.replace(/\/$/, ''));
+  if (IS_APP) {
+    list.push('http://100.104.214.32:18777', 'http://192.168.1.103:18777');
+  }
+  list.push('https://agri-jetson-123.tail83f79e.ts.net');
+  if (!IS_APP) list.push('/live');
+  return Array.from(new Set(list));
+})();
+
+const EDGE_RIPENESS_CN = {
+  Riped: '已成熟果实', UnRiped: '未成熟果实', ripe: '已成熟果实', unripe: '未成熟果实',
+  Ripe: '已成熟果实', Unripe: '未成熟果实'
+};
 
 const MODE_LABELS = {
   upload: '图片上传',
@@ -347,7 +397,10 @@ export default {
     return {
       demoInspecImg, // 注入占位图
       mode: 'upload',
-      engine: 'llm', // 默认多模态视觉；可切回本地 YOLO
+      engine: IS_APP ? 'yolo' : 'llm', // APP 内默认走 Jetson 边缘 YOLO；网页端保留多模态视觉
+      visionBase: '', // 已探明的边缘视觉服务地址
+      edgeModels: [], // 边缘已加载的模型列表
+      isApp: IS_APP,
       llmAvailable: false, // 多模态视觉是否已配置可用
       llmModel: '', // 当前视觉模型标识
       qaList: [], // 对图问答记录 [{q,a}]
@@ -360,6 +413,18 @@ export default {
       streamActive: false,
       streamLoaded: false,
       streamErrorNotified: false,
+      streamFrameUrl: '',
+      streamBase: '',
+      streamEndpoint: '',
+      streamUseMjpeg: false,
+      streamTimer: null,
+      streamBusy: false,
+      streamFails: 0,
+      streamConnectHint: '正在探测 Jetson 视频通道…',
+      streamError: '',
+      cameraInfo: { online: false, device: '/dev/video0' },
+      streamHealth: { services: {} },
+      showStreamConfig: false,
       imagePreview: '',
       videoUrl: '',
       selectedFile: null,
@@ -404,12 +469,28 @@ export default {
           tip: '请到「个人中心 → AI 模型配置 → 视觉模型」填写视觉 Key/URL/模型，或切换到「本地YOLO」引擎。'
         };
       }
+      if (this.engine === 'pv') {
+        if (this.serviceOnline) {
+          return {
+            cls: 'online',
+            icon: 'el-icon-success',
+            label: '全作物模型在线',
+            tip: 'Jetson 边缘 PlantVillage MobileNetV2（38 类 / 14 种作物，报告验证集准确率 95.41%）。'
+          };
+        }
+        return {
+          cls: 'offline',
+          icon: 'el-icon-error',
+          label: '全作物模型离线',
+          tip: '未连上 Jetson 视觉服务，请确认手机与 Jetson 处于同一 WiFi 或 Tailscale 在线。'
+        };
+      }
       if (this.serviceOnline) {
         return {
           cls: 'online',
           icon: 'el-icon-success',
-          label: '分析服务在线',
-          tip: '智能识别服务已就绪，可执行「执行 AI 分析」。'
+          label: this.isApp ? '边缘YOLO在线' : '分析服务在线',
+          tip: this.isApp ? 'Jetson 边缘 YOLO 检测服务已就绪，可执行「执行 AI 分析」。' : '智能识别服务已就绪，可执行「执行 AI 分析」。'
         };
       }
       if (this.streamActive) {
@@ -468,8 +549,9 @@ export default {
       // 状态标签只反映当前选中的输入模式，避免上传模式的旧样本污染监控模式提示。
       if (this.mode === 'stream') {
         if (this.streamActive && this.streamLoaded) return '实时画面已接入';
-        if (this.streamActive) return '正在连接摄像头...';
-        return '等待接入视频流';
+        if (this.streamActive) return '正在接入 Jetson 画面...';
+        if (this.streamError) return '视频流未连接';
+        return 'Jetson 视频流待连接';
       }
       if (this.mode === 'video') return this.videoUrl ? '视频已就绪，可抽取关键帧' : '等待导入视频';
       return this.inputReady ? '画面已捕获就绪' : '等待输入图像样本';
@@ -478,8 +560,22 @@ export default {
       if (this.mode === 'upload') return this.inputReady ? '样本已就绪，可直接发起识别' : '上传图片后直接进入识别流程';
       if (this.mode === 'video') return this.videoUrl ? '先抽取关键帧，再转入图片识别' : '导入视频后抽取关键帧';
       if (this.streamActive && this.streamLoaded) return '当前可抓拍并写入识别流程';
-      if (this.streamActive) return '视频流连接中，请稍候';
-      return '配置 MJPEG 地址后点击「启动」';
+      if (this.streamActive) return '正在接入 Jetson 现场摄像头，请稍候';
+      if (this.streamError) return this.streamError;
+      return '切换到监控设备后自动接入 Jetson 视频流';
+    },
+    streamSourceLabel() {
+      if (!this.streamActive) return this.streamBase || 'Jetson 现场流';
+      if (this.streamUseMjpeg) return '自定义视频源';
+      const base = this.streamBase || '';
+      if (/100\.104\.214\.32/.test(base)) return 'Jetson · Tailscale 直连';
+      if (/192\.168\./.test(base)) return 'Jetson · 局域网直连';
+      if (/ts\.net$/i.test(base)) return 'Jetson · Tailscale Funnel';
+      if (base === '/live') return 'Jetson · 云端 /live 代理';
+      return base.replace(/^https?:\/\//, '') || 'Jetson 视频流';
+    },
+    cameraDeviceLabel() {
+      return (this.cameraInfo && this.cameraInfo.device) || '/dev/video0';
     },
     ripenessDetections() {
       if (!this.analysisResult) return [];
@@ -599,6 +695,8 @@ export default {
     engine(val) {
       if (val === 'llm') {
         this.detectMode = 'both';
+      } else if (val === 'pv') {
+        this.detectMode = 'disease';
       } else {
         const valid = CROP_OPTIONS.some(o => o.value === this.cropType);
         if (!valid) {
@@ -610,10 +708,23 @@ export default {
       this.qaList = [];
       this.qaInput = '';
       this.stageView = this.imagePreview ? 'raw' : 'annotated';
+    },
+    // 切到「监控设备」立即自动接入 Jetson 摄像头；离开时停流释放摄像头/FFmpeg
+    mode(val) {
+      if (val === 'stream') {
+        if (!this.streamActive) this.startStream();
+      } else if (this.streamActive || this.streamTimer) {
+        this.stopStream();
+      }
     }
   },
-  mounted() { this.initializePage(); },
+  mounted() {
+    this.initializePage();
+    if (this.mode === 'stream') this.startStream();
+  },
   beforeUnmount() {
+    this.stopPollingTimer();
+    this.revokeStreamFrame();
     this.revokePreview();
     this.revokeVideo();
     if (this.healthTimer) clearInterval(this.healthTimer);
@@ -662,7 +773,56 @@ export default {
         if (this.farms.length && !this.selectedFarmId) this.selectedFarmId = this.farms[0].id;
       }
     },
+    async probeVisionBase(force) {
+      if (!force && this.visionBase) return this.visionBase;
+      for (const base of VISION_BASES) {
+        let timer = null;
+        try {
+          const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          timer = ctrl ? setTimeout(() => ctrl.abort(), 1800) : null;
+          const r = await fetch(base + '/api/health', ctrl ? { signal: ctrl.signal } : undefined);
+          if (r.ok) {
+            const j = await r.json();
+            if (j && String(j.code) === '200') {
+              this.visionBase = base;
+              return base;
+            }
+          }
+        } catch (e) {
+          // 当前地址不可达，尝试下一个
+        } finally {
+          if (timer) clearTimeout(timer);
+        }
+      }
+      this.visionBase = '';
+      return '';
+    },
+    async fetchEdgeStatus() {
+      const base = await this.probeVisionBase(true);
+      if (!base) {
+        this.serviceOnline = false;
+        this.serviceHintText = '边缘视觉服务未连接（请检查与 Jetson 同一 WiFi 或 Tailscale 在线）';
+        this.supportedCrops = [];
+        return;
+      }
+      try {
+        const r = await fetch(base + '/api/health');
+        const j = await r.json();
+        const d = (j && j.data) || {};
+        this.serviceOnline = String(j.code) === '200';
+        this.serviceHintText = this.serviceOnline ? '边缘模型就绪' : '边缘服务异常';
+        this.supportedCrops = Array.isArray(d.crops) ? d.crops : [];
+        this.edgeModels = Array.isArray(d.loaded_models) ? d.loaded_models : [];
+      } catch (e) {
+        this.serviceOnline = false;
+        this.serviceHintText = '边缘服务连接中断';
+      }
+    },
     async fetchServiceStatus() {
+      if (this.isApp) {
+        await this.fetchEdgeStatus();
+        return;
+      }
       try {
         const [healthRes, modelsRes] = await Promise.all([this.request.get('/crop-analysis/health'), this.request.get('/crop-analysis/models')]);
         const healthOk = healthRes && (healthRes.code === '200' || healthRes.code === 200);
@@ -683,36 +843,191 @@ export default {
         this.supportedCrops = [];
       }
     },
+    parseStreamUrl(url) {
+      try {
+        const raw = String(url || '').trim();
+        if (!raw) return { endpoint: '', mjpeg: false };
+        const u = new URL(raw, window.location.origin);
+        if (/\/video_fast_frame\/?$/.test(u.pathname)) return { endpoint: raw, mjpeg: false };
+        if (/\/(video|video_fast|stream_detected|mjpeg)\/?$/.test(u.pathname)) {
+          u.pathname = u.pathname.replace(/\/(video|video_fast|stream_detected|mjpeg)\/?$/, '/video_fast_frame');
+          u.search = '';
+          return { endpoint: u.href, mjpeg: false };
+        }
+        return { endpoint: raw, mjpeg: true };
+      } catch (e) {
+        return { endpoint: String(url || '').trim(), mjpeg: true };
+      }
+    },
+    async resolveStreamBase(force) {
+      if (!force && this.streamBase) return this.streamBase;
+      this.streamConnectHint = '正在探测 Jetson 视频通道…';
+      for (const rawBase of STREAM_BASE_CANDIDATES) {
+        const base = rawBase.replace(/\/$/, '');
+        let timer = null;
+        try {
+          const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+          if (ctrl) timer = setTimeout(() => ctrl.abort(), 2500);
+          const r = await fetch(base + '/health', ctrl ? { signal: ctrl.signal, cache: 'no-store' } : { cache: 'no-store' });
+          if (!r.ok) continue;
+          const j = await r.json();
+          if (j && String(j.code) === '200') {
+            this.streamBase = base;
+            if (j.data && j.data.camera) this.cameraInfo = j.data.camera;
+            this.streamHealth = (j.data && j.data.services) || {};
+            return base;
+          }
+        } catch (e) {
+          // 当前通道不可达，自动尝试下一条
+        } finally {
+          if (timer) clearTimeout(timer);
+        }
+      }
+      this.streamBase = '';
+      return '';
+    },
+    stopPollingTimer() {
+      if (this.streamTimer) { clearTimeout(this.streamTimer); this.streamTimer = null; }
+      this.streamBusy = false;
+    },
+    revokeStreamFrame() {
+      if (this.streamFrameUrl) { URL.revokeObjectURL(this.streamFrameUrl); this.streamFrameUrl = ''; }
+    },
+    onStreamFatal(msg) {
+      this.stopPollingTimer();
+      this.streamActive = false;
+      this.streamLoaded = false;
+      this.streamError = msg;
+      if (this.streamErrorNotified) return;
+      this.streamErrorNotified = true;
+      this.$message.error(msg);
+    },
+    async probeEndpointHealth(endpoint) {
+      try {
+        const m = String(endpoint || '').match(/^(.*?)\/video_fast_frame(?:\?|$)/);
+        if (!m) return false;
+        const base = m[1];
+        let timer = null;
+        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        if (ctrl) timer = setTimeout(() => ctrl.abort(), 2500);
+        try {
+          const r = await fetch(base + '/health', ctrl ? { signal: ctrl.signal, cache: 'no-store' } : { cache: 'no-store' });
+          if (!r.ok) return false;
+          const j = await r.json();
+          return !!(j && String(j.code) === '200');
+        } finally {
+          if (timer) clearTimeout(timer);
+        }
+      } catch (e) {
+        return false;
+      }
+    },
+    async connectStream() {
+      this.stopPollingTimer();
+      this.revokeStreamFrame();
+      this.streamActive = true;
+      this.streamLoaded = false;
+      this.streamError = '';
+      this.streamErrorNotified = false;
+      this.streamFails = 0;
+      const custom = (this.mjpegUrl || '').trim();
+      if (custom) {
+        const parsed = this.parseStreamUrl(custom);
+        this.streamUseMjpeg = parsed.mjpeg;
+        this.streamEndpoint = parsed.endpoint;
+        if (parsed.mjpeg) {
+          this.streamConnectHint = '正在连接自定义 MJPEG 视频源…';
+          return;
+        }
+        const healthy = await this.probeEndpointHealth(parsed.endpoint);
+        if (healthy) {
+          this.streamConnectHint = '已识别 Jetson 视频地址，正在获取首帧…';
+          this.pollFastFrame();
+          return;
+        }
+        // 旧版本保存的局域网/Tailscale 地址可能已失效：清掉后回退自动探测
+        this.mjpegUrl = '';
+        try { localStorage.removeItem('camera_stream_url'); } catch (e) { /* ignore */ }
+      }
+      this.streamUseMjpeg = false;
+      const base = await this.resolveStreamBase(true);
+      if (!base) {
+        this.onStreamFatal('未找到可用的 Jetson 视频流：请确认手机 Tailscale 在线，或与 Jetson 处于同一局域网');
+        return;
+      }
+      this.streamEndpoint = base + '/video_fast_frame';
+      this.streamConnectHint = '通道已锁定，正在获取实时画面…';
+      this.pollFastFrame();
+    },
+    startStream() {
+      this.connectStream();
+    },
+    reconnectStream() {
+      const custom = (this.mjpegUrl || '').trim();
+      if (!custom) this.streamBase = '';
+      this.connectStream();
+    },
+    async pollFastFrame() {
+      if (!this.streamActive || this.streamBusy || this.streamUseMjpeg) return;
+      this.streamBusy = true;
+      try {
+        const sep = this.streamEndpoint.indexOf('?') >= 0 ? '&' : '?';
+        const r = await fetch(this.streamEndpoint + sep + 't=' + Date.now(), { cache: 'no-store' });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        const blob = await r.blob();
+        if (!blob || !blob.size) throw new Error('空帧');
+        const obj = URL.createObjectURL(blob);
+        const old = this.streamFrameUrl;
+        this.streamFrameUrl = obj;
+        if (old) setTimeout(() => URL.revokeObjectURL(old), 1200);
+        if (!this.streamLoaded) {
+          this.streamLoaded = true;
+          this.streamErrorNotified = false;
+        }
+        this.streamFails = 0;
+      } catch (e) {
+        this.streamFails += 1;
+        if (this.streamFails === 8 && this.streamBase) {
+          // Tailscale / 局域网通道切换后自动回退到下一条可用通道
+          const base = await this.resolveStreamBase(true);
+          if (base) this.streamEndpoint = base + '/video_fast_frame';
+        } else if (this.streamFails >= 24) {
+          this.onStreamFatal('实时画面连接失败：请检查手机 Tailscale 在线或与 Jetson 同一 Wi-Fi');
+          return;
+        }
+      } finally {
+        this.streamBusy = false;
+        if (this.streamActive && !this.streamUseMjpeg) {
+          this.streamTimer = setTimeout(() => this.pollFastFrame(), this.isApp ? 50 : 120);
+        }
+      }
+    },
+    stopStream() {
+      this.stopPollingTimer();
+      this.revokeStreamFrame();
+      this.streamActive = false;
+      this.streamLoaded = false;
+      this.streamErrorNotified = false;
+      this.streamError = '';
+    },
     saveCameraUrl() {
-      if (!this.mjpegUrl) { this.$message.warning('请输入摄像头地址'); return; }
-      localStorage.setItem('camera_stream_url', this.mjpegUrl);
+      const url = (this.mjpegUrl || '').trim();
+      if (url) localStorage.setItem('camera_stream_url', url);
+      else localStorage.removeItem('camera_stream_url');
       // 地址变了必须重新连接，否则旧的 streamLoaded 会让状态标签误报「已接入」。
       this.streamActive = false;
       this.streamLoaded = false;
       this.streamErrorNotified = false;
-      this.$message.success('摄像头地址已保存，请重新点击「启动」');
-    },
-    startStream() {
-      if (!this.mjpegUrl) { this.$message.warning('请输入摄像头地址'); return; }
-      this.streamLoaded = false;
-      this.streamErrorNotified = false;
-      this.streamActive = true;
-    },
-    stopStream() {
-      this.streamActive = false;
-      this.streamLoaded = false;
-      this.streamErrorNotified = false;
+      this.$message.success(url ? '视频源已保存，正在重连' : '已恢复自动识别 Jetson 视频流');
+      this.connectStream();
     },
     handleStreamLoad() {
       this.streamLoaded = true;
+      this.streamError = '';
       this.streamErrorNotified = false;
     },
     handleStreamError() {
-      this.streamActive = false;
-      this.streamLoaded = false;
-      if (this.streamErrorNotified) return;
-      this.streamErrorNotified = true;
-      this.$message.error('画面加载失败：请确认 MJPEG 地址可被当前访问端直达（云端访问时局域网摄像头地址不可用）');
+      this.onStreamFatal('自定义视频源加载失败，请检查地址或切回自动识别');
     },
     setImageFile(file) {
       if (!file) return;
@@ -767,16 +1082,25 @@ export default {
       }, 'image/jpeg', 0.95);
     },
     captureFrame() {
-      const streamImage = this.$el.querySelector('.stream-container img');
-      if (!streamImage || !this.streamLoaded) { this.$message.warning('实时画面尚未加载成功，请稍后再试'); return; }
+      const streamImage = this.$refs.streamImg;
+      if (!streamImage || !streamImage.naturalWidth || !this.streamLoaded) {
+        this.$message.warning('实时画面尚未加载成功，请稍后再试');
+        return;
+      }
       const canvas = document.createElement('canvas');
-      canvas.width = streamImage.naturalWidth || 1280;
-      canvas.height = streamImage.naturalHeight || 720;
-      canvas.getContext('2d').drawImage(streamImage, 0, 0, canvas.width, canvas.height);
+      canvas.width = streamImage.naturalWidth || 480;
+      canvas.height = streamImage.naturalHeight || 270;
+      try {
+        canvas.getContext('2d').drawImage(streamImage, 0, 0, canvas.width, canvas.height);
+      } catch (e) {
+        this.$message.error('抓拍失败：视频源未开放跨域权限，请使用自动识别的 Jetson 通道');
+        return;
+      }
       canvas.toBlob(async blob => {
         if (!blob) { this.$message.error('抓拍失败，请重试'); return; }
         const file = new File([blob], `capture-${Date.now()}.jpg`, { type: 'image/jpeg' });
         this.setImageFile(file);
+        this.stopStream();
         this.mode = 'upload';
         // 「抓拍分析」必须直接产出报告，否则右侧决策中心会一直停在上一个空状态。
         this.$message.success('画面抓拍成功，正在执行 AI 分析');
@@ -788,6 +1112,136 @@ export default {
       if (this.detectMode === 'disease') return '/crop-analysis/disease';
       return '/crop-analysis/both';
     },
+    formatDetTime() {
+      const d = new Date();
+      const p = n => String(n).padStart(2, '0');
+      return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ':' + p(d.getSeconds());
+    },
+    normalizeEdgeDetection(item) {
+      const raw = item || {};
+      const cls = raw.class || raw.class_name || raw.name || '';
+      const ch = raw.name_cn || raw.class_name_ch || EDGE_RIPENESS_CN[cls] || cls || '未命名对象';
+      const box = raw.box || raw.bbox || null;
+      let bbox = null;
+      if (Array.isArray(box) && box.length >= 4) {
+        bbox = { x1: Math.round(box[0]), y1: Math.round(box[1]), x2: Math.round(box[2]), y2: Math.round(box[3]) };
+      } else if (box && typeof box === 'object') {
+        bbox = box;
+      }
+      return {
+        class_name: cls,
+        class_name_ch: ch,
+        confidence: raw.confidence,
+        bbox,
+        model: raw.model || ''
+      };
+    },
+    normalizeEdgeResult(data, mode) {
+      const mapList = list => (Array.isArray(list) ? list : []).map(d => this.normalizeEdgeDetection(d));
+      const buildDisease = part => {
+        const src = part || {};
+        return Object.assign({}, src, { detections: mapList(src.detections) });
+      };
+      const buildRipeness = part => {
+        const src = part || {};
+        const dets = mapList(src.detections);
+        const total = Number(src.total != null ? src.total : dets.length || 0);
+        const ripe = Number(src.ripe != null ? src.ripe : 0);
+        const unripe = Number(src.unripe != null ? src.unripe : Math.max(0, total - ripe));
+        let ratio;
+        if (src.ripe_ratio != null) {
+          const rr = Number(src.ripe_ratio);
+          ratio = Math.round(rr <= 1 ? rr * 100 : rr);
+        } else {
+          ratio = total ? Math.round((ripe / total) * 100) : 0;
+        }
+        return Object.assign({}, src, {
+          detections: dets,
+          statistics: { total, riped_count: ripe, unriped_count: unripe, riped_ratio: ratio }
+        });
+      };
+      const out = { detect_time: this.formatDetTime(), engine: 'edge-yolo' };
+      if (mode === 'disease') {
+        const p = buildDisease(data);
+        out.detections = p.detections;
+        out.disease_analysis = p;
+        if (!p.detections.length) out.ai_summary = '边缘 YOLO 未在该画面检出病虫害目标。';
+      } else if (mode === 'ripeness') {
+        const p = buildRipeness(data);
+        out.detections = p.detections;
+        out.statistics = p.statistics;
+        out.ripeness_analysis = p;
+      } else {
+        out.disease_analysis = buildDisease(data.disease);
+        out.ripeness_analysis = buildRipeness(data.ripeness);
+        if (!out.disease_analysis.detections.length) out.ai_summary = '边缘 YOLO 双检完成：病害模型未检出目标。';
+      }
+      return out;
+    },
+    async analyzeWithEdge(base, formData, endpoint) {
+      const post = async (b) => {
+        try {
+          const r = await fetch(b + endpoint, { method: 'POST', body: formData });
+          return await r.json();
+        } catch (err) {
+          return null;
+        }
+      };
+      let res = await post(base);
+      if (!res) {
+        // WiFi 与蜂窝/Tailscale 切换后，缓存的局域网地址会失效，重新探测回退
+        const alt = await this.probeVisionBase(true);
+        if (!alt) throw new Error('边缘服务不可达：请检查 WiFi / 蜂窝网络与 Tailscale 是否在线');
+        res = await post(alt);
+        if (!res) throw new Error('边缘服务不可达（局域网与 Tailscale 均连接失败）');
+      }
+      if (String(res.code) !== '200') throw new Error(res.msg || '边缘引擎分析异常');
+      return res;
+    },
+    async analyzeWithPlantVillage(base) {
+      const fd = new FormData();
+      fd.append('file', this.selectedFile);
+      fd.append('topk', '5');
+      const post = async (b) => {
+        try {
+          const r = await fetch(b + '/api/plantvillage/predict', { method: 'POST', body: fd });
+          return await r.json();
+        } catch (err) {
+          return null;
+        }
+      };
+      let res = await post(base);
+      if (!res) {
+        const alt = await this.probeVisionBase(true);
+        if (!alt) throw new Error('全作物模型服务不可达：请检查 WiFi / 蜂窝网络与 Tailscale 是否在线');
+        res = await post(alt);
+        if (!res) throw new Error('全作物模型服务不可达（局域网与 Tailscale 均连接失败）');
+      }
+      if (String(res.code) !== '200') throw new Error((res && res.msg) || '全作物模型分析异常');
+      const d = res.data || {};
+      const top = Array.isArray(d.top) ? d.top : [];
+      const primary = d.primary || top[0] || null;
+      this.detectMode = 'disease';
+      this.analysisResult = {
+        detect_time: this.formatDetTime(),
+        engine: 'plantvillage-38',
+        detections: top.map(t => ({
+          class_name: t.label,
+          class_name_ch: t.name_cn,
+          confidence: t.confidence,
+          crop_cn: t.crop_cn,
+          kind_type: t.type
+        })),
+        ai_summary: primary
+          ? '全作物模型（PlantVillage 38 类 / 14 种作物，MobileNetV2）判定：' + primary.name_cn + '（' + primary.crop_cn + '），置信度 ' + Math.round(Number(primary.confidence) * 100) + '%，用时 ' + (d.elapsed_ms || 0) + ' ms。'
+          : '全作物模型未返回结果。',
+        ai_advice: primary
+          ? (primary.type === 'disease'
+            ? '疑似「' + primary.name_cn + '」，建议剪取病叶样本复核，并到「作物诊断」获取化学/农艺防治方案。'
+            : '「' + primary.name_cn + '」未见明显病斑，保持常规水肥与巡检节奏。')
+          : ''
+      };
+    },
     async analyzeCurrentFrame() {
       if (!this.selectedFile) { this.$message.warning('尚未输入有效图像'); return; }
       if (this.engine === 'llm' && !this.llmAvailable) {
@@ -798,25 +1252,42 @@ export default {
       try {
         const formData = new FormData();
         formData.append('file', this.selectedFile);
-        let endpoint;
-        if (this.engine === 'llm') {
-          // 豆包多模态：作物类型仅作提示，模型自行判定
-          formData.append('crop_type', this.cropType);
-          endpoint = '/crop-analysis/llm';
-        } else {
-          endpoint = this.buildEndpoint();
+        if (this.engine === 'pv') {
+          const base = await this.probeVisionBase();
+          if (!base) throw new Error('全作物模型服务未连接：请确认手机与 Jetson 同一 WiFi 或 Tailscale 在线');
+          await this.analyzeWithPlantVillage(base);
+          this.stageView = 'raw';
+        } else if (this.engine === 'yolo' && this.isApp) {
+          const base = await this.probeVisionBase();
+          if (!base) throw new Error('边缘 YOLO 服务未连接：请确认手机与 Jetson 同一 WiFi 或 Tailscale 在线');
           if (this.detectMode !== 'ripeness') {
             formData.append('crop_type', this.cropType);
-            formData.append('conf', '0.5');
+            formData.append('conf', '0.35');
           }
+          const edgeRes = await this.analyzeWithEdge(base, formData, '/api/detect/' + this.detectMode);
+          this.analysisResult = this.normalizeEdgeResult(edgeRes.data || {}, this.detectMode);
+          this.stageView = this.resultImageSrc ? 'annotated' : 'raw';
+        } else {
+          let endpoint;
+          if (this.engine === 'llm') {
+            // 豆包多模态：作物类型仅作提示，模型自行判定
+            formData.append('crop_type', this.cropType);
+            endpoint = '/crop-analysis/llm';
+          } else {
+            endpoint = this.buildEndpoint();
+            if (this.detectMode !== 'ripeness') {
+              formData.append('crop_type', this.cropType);
+              formData.append('conf', '0.5');
+            }
+          }
+          const res = await this.request.post(endpoint, formData);
+          if (res.code !== '200') throw new Error(res.msg || '引擎分析异常');
+          this.analysisResult = res.data || {};
+          this.stageView = this.resultImageSrc ? 'annotated' : 'raw';
         }
-        const res = await this.request.post(endpoint, formData);
-        if (res.code !== '200') throw new Error(res.msg || '引擎分析异常');
-        this.analysisResult = res.data || {};
-        this.stageView = this.resultImageSrc ? 'annotated' : 'raw';
         this.$message.success('AI 解析生成完毕');
       } catch (error) {
-        const fallback = this.engine === 'llm' ? '识别失败，请检查视觉模型配置与网络' : '识别失败，请检查 Python 引擎';
+        const fallback = this.engine === 'llm' ? '识别失败，请检查视觉模型配置与网络' : this.engine === 'pv' ? '识别失败，请检查 Jetson 全作物模型服务' : '识别失败，请检查 Python 引擎';
         this.$message.error(error.message || fallback);
       } finally {
         this.loading = false;
@@ -1141,6 +1612,25 @@ export default {
   }
 }
 
+@media (max-width: 768px) {
+  .fruit-detect-container {
+    padding: 10px 10px 26px !important;
+    min-height: 0 !important;
+    overflow-x: hidden;
+  }
+  .summary-cards, .main-layout { margin-left: 0 !important; margin-right: 0 !important; }
+  .summary-cards :deep(.el-col), .main-layout :deep(.el-col) {
+    width: 100% !important; max-width: 100% !important; flex: 0 0 100% !important;
+    margin-bottom: 10px;
+  }
+  .kpi-card { padding: 12px 14px !important; }
+  .kpi-value { font-size: 22px !important; }
+  .sandbox-content { padding: 4px 0 !important; }
+  .decision-content { padding: 4px 0 !important; }
+  .action-row .analyze-btn { width: 100%; min-height: 42px; }
+  .qa-input-row { flex-wrap: wrap; gap: 8px; }
+}
+
 @media (max-width: 720px) {
   .fruit-detect-container {
     padding: 16px;
@@ -1162,5 +1652,249 @@ export default {
   .stream-input {
     width: 100%;
   }
+}
+
+/* ========================================================== */
+/* v1.0.48：监控设备视频流 HUD 与移动端界面优化 */
+/* ========================================================== */
+.stream-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #07130f;
+}
+.stream-frame {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: #07130f;
+}
+.stream-hud-top {
+  position: absolute;
+  top: 10px; left: 10px; right: 10px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(7, 19, 15, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #d8efe2;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  backdrop-filter: blur(8px);
+}
+.live-pill .stream-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #f0b45a;
+  box-shadow: 0 0 6px rgba(240, 180, 90, 0.8);
+}
+.live-pill.on .stream-dot {
+  background: #3ee08f;
+  box-shadow: 0 0 8px #3ee08f;
+  animation: liveBlink 1.6s ease-in-out infinite;
+}
+@keyframes liveBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.source-chip {
+  max-width: 68%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(7, 19, 15, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #cfe9db;
+  font-size: 11px;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+.stream-hud-bottom {
+  position: absolute;
+  left: 10px; right: 10px; bottom: 10px;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.frame-meta {
+  padding: 4px 8px;
+  border-radius: 8px;
+  background: rgba(7, 19, 15, 0.68);
+  color: #c4ddcf;
+  font-size: 11px;
+  letter-spacing: 0.2px;
+  backdrop-filter: blur(6px);
+}
+.hud-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: none;
+  border-radius: 999px;
+  padding: 7px 14px;
+  background: linear-gradient(135deg, #2f8a5f, #256e4d);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 5px 14px rgba(21, 84, 58, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.hud-btn:active { transform: scale(0.96); }
+.hud-btn i { font-size: 13px; }
+.stream-connecting {
+  flex-direction: column;
+  gap: 8px;
+  text-align: center;
+  background: radial-gradient(circle at 50% 38%, rgba(47, 138, 95, 0.36), rgba(4, 16, 12, 0.86));
+  color: #e7f7ef;
+  padding: 18px;
+}
+.connecting-orb {
+  width: 54px; height: 54px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(62, 224, 143, 0.16);
+  border: 1px solid rgba(62, 224, 143, 0.35);
+  color: #8ff2c2;
+  font-size: 24px;
+  margin-bottom: 2px;
+}
+.stream-connecting strong { font-size: 15px; font-weight: 700; letter-spacing: 0.2px; }
+.stream-connecting span { font-size: 12px; color: #b9d8c8; line-height: 1.5; }
+.stream-placeholder { padding: 18px; text-align: center; }
+.cam-orb {
+  width: 62px; height: 62px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  background: #e7f1ea;
+  color: #2f8a5f;
+  font-size: 27px;
+  margin-bottom: 12px;
+  box-shadow: 0 8px 20px rgba(47, 138, 95, 0.16);
+}
+.stream-placeholder h3 { font-size: 17px; color: #1f2d27; margin: 0 0 6px; }
+.stream-placeholder p { margin: 4px 0; font-size: 12.5px; color: #64748b; line-height: 1.55; max-width: 320px; }
+.stream-placeholder .stream-error { color: #d9534f; font-size: 12px; margin-top: 6px; }
+.connect-btn { margin-top: 12px; padding: 9px 20px; }
+.stream-config-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+  padding: 10px;
+  border-radius: 10px;
+  background: #f1f7f4;
+  border: 1px solid #dfece5;
+}
+.config-hint {
+  font-size: 11px;
+  color: #6f857b;
+  word-break: break-all;
+  line-height: 1.5;
+}
+.aux-actions { flex-wrap: wrap; align-items: center; }
+
+/* 手机端：三张 KPI 横排压缩高度，视频舞台与控件更紧凑 */
+@media (max-width: 768px) {
+  .fruit-detect-container {
+    padding: 10px 10px 18px !important;
+  }
+  .summary-cards {
+    display: flex !important;
+    gap: 8px;
+    margin-bottom: 10px !important;
+    flex-wrap: nowrap;
+  }
+  .summary-cards :deep(.el-col) {
+    flex: 1 1 0 !important;
+    width: auto !important;
+    max-width: none !important;
+    margin-bottom: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    min-width: 0;
+  }
+  .kpi-card {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+    padding: 10px !important;
+    border-radius: 13px;
+    min-height: 86px;
+  }
+  .kpi-icon {
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 16px !important;
+    border-radius: 9px !important;
+  }
+  .kpi-text { gap: 2px !important; }
+  .kpi-label { font-size: 10.5px !important; white-space: nowrap; }
+  .kpi-value { font-size: 20px !important; }
+  .kpi-unit { font-size: 11px !important; }
+
+  .inference-sandbox { border-radius: 14px; }
+  .inference-sandbox :deep(.el-card__header) { padding: 12px 12px 10px !important; }
+  .inference-sandbox :deep(.el-card__body) { padding: 10px !important; }
+  .sandbox-header {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+  }
+  .header-title-group {
+    justify-content: space-between;
+    gap: 8px !important;
+    width: 100%;
+  }
+  .section-title { font-size: 15px !important; }
+  .service-badge { font-size: 10.5px !important; padding: 3px 8px !important; white-space: nowrap; }
+  .mode-switch {
+    display: flex;
+    gap: 6px;
+    width: 100%;
+  }
+  .mode-switch :deep(.el-radio-button) { flex: 1 1 0; display: block; }
+  .mode-switch :deep(.el-radio-button__inner) {
+    width: 100%;
+    margin-left: 0 !important;
+    padding: 8px 4px !important;
+    font-size: 12px !important;
+    border-radius: 9px !important;
+    border-left: 1px solid #e2e8f0 !important;
+  }
+  .inference-display {
+    min-height: 216px !important;
+    border-radius: 12px;
+  }
+  .inference-controls { margin-top: 10px; padding: 12px !important; border-radius: 11px; }
+  .control-row { gap: 10px !important; }
+  .control-label { font-size: 11px; }
+  .action-row { gap: 10px; }
+  .aux-actions { width: 100%; }
+  .aux-actions .el-button { flex: 1 1 auto; margin-left: 0 !important; }
+  .stream-placeholder { padding: 12px; }
+  .cam-orb { width: 52px; height: 52px; font-size: 23px; margin-bottom: 8px; }
+  .stream-placeholder h3 { font-size: 15px; }
+  .stream-placeholder p { font-size: 12px; }
+  .stream-hud-top { top: 8px; left: 8px; right: 8px; }
+  .stream-hud-bottom { left: 8px; right: 8px; bottom: 8px; }
+  .frame-meta { font-size: 10px; padding: 3px 6px; }
+  .hud-btn { padding: 6px 11px; font-size: 11.5px; }
 }
 </style>
