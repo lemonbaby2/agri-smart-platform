@@ -20,6 +20,9 @@
       </div>
 
       <transition name="fade">
+        <div v-if="showChat" class="chat-mobile-backdrop" @click="showChat = false"></div>
+      </transition>
+      <transition name="fade">
         <div v-if="showChat" class="chat-window">
           <div class="chat-header">
             <div class="title">
@@ -875,6 +878,8 @@ html, body, #app {
   animation: popIn 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
   pointer-events: auto;
 }
+
+.chat-mobile-backdrop { display: none; }
 
 /* 顶部栏 */
 .chat-header {

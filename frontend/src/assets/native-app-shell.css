@@ -6,13 +6,85 @@
    ============================================================ */
 
 @media screen and (max-width: 768px) {
+  /* 状态栏安全区：WebView 全屏绘制，给内容让出顶部 32px，避免标题/头像压到状态栏 */
   body.native-app {
-    padding-top: env(safe-area-inset-top, 0px);
-    padding-bottom: env(safe-area-inset-bottom, 0px);
+    height: 100vh;
+    overflow: hidden;
+    padding-top: max(env(safe-area-inset-top, 0px), 32px);
+    padding-bottom: 0;
+    box-sizing: border-box;
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    user-select: none;
   }
 
   body.native-app #app {
-    min-height: 100vh;
+    height: 100%;
+    min-height: 0;
+  }
+
+  body.native-app input,
+  body.native-app textarea {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+
+  body.native-app .green-theme-container {
+    min-height: 0 !important;
+    height: 100%;
+  }
+
+  body.native-app .green-sidebar {
+    top: max(env(safe-area-inset-top, 0px), 32px) !important;
+    height: calc(100vh - max(env(safe-area-inset-top, 0px), 32px)) !important;
+  }
+
+  body.native-app .green-main {
+    height: calc(100vh - max(env(safe-area-inset-top, 0px), 32px) - 52px - 58px - env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  body.native-app .mobile-tabbar {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  /* 悬浮 AI 助手抬到底部导航上方 */
+  body.native-app .ai-chat-container:has(> .fab-btn) {
+    right: 12px !important;
+    bottom: calc(70px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  body.native-app .chat-window {
+    height: min(74vh, 660px) !important;
+    height: min(74dvh, 660px) !important;
+    max-height: calc(100vh - 104px - env(safe-area-inset-bottom, 0px)) !important;
+    max-height: calc(100dvh - 104px - env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* 全局弹层/对话框手机端不溢出屏幕，内部可滚动 */
+  body.native-app .el-message-box {
+    width: calc(100vw - 32px) !important;
+    max-width: 420px !important;
+  }
+
+  body.native-app .el-drawer {
+    max-width: 92vw !important;
+  }
+
+  body.native-app .el-tabs__content {
+    overflow: visible;
+  }
+
+  body.native-app .green-main {
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    overflow-x: hidden;
+  }
+
+  body.native-app .green-main img,
+  body.native-app .green-main video,
+  body.native-app .green-main canvas {
+    max-width: 100%;
+    height: auto;
   }
 
   /* 登录/表单卡片：左右各留 12px，绝不贴边 */

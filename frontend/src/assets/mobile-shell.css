@@ -84,11 +84,51 @@
     font-size: 12px !important;
   }
 
-  /* ---------- 侧栏 ---------- */
+  /* ---------- 侧栏（<=768 与 Manage.isMobile 断点保持一致） ---------- */
   .green-sidebar {
     width: min(82vw, 260px) !important;
     max-width: 82vw;
     z-index: 1200 !important;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+  }
+
+  .green-sidebar.mobile-show {
+    transform: translateX(0);
+  }
+
+  .main-container,
+  .main-container.collapsed {
+    margin-left: 0 !important;
+    width: 100% !important;
+  }
+
+  .green-header-wrapper {
+    height: 52px !important;
+  }
+
+  .more-submenu {
+    display: contents;
+  }
+
+  .more-submenu::before {
+    content: '更多功能';
+    display: block;
+    padding: 8px 20px 2px;
+    color: #94a3b8;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  button,
+  a,
+  [role="button"],
+  .el-button,
+  .el-menu-item,
+  .mobile-tabbar .tab-item {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .mobile-backdrop {
@@ -97,9 +137,10 @@
 
   /* ---------- 内容区 ---------- */
   .green-main {
-    padding: 8px !important;
-    height: calc(100vh - 52px) !important;
+    padding: 8px 8px 10px !important;
+    height: calc(100vh - 52px - 58px - env(safe-area-inset-bottom, 0px)) !important;
     -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
   }
 
   /* 栅格一律单列，避免 4 个 KPI 被压成竖排豆腐块 */
@@ -226,7 +267,7 @@
   /* 只作用于全局悬浮球，不要命中大屏页里同名的对话气泡容器 */
   .ai-chat-container:has(> .fab-btn) {
     right: 12px !important;
-    bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+    bottom: calc(72px + env(safe-area-inset-bottom, 0px)) !important;
   }
 
   .ai-chat-container > .fab-btn {
@@ -239,11 +280,111 @@
     height: 26px !important;
   }
 
-  .chat-window {
-    width: calc(100vw - 24px) !important;
-    max-width: 100% !important;
-    height: min(64vh, 520px) !important;
-    right: 0 !important;
+  /* 关键修复：旧规则 max-width:100% 相对父容器(仅 48px)计算，把 380px 聊天窗
+     压成 48px 细条。手机端改为视口级底部弹层：宽度自适应屏幕、独立固定定位，
+     不受悬浮球拖动位置影响，也不再受父容器宽度限制。 */
+  .ai-chat-container > .chat-window {
+    position: fixed !important;
+    left: 12px !important;
+    right: 12px !important;
+    top: auto !important;
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    height: min(72vh, 640px) !important;
+    height: min(72dvh, 640px) !important;
+    max-height: calc(100vh - 104px - env(safe-area-inset-bottom, 0px)) !important;
+    max-height: calc(100dvh - 104px - env(safe-area-inset-bottom, 0px)) !important;
+    border-radius: 20px !important;
+    z-index: 2 !important;
+    box-shadow: 0 18px 50px rgba(4, 24, 15, 0.28) !important;
+  }
+
+  .chat-mobile-backdrop {
+    display: block !important;
+    position: fixed !important;
+    inset: 0 !important;
+    background: rgba(7, 20, 14, 0.46) !important;
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    z-index: 1 !important;
+    pointer-events: auto !important;
+  }
+
+  .chat-window .chat-header {
+    padding: 12px 12px 10px !important;
+    gap: 6px !important;
+  }
+  .chat-window .chat-header .title {
+    font-size: 15px !important;
+    gap: 7px !important;
+    white-space: nowrap;
+  }
+  .chat-window .chat-header-actions {
+    gap: 2px !important;
+  }
+  .chat-window .memory-link-btn {
+    font-size: 11px !important;
+    padding: 5px 6px !important;
+  }
+  .chat-window .close-btn {
+    width: 30px !important;
+    height: 30px !important;
+    font-size: 22px !important;
+    flex: 0 0 auto;
+  }
+  .chat-window .chat-body {
+    padding: 12px 10px !important;
+  }
+  .chat-window .message-row {
+    margin-bottom: 14px !important;
+  }
+  .chat-window .avatar {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    margin: 0 6px !important;
+    border-radius: 10px !important;
+  }
+  .chat-window .avatar-img {
+    width: 22px !important;
+    height: 22px !important;
+  }
+  .chat-window .bubble {
+    max-width: calc(100% - 44px) !important;
+    padding: 10px 12px !important;
+    font-size: 13.5px !important;
+    line-height: 1.55 !important;
+    border-radius: 14px !important;
+  }
+  .chat-window .chat-footer {
+    padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px)) !important;
+    gap: 6px !important;
+    flex-wrap: nowrap !important;
+  }
+  .chat-window .chat-footer input {
+    padding: 9px 12px !important;
+    font-size: 13.5px !important;
+    border-radius: 18px !important;
+    min-width: 0 !important;
+  }
+  .chat-window .chat-footer .send-btn {
+    padding: 9px 12px !important;
+    font-size: 13px !important;
+    border-radius: 18px !important;
+  }
+  .chat-window .chat-footer .mode-toggle-btn {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    font-size: 14px !important;
+    margin-right: 0 !important;
+  }
+  .chat-window .chat-footer .voice-btn {
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
   }
 }
 
@@ -256,6 +397,48 @@
 
   .green-main {
     padding: 6px !important;
+  }
+}
+
+/* 原生壳内固定定位的全局提示让出状态栏 */
+body.native-app .el-message {
+  top: calc(max(env(safe-area-inset-top, 0px), 32px) + 8px) !important;
+}
+
+body.native-app .el-notification {
+  top: calc(max(env(safe-area-inset-top, 0px), 32px) + 8px) !important;
+}
+
+@media screen and (max-width: 768px) {
+  /* 手机端触控目标不小于 32px，数字输入框/分页器/分段按钮加大 */
+  .el-input-number {
+    height: 40px !important;
+  }
+
+  .el-input-number__decrease,
+  .el-input-number__increase {
+    width: 34px !important;
+    height: 20px !important;
+    line-height: 20px !important;
+    font-size: 13px !important;
+  }
+
+  .el-input-number .el-input__inner {
+    min-height: 40px !important;
+  }
+
+  .el-pagination button,
+  .el-pagination .btn-prev,
+  .el-pagination .btn-next,
+  .el-pagination .el-pager li {
+    min-width: 32px !important;
+    height: 32px !important;
+    line-height: 32px !important;
+  }
+
+  .segment-btn {
+    min-height: 32px !important;
+    padding: 4px 12px !important;
   }
 }
 

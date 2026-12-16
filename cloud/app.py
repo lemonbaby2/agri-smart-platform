@@ -2481,6 +2481,22 @@ def spa(sub=""):
     return resp
 
 
+# 3D/实景页面使用根绝对路径（/models、/textures、/panorama、/township 等），
+# 公网网关下这些路径会落到兜底 API 路由，这里显式映射到 webapp 实体文件。
+_ROOT_ASSET_DIRS = ("models", "textures", "panorama", "satellite", "township", "township-photo", "guangdong")
+
+
+def _register_root_asset_routes():
+    for _d in _ROOT_ASSET_DIRS:
+        def _view(sub="", _dir=_d):
+            return send_from_directory(WEBAPP / _dir, sub)
+        _ep = "webapp_asset_" + _d.replace("-", "_")
+        app.add_url_rule("/%s/<path:sub>" % _d, endpoint=_ep, view_func=_view)
+
+
+_register_root_asset_routes()
+
+
 # index.html 里引用的是根路径 /favicon.svg 等，这些不在 /app/ 下，必须单独映射
 @app.route("/favicon.ico", endpoint="cloud_favicon_ico")
 def cloud_favicon_ico():

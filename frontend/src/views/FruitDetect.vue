@@ -364,12 +364,14 @@ const VISION_BASES = ['http://192.168.1.103:5000', 'http://100.104.214.32:5000']
 //   网页 https 无法直连 http → 优先 Tailscale Funnel(https, 带 CORS *)，回退云端同源 /live 代理。
 const STREAM_BASE_CANDIDATES = (function buildStreamBases() {
   const list = [];
+  // HTTPS Funnel 放第一优先：手机 WebView（https://localhost）与网页均可直连，
+  // 无混合内容/明文网络拦截，实测健康检查 0.15–0.6s；冷启动 TLS 放宽超时到 6s。
+  list.push('https://agri-jetson-123.tail83f79e.ts.net');
   const env = import.meta.env.VUE_APP_LIVE_BASE_URL;
   if (env && /^https?:\/\//i.test(env)) list.push(env.replace(/\/$/, ''));
   if (IS_APP) {
     list.push('http://100.104.214.32:18777', 'http://192.168.1.103:18777');
   }
-  list.push('https://agri-jetson-123.tail83f79e.ts.net');
   if (!IS_APP) list.push('/live');
   return Array.from(new Set(list));
 })();
@@ -867,7 +869,7 @@ export default {
         let timer = null;
         try {
           const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-          if (ctrl) timer = setTimeout(() => ctrl.abort(), 2500);
+          if (ctrl) timer = setTimeout(() => ctrl.abort(), 6000);
           const r = await fetch(base + '/health', ctrl ? { signal: ctrl.signal, cache: 'no-store' } : { cache: 'no-store' });
           if (!r.ok) continue;
           const j = await r.json();
@@ -909,7 +911,7 @@ export default {
         const base = m[1];
         let timer = null;
         const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        if (ctrl) timer = setTimeout(() => ctrl.abort(), 2500);
+        if (ctrl) timer = setTimeout(() => ctrl.abort(), 6000);
         try {
           const r = await fetch(base + '/health', ctrl ? { signal: ctrl.signal, cache: 'no-store' } : { cache: 'no-store' });
           if (!r.ok) return false;
